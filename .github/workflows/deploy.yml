@@ -8,8 +8,20 @@ name: Deploy
 # mao. O cron faz o site acompanhar o Medium sozinho.
 on:
   schedule:
-    # 05:00 UTC = 06:00 (inverno) / 07:00 (verao) em Billund.
-    - cron: "0 5 * * *"
+    # O minuto NAO e 0 de proposito. A doc do GitHub e explicita: "The
+    # `schedule` event can be delayed during periods of high loads of GitHub
+    # Actions workflow runs. High load times include the start of every hour",
+    # e recomenda "schedule your workflow to run at a different time of the
+    # hour". Os 8 runs agendados antes desta mudanca dispararam entre 10:42 e
+    # 13:02 UTC, de 5h30 a 8h depois do 0 5 que estava declarado aqui.
+    #
+    # O comentario anterior convertia 05:00 UTC para "06:00 (inverno) / 07:00
+    # (verao) em Billund". Nenhum desses dois horarios jamais aconteceu. O que
+    # havia era um horario configurado lido como se fosse um horario de fato.
+    # Nao substitua esta nota por uma hora local: o atraso nao esta sob nosso
+    # controle, e o site nao se importa com a hora em que reconstroi — so com
+    # reconstruir todo dia.
+    - cron: "17 5 * * *"
   push:
     branches: [master]
   workflow_dispatch:
@@ -77,6 +89,65 @@ jobs:
                  "falhou (getMediumPosts devolveu []). Deploy abortado para nao" \
                  "publicar o site sem a secao Writing."
             exit 1
+          fi
+
+      # ---------------------------------------------------------------------
+      # Quanto tempo o site que esta no ar tem?
+      #
+      # Em 2026-11-05 o cron deste workflow parou: o GitHub desativa workflow
+      # agendado depois de 60 dias sem atividade no repositorio publico, e 60
+      # dias depois do commit anterior cai exatamente nessa data. O site ficou
+      # 21 dias congelado. Todo run do historico e `success`, porque nao houve
+      # run que falhasse — houve a ausencia de runs, que nao deixa marca.
+      #
+      # Este passo le o selo do site AO VIVO, antes de sobrescreve-lo, e grita
+      # se ele estiver velho. Limitacao que precisa estar dita e nao escondida:
+      # ele so roda quando um build roda, entao NAO detecta o cron parado por
+      # conta propria — detecta no instante em que alguem empurra algo, que foi
+      # exatamente quando o problema de 21 dias apareceu.
+      #
+      # A deteccao autonoma mora em scripts/conferir-liveness.sh, que roda
+      # FORA do GitHub de proposito: um verificador dentro do job nao pode
+      # detectar o job nao ter rodado.
+      #
+      # Avisa, nao reprova. Reprovar aqui impediria justamente o deploy que
+      # conserta a obsolescencia.
+      # ---------------------------------------------------------------------
+      - name: Report how old the live site is
+        continue-on-error: true
+        run: |
+          selo=$(curl -fsS --max-time 20 https://vinirossado.dev/build-info.json || true)
+          if [ -z "$selo" ]; then
+            echo "::notice::O site no ar ainda nao tem /build-info.json." \
+                 "Esperado no primeiro deploy depois desta mudanca."
+            exit 0
+          fi
+          antes=$(printf '%s' "$selo" | sed -n 's/.*"builtAt"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+          gat=$(printf '%s' "$selo"   | sed -n 's/.*"trigger"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+          # Um selo que respondeu mas nao da para ler nao e "fresco": e nao
+          # medido. Sai dizendo isso, em vez de deixar `date -d ""` falhar e
+          # produzir um erro que parece ser do passo e nao do dado.
+          if [ -z "$antes" ] || ! epoch=$(date -u -d "$antes" +%s 2>/dev/null); then
+            echo "::warning::/build-info.json respondeu mas builtAt esta" \
+                 "ausente ou ilegivel (valor: '${antes:-vazio}'). Idade" \
+                 "desconhecida — nao assuma que o site esta fresco."
+            exit 0
+          fi
+          idade=$(( ( $(date -u +%s) - epoch ) / 3600 ))
+          echo "Site no ar: construido em $antes por '$gat', ha ${idade}h."
+          # 36h e nao 24h porque o proprio cron atrasa horas (ver o comentario
+          # do schedule acima). Um aviso que dispara por atraso normal e um
+          # aviso que se aprende a ignorar.
+          #
+          # A divisao e inteira, entao `-gt 36` dispara de fato a partir de
+          # 37h: 36h59 trunca para 36 e passa. Medido, nao deduzido. Uma hora
+          # de folga a mais nao muda nada num job diario, mas o numero no
+          # comentario tem de ser o que o codigo faz.
+          if [ "$idade" -gt 36 ]; then
+            echo "::warning::O site no ar tinha ${idade}h, acima de 36h." \
+                 "O build diario provavelmente parou — confira" \
+                 "'gh run list --event schedule'. Este deploy conserta o" \
+                 "conteudo, mas nao a causa."
           fi
 
       # ---------------------------------------------------------------------

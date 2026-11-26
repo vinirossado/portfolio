@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/gravar-build-info.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "verificar-snippets": "node scripts/verificar-snippets.mjs"
