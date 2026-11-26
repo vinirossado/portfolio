@@ -18,6 +18,56 @@ module.exports = {
     },
     extend: {
       colors: {
+        /*
+          Paleta tirada da foto do Hero, e nao escolhida no abstrato.
+
+          A foto e uma praca a noite: ceu azul-profundo e luzes de poste em
+          ambar. O tema escuro do site ja era azul -> laranja, entao a imagem e
+          a paleta — isso nao foi planejado, foi notado depois.
+
+          `navy` substitui `slate` nos FUNDOS do tema escuro. O slate do
+          Tailwind e cinza-azulado dessaturado; ao lado de uma foto de ceu
+          noturno ele le como cinza sujo. O navy tem o mesmo papel com o croma
+          que a foto tem.
+
+          `areia` substitui `blue-50` nas faixas claras. O blue-50 e frio e
+          saturado; o off-white quente conversa com a luz dos postes e evita
+          que o tema claro pareca um site diferente do escuro.
+
+          NAO mexe em texto: `text-slate-*` continua slate de proposito, porque
+          texto quer neutro, nao tom.
+        */
+        /*
+          Os passos entre 900/800 (e entre branco/areia-50) foram ABERTOS numa
+          segunda rodada. A primeira versao usava #111b31 e #faf8f4, e a pagina
+          perdeu o ritmo: as secoes alternadas viraram uma faixa so.
+
+          Medido em razao de contraste entre as duas faixas:
+            slate-900 / slate-800   1.220   <- o ritmo original
+            navy-900  / #111b31     1.091   <- achatado demais
+            navy-900  / #172540     1.225   <- de volta ao original
+            branco    / blue-50     1.088
+            branco    / #faf8f4     1.061   <- quase invisivel
+            branco    / #f6f3ec     1.108
+
+          Off-white quente engana: no mesmo nivel de luminancia ele le como
+          "branco" mais do que um off-white frio, porque o olho atribui o desvio
+          a temperatura da luz e nao a uma troca de superficie. Por isso a faixa
+          clara precisou descer MAIS que o blue-50 que ela substituiu, e nao o
+          mesmo tanto.
+        */
+        navy: {
+          600: "#2c4269",
+          700: "#223357",
+          800: "#172540",
+          900: "#0a1222",
+          950: "#060c18",
+        },
+        areia: {
+          50: "#f6f3ec",
+          100: "#ece5d7",
+          200: "#ddd2bb",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

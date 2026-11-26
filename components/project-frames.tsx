@@ -116,7 +116,7 @@ function Aparelho({
   return (
     <div
       className={`relative h-[24rem] aspect-[9/19.5] rounded-[2rem] p-[3px]
-        bg-slate-800 dark:bg-slate-950
+        bg-slate-800 dark:bg-navy-950
         shadow-2xl ring-1 ring-slate-900/10 dark:ring-white/10
         transition-transform duration-300 ${className}`}
     >
@@ -149,7 +149,7 @@ function PhoneFrame({ media, title }: { media: PreviewMedia; title: string }) {
     <div
       className={`relative ${ALTURA} w-full flex items-center justify-center overflow-hidden
         bg-gradient-to-br from-slate-100 to-blue-100
-        dark:from-slate-900 dark:to-slate-800`}
+        dark:from-navy-900 dark:to-navy-800`}
     >
       {/* brilho suave atras do aparelho */}
       <div className="absolute w-56 h-56 rounded-full blur-3xl bg-blue-400/20 dark:bg-orange-500/15" />
@@ -187,14 +187,14 @@ function TerminalFrame({
   cmd?: string[]
 }) {
   return (
-    <div className={`relative ${ALTURA} w-full p-4 bg-slate-100 dark:bg-slate-900 flex items-center`}>
+    <div className={`relative ${ALTURA} w-full p-4 bg-areia-100 dark:bg-navy-900 flex items-center`}>
       <div
         className="w-full h-full rounded-lg overflow-hidden shadow-xl
           bg-slate-900 dark:bg-black
           border border-slate-700/60 dark:border-orange-900/30
           transition-transform duration-300 group-hover:-translate-y-1 flex flex-col"
       >
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 dark:bg-slate-900 border-b border-slate-700/60 dark:border-orange-900/30 flex-shrink-0">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 dark:bg-navy-900 border-b border-slate-700/60 dark:border-orange-900/30 flex-shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
           <span className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
           <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
@@ -244,24 +244,24 @@ function BrowserFrame({ media, title, url }: { media: PreviewMedia; title: strin
   })()
 
   return (
-    <div className={`relative ${ALTURA} w-full p-4 bg-slate-100 dark:bg-slate-900 flex items-center`}>
+    <div className={`relative ${ALTURA} w-full p-4 bg-areia-100 dark:bg-navy-900 flex items-center`}>
       <div
-        className="w-full h-full rounded-lg overflow-hidden shadow-xl bg-white dark:bg-slate-950
-          border border-slate-300 dark:border-slate-700
+        className="w-full h-full rounded-lg overflow-hidden shadow-xl bg-white dark:bg-navy-950
+          border border-slate-300 dark:border-navy-700
           transition-transform duration-300 group-hover:-translate-y-1 flex flex-col"
       >
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-200 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 flex-shrink-0">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-200 dark:bg-navy-800 border-b border-slate-300 dark:border-navy-700 flex-shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
           <span className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
           <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
           <div className="ml-2 flex-1 min-w-0">
-            <div className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
+            <div className="px-2 py-0.5 rounded bg-white dark:bg-navy-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">
               {host}
             </div>
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 bg-slate-50 dark:bg-slate-900">
+        <div className="flex-1 min-h-0 bg-slate-50 dark:bg-navy-900">
           {temMidia(media) ? <Media media={media} alt={title} /> : <VazioInterno />}
         </div>
       </div>

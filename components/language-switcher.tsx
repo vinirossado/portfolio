@@ -38,7 +38,7 @@ export default function LanguageSwitcher() {
                   setIsOpen(false)
                 }}
                 className={`w-full text-left px-3 py-2 text-sm ${
-                  language === lang.code ? "bg-blue-50 text-blue-700 font-medium" : "text-slate-700 hover:bg-slate-50"
+                  language === lang.code ? "bg-areia-50 text-blue-700 font-medium" : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 <span className="font-medium mr-2">{lang.label}</span>

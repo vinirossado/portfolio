@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Gerado automaticamente pelo `next dev` (Next 16) a cada execucao.
+AGENTS.md

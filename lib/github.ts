@@ -1,3 +1,4 @@
+import { LINGUAGENS_GITHUB } from "@/lib/skills"
 import type { GithubRepository } from "@/models/github-repository"
 
 /**
@@ -64,11 +65,16 @@ export const GITHUB_VAZIO: GithubDados = {
 }
 
 /**
- * A secao de skills so cruza repositorios com quatro linguagens, e mostra no
+ * A secao de skills so cruza repositorios com algumas linguagens, e mostra no
  * maximo cinco de cada. Entao mandar as outras 30+ para o navegador seria
  * pagar transferencia por dado que nunca aparece.
+ *
+ * A lista NAO e escrita aqui: vem de lib/skills.tsx, onde cada skill declara a
+ * sua linguagem. Quando era literal neste arquivo, ela e o mapa equivalente em
+ * components/skills.tsx discordavam — e uma skill fora de qualquer das duas
+ * ficava sem repositorio nenhum, em silencio.
  */
-const LINGUAGENS_MOSTRADAS = ["C#", "Go", "TypeScript", "Swift"]
+const LINGUAGENS_MOSTRADAS = LINGUAGENS_GITHUB
 const POR_LINGUAGEM = 5
 
 function enxugar(repos: GithubRepository[]): RepoResumo[] {

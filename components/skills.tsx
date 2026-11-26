@@ -6,15 +6,8 @@ import { useEffect, useRef, useState } from "react"
 import { Cloud, Code, Database, ExternalLink, Layers, Smartphone, Star } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import type { RepoResumo } from "@/lib/github"
-import { anosDeExperiencia, anosDesde, EMPRESA_ATUAL } from "@/lib/career"
-
-interface Skill {
-  nameKey: string
-  year: number
-  icon: React.ReactNode
-  categoryKey: string
-  descriptionKey: string
-}
+import { anosDeExperiencia } from "@/lib/career"
+import { skills, type Skill } from "@/lib/skills"
 
 /*
   Forma plural do numeral.
@@ -52,6 +45,16 @@ const CHAVES_DURACAO = {
  * de uma coluna de anos. Abaixo de um ano a unidade vira meses, com piso de 1:
  * uma skill que comecei ha tres semanas e "1 mes", nunca "0".
  */
+/*
+  O ano de fim NAO e escrito no card.
+
+  Ele esteve: "6 years · until 2023". Ficou ruim — a linha e estreita, o sufixo
+  dobrava a altura do texto em varios cards e poluia a grade. O campo `fim`
+  continua em lib/skills.tsx fazendo o trabalho que importa: congelar a duracao
+  para que uma skill abandonada pare de acumular tempo. Saiu so o rotulo; o
+  sinal de "nao e atual" fica por conta da opacidade da barra do topo.
+*/
+
 function formatarDuracao(anos: number, t: (k: string) => string, lang: string) {
   if (anos < 1) {
     const meses = Math.max(1, Math.round(anos * 12))
@@ -71,115 +74,6 @@ const larguraDaBarra = (anos: number, max: number) =>
 
 const yearsOfExperience = anosDeExperiencia()
 
-const skills: Skill[] = [
-  {
-    nameKey: "skillCSharpName",
-    year: yearsOfExperience,
-    icon: <Code className="w-6 h-6" />,
-    categoryKey: "skillCSharpCategory",
-    descriptionKey: "skillCSharpDescription",
-  },
-  {
-    nameKey: "skillFSharpName",
-    // Comecou junto com a LEGO; o numero se mantem sozinho.
-    // Sem arredondar de novo: anosDesde ja devolve meses inteiros / 12.
-    year: anosDesde(EMPRESA_ATUAL.inicio),
-    icon: <Code className="w-6 h-6" />,
-    categoryKey: "skillFSharpCategory",
-    descriptionKey: "skillFSharpDescription",
-  },
-  {
-    nameKey: "skillGoName",
-    year: yearsOfExperience - 5,
-    icon: <Code className="w-6 h-6" />,
-    categoryKey: "skillGoCategory",
-    descriptionKey: "skillGoDescription",
-  },
-  {
-    nameKey: "skillTypeScriptName",
-    year: yearsOfExperience,
-    icon: <Code className="w-6 h-6" />,
-    categoryKey: "skillTypeScriptCategory",
-    descriptionKey: "skillTypeScriptDescription",
-  },
-  {
-    nameKey: "skillAngularName",
-    year: yearsOfExperience,
-    icon: <Layers className="w-6 h-6" />,
-    categoryKey: "skillAngularCategory",
-    descriptionKey: "skillAngularDescription",
-  },
-  {
-    nameKey: "skillIonicName",
-    year: yearsOfExperience - 5,
-    icon: <Smartphone className="w-6 h-6" />,
-    categoryKey: "skillIonicCategory",
-    descriptionKey: "skillIonicDescription",
-  },
-  {
-    nameKey: "skillSwiftUIName",
-    year: yearsOfExperience - 7.5,
-    icon: <Smartphone className="w-6 h-6" />,
-    categoryKey: "skillSwiftUICategory",
-    descriptionKey: "skillSwiftUIDescription",
-  },
-  {
-    nameKey: "skillStencilJSName",
-    year: yearsOfExperience - 5,
-    icon: <Layers className="w-6 h-6" />,
-    categoryKey: "skillStencilJSCategory",
-    descriptionKey: "skillStencilJSDescription",
-  },
-  {
-    nameKey: "skillMongoDBName",
-    year: yearsOfExperience - 5,
-    icon: <Database className="w-6 h-6" />,
-    categoryKey: "skillMongoDBCategory",
-    descriptionKey: "skillMongoDBDescription",
-  },
-  {
-    nameKey: "skillSQLServerName",
-    year: yearsOfExperience - 2,
-    icon: <Database className="w-6 h-6" />,
-    categoryKey: "skillSQLServerCategory",
-    descriptionKey: "skillSQLServerDescription",
-  },
-  {
-    nameKey: "skillOracleName",
-    year: yearsOfExperience - 6,
-    icon: <Database className="w-6 h-6" />,
-    categoryKey: "skillOracleCategory",
-    descriptionKey: "skillOracleDescription",
-  },
-  {
-    nameKey: "skillDockerName",
-    year: yearsOfExperience - 4,
-    icon: <Cloud className="w-6 h-6" />,
-    categoryKey: "skillDockerCategory",
-    descriptionKey: "skillDockerDescription",
-  },
-  {
-    nameKey: "skillKubernetesName",
-    year: yearsOfExperience - 7,
-    icon: <Cloud className="w-6 h-6" />,
-    categoryKey: "skillKubernetesCategory",
-    descriptionKey: "skillKubernetesDescription",
-  },
-  {
-    nameKey: "skillBicepName",
-    year: yearsOfExperience - 7.5,
-    icon: <Cloud className="w-6 h-6" />,
-    categoryKey: "skillBicepCategory",
-    descriptionKey: "skillBicepDescription",
-  },
-  {
-    nameKey: "skillTerraformName",
-    year: yearsOfExperience - 6,
-    icon: <Cloud className="w-6 h-6" />,
-    categoryKey: "skillTerraformCategory",
-    descriptionKey: "skillTerraformDescription",
-  },
-]
 
 // Maior valor real da lista — a barra e proporcional a isso, nao a uma
 // constante solta. Se um dia a skill mais antiga mudar, a escala acompanha.
@@ -194,14 +88,6 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
 
   const { t, language } = useLanguage()
 
-  // Map skill name keys to GitHub language identifiers
-  const skillToGithubLanguage: Record<string, string> = {
-    skillCSharpName: "C#",
-    skillGoName: "Go",
-    skillTypeScriptName: "TypeScript",
-    skillSwiftUIName: "Swift",
-  }
-
   // Helper functions for translation
   function getSkillName(skill: Skill) {
     return t(skill.nameKey)
@@ -213,8 +99,11 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
     return t(skill.descriptionKey)
   }
 
+  /* A linguagem vem da propria skill (lib/skills.tsx). Era um Record local
+     com quatro entradas, que duplicava — e contradizia — a lista do
+     lib/github.ts. */
   function getGithubLanguage(skill: Skill): string | null {
-    return skillToGithubLanguage[skill.nameKey] || null
+    return skill.github ?? null
   }
 
   // Handle skill click with auto-scroll for both mobile and desktop
@@ -260,7 +149,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
   return (
     <section id="skills" className="py-20 px-4 md:px-8 relative overflow-hidden">
       {/* Background grid pattern */}
-      <div className="absolute inset-0 bg-blue-50 dark:bg-slate-900 opacity-70">
+      <div className="absolute inset-0 bg-areia-50 dark:bg-navy-900 opacity-70">
         <div
           className="absolute inset-0"
           style={{
@@ -308,10 +197,10 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                     scale: 1.05,
                     boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
                   }}
-                  className={`bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl p-6 border transition-all cursor-pointer ${
+                  className={`bg-white/80 dark:bg-navy-800/80 backdrop-blur-sm rounded-xl p-6 border transition-all cursor-pointer ${
                     activeSkill?.nameKey === skill.nameKey 
                       ? 'border-blue-500 dark:border-orange-500 ring-2 ring-blue-200 dark:ring-orange-200' 
-                      : 'border-blue-100 dark:border-slate-700 hover:border-blue-300 dark:hover:border-orange-800'
+                      : 'border-blue-100 dark:border-navy-700 hover:border-blue-300 dark:hover:border-orange-800'
                   }`}
                   onClick={() => handleSkillClick(skill)}
                   onAnimationComplete={() => index === skills.length - 1 ? setIsLoaded(true) : null}
@@ -321,12 +210,15 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                       from-blue-400 to-blue-600
                       dark:from-orange-400 dark:to-orange-600
                      rounded-t-xl"
-                    style={{ opacity: Math.max(0.25, skill.year / yearsOfExperience) }}
+                    /* Skill encerrada entra mais apagada: a barra do topo indicava so
+                         duracao, entao uma skill longa que eu nao uso mais aparecia
+                         tao solida quanto a atual de mesma duracao. */
+                      style={{ opacity: (skill.fim ? 0.45 : 1) * Math.max(0.25, skill.year / yearsOfExperience) }}
                   ></div>
 
                   <div className="flex flex-col items-center text-center h-full">
                     <div className="mb-3 p-3 rounded-full
-                     bg-blue-100/50 dark:bg-slate-700/50
+                     bg-blue-100/50 dark:bg-navy-700/50
                      text-blue-600 dark:text-orange-500">
                       {skill.icon}
                     </div>
@@ -357,7 +249,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                         JS lento), a barra fica invisivel de novo.
                         A largura e a informacao; ela nao pode depender de nada.
                       */}
-                      <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-slate-200 dark:bg-navy-700 rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full bg-gradient-to-r
                            from-blue-400 to-blue-600
@@ -385,7 +277,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
           <motion.div
             ref={detailsRef}
             className="lg:col-span-1
-            bg-white/80 dark:bg-slate-800/80
+            bg-white/80 dark:bg-navy-800/80
             backdrop-blur-sm rounded-xl p-6 h-full border
             border-blue-100 dark:border-orange-700 
             lg:sticky lg:top-24
@@ -411,7 +303,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg
-                   bg-blue-100/50 dark:bg-slate-700/50
+                   bg-blue-100/50 dark:bg-navy-700/50
                    text-blue-600 dark:text-orange-500">
                     {activeSkill.icon}
                   </div>
@@ -424,7 +316,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                 <div>
                   <div className="text-sm text-slate-600 dark:text-slate-400 mb-2">{t("proficiencyLevel")}</div>
                   {/* mesma regra do card: a largura nao depende de animacao */}
-                  <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-slate-200 dark:bg-navy-700 rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full bg-gradient-to-r
                            from-blue-400 to-blue-600
@@ -470,8 +362,8 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.3 }}
                             className="bg-gradient-to-br
-                             from-white to-blue-50
-                              dark:from-slate-800 dark:to-slate-900
+                             from-white to-areia-50
+                              dark:from-navy-800 dark:to-navy-900
                               rounded-lg shadow-sm
                               border border-blue-100
                             dark:border-orange-700/30
@@ -517,14 +409,14 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                             href={`https://github.com/vinirossado?tab=repositories&q=&language=${getGithubLanguage(activeSkill)}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block text-center text-xs text-blue-600 hover:text-blue-800 dark:text-orange-400 dark:hover:text-orange-300 py-2 bg-blue-50 dark:bg-slate-800 rounded-md border border-blue-100 dark:border-orange-700/30 hover:bg-blue-100 dark:hover:bg-slate-700 transition-colors"
+                            className="block text-center text-xs text-blue-600 hover:text-blue-800 dark:text-orange-400 dark:hover:text-orange-300 py-2 bg-areia-50 dark:bg-navy-800 rounded-md border border-blue-100 dark:border-orange-700/30 hover:bg-blue-100 dark:hover:bg-slate-700 transition-colors"
                           >
                             {t("seeAllRepos").replace("{count}", String(filteredRepos.length - 5))}
                           </a>
                         )}
                       </div>
                     ) : (
-                      <div className="bg-blue-50/50 dark:bg-slate-800/50 rounded-lg p-4 text-center">
+                      <div className="bg-areia-50/50 dark:bg-navy-800/50 rounded-lg p-4 text-center">
                         <p className="text-sm text-slate-600 dark:text-slate-300">{t("noReposFound")}</p>
                         <a
                           href={`https://github.com/vinirossado`}
@@ -555,14 +447,14 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
           transition={{ duration: 0.6, delay: 0.7 }}
         >
           {Object.entries(categories).map(([category, categorySkills], index) => (
-            <div key={category} className="bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm shadow-xl rounded-xl p-5 border border-blue-100 dark:border-slate-700">
+            <div key={category} className="bg-white/70 dark:bg-navy-800/70 backdrop-blur-sm shadow-xl rounded-xl p-5 border border-blue-100 dark:border-navy-700">
               <h3 className="font-bold text-slate-800  dark:text-white mb-3">{category}</h3>
               <div className="space-y-2">
                 {categorySkills.map((skill) => (
                   <div key={skill.nameKey} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                     <div className="mb-3 p-3 rounded-full
-                     bg-blue-100/50 dark:bg-slate-700/50
+                     bg-blue-100/50 dark:bg-navy-700/50
                      text-blue-600 dark:text-orange-500">
                       {skill.icon}
                     </div>
@@ -572,7 +464,7 @@ export default function Skills({ repos = [] }: { repos?: RepoResumo[] }) {
                     {/* Terceiro lugar que renderiza a duracao — os outros dois
                         sao o card e o painel de detalhes. Os tres passam pelo
                         mesmo formatarDuracao para nao divergirem de novo. */}
-                    <span className="text-xs font-medium px-2 py-1 bg-blue-100 dark:bg-slate-700 text-blue-700 dark:text-orange-400 rounded-full">
+                    <span className="text-xs font-medium px-2 py-1 bg-blue-100 dark:bg-navy-700 text-blue-700 dark:text-orange-400 rounded-full">
                       {formatarDuracao(skill.year, t, language)}
                     </span>
                   </div>

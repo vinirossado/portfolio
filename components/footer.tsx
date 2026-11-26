@@ -22,12 +22,12 @@ export default function Footer() {
   const { t } = useLanguage()
 
   return (
-    <footer className="py-10 px-4 md:px-8 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
+    <footer className="py-10 px-4 md:px-8 bg-areia-100 dark:bg-navy-800 border-t border-slate-200 dark:border-navy-700">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <h3 className="text-xl font-bold text-slate-800 dark:text-white">Vinicius Rossado</h3>
-            <p className="text-slate-600 dark:text-slate-200 mt-1">{t("fullstackDev")}</p>
+            <p className="text-slate-600 dark:text-slate-200 mt-1">{t("seniorEngineer")}</p>
           </div>
 
           <div className="flex gap-4 items-center">
@@ -35,8 +35,8 @@ export default function Footer() {
             <a
               target="_blank"
               href="https://www.github.com/vinirossado"
-              className="w-10 h-10 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center text-slate-700
-              dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50
+              className="w-10 h-10 bg-white dark:bg-navy-700 rounded-full flex items-center justify-center text-slate-700
+              dark:text-slate-300 hover:text-blue-600 hover:bg-areia-50 dark:hover:bg-navy-600
                transition-colors shadow-sm"
               aria-label="Github"
             >
@@ -45,8 +45,8 @@ export default function Footer() {
             <a
               target="_blank"
               href="https://www.linkedin.com/in/viniciusrossado/"
-              className="w-10 h-10 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center text-slate-700
-              dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50
+              className="w-10 h-10 bg-white dark:bg-navy-700 rounded-full flex items-center justify-center text-slate-700
+              dark:text-slate-300 hover:text-blue-600 hover:bg-areia-50 dark:hover:bg-navy-600
                transition-colors shadow-sm"              aria-label="LinkedIn"
             >
               <Linkedin size={20} />
@@ -56,8 +56,8 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               href="https://medium.com/@viniciusrossado"
-              className="w-10 h-10 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center text-slate-700
-              dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50
+              className="w-10 h-10 bg-white dark:bg-navy-700 rounded-full flex items-center justify-center text-slate-700
+              dark:text-slate-300 hover:text-blue-600 hover:bg-areia-50 dark:hover:bg-navy-600
                transition-colors shadow-sm"
               aria-label="Medium"
             >
@@ -67,8 +67,8 @@ export default function Footer() {
             <a
               target="_blank"
               href="https://www.instagram.com/vinirossado"
-              className="w-10 h-10 bg-white dark:bg-slate-700 rounded-full flex items-center justify-center text-slate-700
-              dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50
+              className="w-10 h-10 bg-white dark:bg-navy-700 rounded-full flex items-center justify-center text-slate-700
+              dark:text-slate-300 hover:text-blue-600 hover:bg-areia-50 dark:hover:bg-navy-600
                transition-colors shadow-sm"              aria-label="Instagram"
             >
               <Instagram size={20} />

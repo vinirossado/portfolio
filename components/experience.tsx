@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Calendar, MapPin, Briefcase, ChevronDown, ChevronUp, ExternalLink } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import PadraoDeFundo from "@/components/padrao-de-fundo"
 
 const experiences = [
   {
@@ -160,25 +161,17 @@ export default function Experience() {
       case "cloud":
         return "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300"
       default:
-        return "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
+        return "bg-areia-100 text-slate-700 dark:bg-navy-700 dark:text-slate-300"
     }
   }
 
   return (
     <section
       id="experience"
-      className="py-20 px-4 md:px-8 bg-gradient-to-b from-blue-50 dark:from-slate-800 to-white dark:to-slate-900 relative overflow-hidden"
+      className="py-20 px-4 md:px-8 bg-gradient-to-b from-areia-50 dark:from-navy-800 to-white dark:to-navy-900 relative overflow-hidden"
     >
       {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%231E3A8A' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundSize: "30px 30px",
-          }}
-        ></div>
-      </div>
+      <PadraoDeFundo />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
@@ -225,8 +218,8 @@ export default function Experience() {
                     exp.current
                       ? "bg-blue-600 border-blue-200 dark:bg-orange-500 dark:border-orange-900"
                       : exp.featured
-                        ? "bg-blue-400 border-blue-100 dark:bg-orange-700 dark:border-slate-800"
-                        : "bg-slate-300 border-slate-100 dark:bg-slate-600 dark:border-slate-800"
+                        ? "bg-blue-400 border-blue-100 dark:bg-orange-700 dark:border-navy-800"
+                        : "bg-slate-300 border-slate-100 dark:bg-slate-600 dark:border-navy-800"
                   }`}
                 >
                   {exp.current && (
@@ -236,22 +229,22 @@ export default function Experience() {
               </div>
 
               <div
-                className={`bg-white dark:bg-slate-800/95 rounded-xl shadow-md overflow-hidden border transition-shadow hover:shadow-lg ${
+                className={`bg-white dark:bg-navy-800/95 rounded-xl shadow-md overflow-hidden border transition-shadow hover:shadow-lg ${
                   exp.current
                     ? "border-blue-300 dark:border-orange-700/70 ring-1 ring-blue-200/60 dark:ring-orange-900/40"
                     : exp.featured
                       ? "border-blue-200 dark:border-orange-900/50"
-                      : "border-slate-200 dark:border-slate-700"
+                      : "border-slate-200 dark:border-navy-700"
                 }`}
               >
               {/* Experience header */}
-              <div className={`p-6 ${exp.featured ? "bg-gradient-to-r from-blue-50 to-white dark:from-slate-800 dark:to-slate-800" : ""}`}>
+              <div className={`p-6 ${exp.featured ? "bg-gradient-to-r from-areia-50 to-white dark:from-navy-800 dark:to-navy-800" : ""}`}>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div className="flex items-start gap-4">
                     <div
                       className={`p-3 rounded-lg ${exp.featured
-                        ? "bg-blue-100 text-blue-600 dark:bg-slate-700 dark:text-orange-500"
-                        : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400"
+                        ? "bg-blue-100 text-blue-600 dark:bg-navy-700 dark:text-orange-500"
+                        : "bg-areia-100 text-slate-600 dark:bg-navy-700 dark:text-slate-400"
                       } flex-shrink-0`}
                     >
                       <Briefcase className="w-6 h-6" />
@@ -342,9 +335,9 @@ export default function Experience() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className={`px-6 pb-6 ${exp.featured ? "bg-gradient-to-r from-blue-50 to-white dark:from-slate-800 dark:to-slate-800" : "dark:bg-slate-800"}`}
+                  className={`px-6 pb-6 ${exp.featured ? "bg-gradient-to-r from-areia-50 to-white dark:from-navy-800 dark:to-navy-800" : "dark:bg-navy-800"}`}
                 >
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-700">
+                  <div className="pt-4 border-t border-slate-100 dark:border-navy-700">
                     <h4 className="font-medium text-slate-800 dark:text-white mb-3">{t("responsibilities")}</h4>
                     <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
                       {exp.responsibilityKeys.map((key) => (

@@ -44,7 +44,7 @@ export function GifPreview({ src, alt, className = "" }: { src: string; alt: str
   }, [src])
 
   return (
-    <div className={`relative overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-700 ${className}`} style={{ minHeight: '200px' }}>
+    <div className={`relative overflow-hidden rounded-lg bg-slate-200 dark:bg-navy-700 ${className}`} style={{ minHeight: '200px' }}>
       {isLoading && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
@@ -342,7 +342,7 @@ export default function ProjectMedia({
     
     // Fallback placeholder
     return (
-      <div className="w-full h-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+      <div className="w-full h-full bg-slate-200 dark:bg-navy-700 flex items-center justify-center">
         <div className="text-slate-500 dark:text-slate-400 text-center">
           <div className="text-sm">No preview available</div>
         </div>
@@ -383,14 +383,14 @@ export function ProjectMediaShowcase({
     <div className="space-y-4">
       {/* Tabs */}
       {tabs.length > 1 && (
-        <div className="flex space-x-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+        <div className="flex space-x-1 bg-areia-100 dark:bg-navy-800 rounded-lg p-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex-1 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-navy-700 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >

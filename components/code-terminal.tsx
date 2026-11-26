@@ -135,7 +135,23 @@ export default function CodeTerminal({ snippets }: CodeTerminalProps) {
     const prefersReduced = useReducedMotion()
     const terminalRef = useRef<HTMLDivElement>(null)
 
-    const [ativa, setAtiva] = useState(0)
+    /*
+      A aba que abre e F#, nao C#.
+
+      Procura pelo id em vez de fixar um indice: o default era `useState(0)`,
+      que significa "o primeiro do array" — entao reordenar os snippets em
+      lib/terminal-snippets.ts mudaria em silencio qual linguagem o visitante
+      ve primeiro. Com a busca por id, a ordem das abas e a aba inicial viram
+      duas decisoes separadas, que e o que elas sao.
+
+      F# porque e a linguagem do trabalho atual (lib/career.ts, e a secao /now
+      descreve a transicao vinda de C# orientado a objetos).
+    */
+    const LINGUAGEM_INICIAL: LinguagemTerminal = "fsharp"
+    const [ativa, setAtiva] = useState(() => {
+      const i = snippets.findIndex((s) => s.id === LINGUAGEM_INICIAL)
+      return i >= 0 ? i : 0
+    })
     /*
       Cada linguagem e digitada UMA vez.
 
@@ -279,7 +295,7 @@ export default function CodeTerminal({ snippets }: CodeTerminalProps) {
             className="hidden md:block"
         >
             <div className="bg-slate-900/90 dark:bg-black/80 backdrop-blur-md rounded-lg border border-slate-700/50 dark:border-orange-900/30 shadow-xl overflow-hidden">
-                <div className="flex items-center px-4 py-2 bg-slate-800/80 dark:bg-slate-900/80 border-b border-slate-700/50 dark:border-orange-900/30">
+                <div className="flex items-center px-4 py-2 bg-slate-800/80 dark:bg-navy-900/80 border-b border-slate-700/50 dark:border-orange-900/30">
                     <div className="flex space-x-2">
                         <div className="w-3 h-3 rounded-full bg-red-500"></div>
                         <div className="w-3 h-3 rounded-full bg-yellow-500"></div>

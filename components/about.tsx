@@ -2,47 +2,73 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, } from "react"
-import { Code, Database, Globe, Server, Zap } from "lucide-react"
+import { Code, CreditCard, Network, Smartphone, Terminal } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { EMPRESA_ATUAL } from "@/lib/career"
+import PadraoDeFundo from "@/components/padrao-de-fundo"
+
+/**
+ * O nome da empresa vem de lib/career.ts, nao do texto traduzido.
+ *
+ * Escrever "The LEGO Group" dentro das quatro strings criaria uma quinta copia
+ * do nome — e o career.ts existe precisamente porque Hero, /now e a timeline
+ * "so ficavam em sincronia por disciplina". O `t()` nao interpola (a assinatura
+ * e `(key: string) => string` e mudar isso mexeria em 14 arquivos), entao a
+ * troca acontece aqui, so onde e necessaria.
+ */
+function comEmpresa(texto: string) {
+  return texto.replace(/\{empresa\}/g, EMPRESA_ATUAL.nome)
+}
 
 export default function About() {
   const { t } = useLanguage()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px 15% 0px" })
 
-  const services = [
+  /*
+    Dominios em que eu trabalho, e nao servicos que eu ofereco. O conteudo
+    anterior prometia "APIs robustas com Node.js, Express e TypeScript" — e
+    `Express` aparecia num unico lugar do site, este card. Nenhum dos 9
+    projetos usa Node ou Express. Cada um dos quatro abaixo tem um projeto ou
+    um emprego da propria pagina por tras.
+  */
+  /*
+    Dominios em que eu trabalho, e nao servicos que eu ofereco. O conteudo
+    anterior prometia "APIs robustas com Node.js, Express e TypeScript" — e
+    `Express` aparecia num unico lugar do site, este card. Nenhum dos 9
+    projetos usa Node ou Express.
+
+    A ordem e cronologica ao contrario: o que eu faco HOJE vem primeiro. Antes
+    abria com KYC, que e o trabalho mais antigo da lista.
+  */
+  const dominios = [
     {
-      icon: <Code className="w-5 h-5" />,
-      title: t("frontendDev"),
-      description: t("aboutServiceFrontend"),
+      icon: <Network className="w-5 h-5" />,
+      title: t("aboutDomainEvents"),
+      description: comEmpresa(t("aboutDomainEventsBody")),
     },
     {
-      icon: <Server className="w-5 h-5" />,
-      title: t("backendDev"),
-      description: t("aboutServiceBackend"),
+      icon: <CreditCard className="w-5 h-5" />,
+      title: t("aboutDomainPayments"),
+      description: t("aboutDomainPaymentsBody"),
     },
     {
-      icon: <Database className="w-5 h-5" />,
-      title: t("database"),
-      description: t("aboutServiceDatabase"),
+      icon: <Smartphone className="w-5 h-5" />,
+      title: t("aboutDomainMobile"),
+      description: t("aboutDomainMobileBody"),
     },
     {
-      icon: <Globe className="w-5 h-5" />,
-      title: t("fullWebApps"),
-      description: t("aboutServiceFullWebApps"),
+      icon: <Terminal className="w-5 h-5" />,
+      title: t("aboutDomainTooling"),
+      description: t("aboutDomainToolingBody"),
     },
   ]
 
   return (
     <section id="about" className="py-20 px-4 md:px-8 relative overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-white dark:bg-slate-900">
-        <div
-          className="absolute inset-0 opacity-5 dark:opacity-10"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%231E40AF' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        ></div>
+      <div className="absolute inset-0 bg-white dark:bg-navy-900">
+        <PadraoDeFundo />
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -64,17 +90,34 @@ export default function About() {
           >
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full blur-md opacity-70"></div>
-              <div className="relative aspect-square max-w-md mx-auto rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl">
+              <div className="relative aspect-square max-w-md mx-auto rounded-full overflow-hidden border-4 border-white dark:border-navy-800 shadow-xl">
+                {/*
+                  O nome do arquivo carrega o hash do conteudo.
+
+                  Sem ele a troca da foto nao chega a quem ja visitou: o caminho
+                  continuaria o mesmo, entao o navegador — e o CDN do Azure —
+                  servem a versao em cache. Aconteceu exatamente isso aqui: a
+                  foto foi trocada e a pagina seguiu mostrando a anterior. Com o
+                  hash no nome, conteudo novo e URL nova, e o cache deixa de ser
+                  um problema por construcao. Ao trocar a foto, recalcule o hash
+                  (`md5 -q arquivo | cut -c1-8`) e atualize esta linha.
+
+                  `objectPosition` em 25% e nao no centro porque a foto e um
+                  plano aberto: a figura fica no terco superior, e um recorte
+                  centralizado jogava a cabeca contra a borda do circulo, que e
+                  onde a mascara corta mais.
+                */}
                 <img
-                  src="/profilepic.jpeg"
-                  alt="Foto de perfil"
+                  src="/vinicius.b8a07633.webp"
+                  alt="Vinicius Rossado"
                   className="w-full h-full object-cover"
+                  style={{ objectPosition: "center 25%" }}
                 />
               </div>
 
               {/* Tech badges */}
               <motion.div
-                className="absolute -bottom-5 -right-5 bg-white dark:bg-slate-800 rounded-full shadow-lg p-3 border border-blue-100 dark:border-slate-700"
+                className="absolute -bottom-5 -right-5 bg-white dark:bg-navy-800 rounded-full shadow-lg p-3 border border-blue-100 dark:border-navy-700"
                 initial={{ scale: 0 }}
                 animate={isInView ? { scale: 1 } : {}}
                 transition={{ duration: 0.4, delay: 0.6, type: "spring" }}
@@ -83,7 +126,7 @@ export default function About() {
               </motion.div>
 
               <motion.div
-                className="absolute -top-5 -left-5 bg-white dark:bg-slate-800  rounded-full shadow-lg p-3 border border-blue-100  dark:border-slate-700"
+                className="absolute -top-5 -left-5 bg-white dark:bg-navy-800  rounded-full shadow-lg p-3 border border-blue-100  dark:border-navy-700"
                 initial={{ scale: 0 }}
                 animate={isInView ? { scale: 1 } : {}}
                 transition={{ duration: 0.4, delay: 0.7, type: "spring" }}
@@ -100,14 +143,14 @@ export default function About() {
             className="space-y-6"
           >
             <div className="inline-block px-3 py-1 bg-blue-100 dark:bg-orange-900/50 text-blue-700 dark:text-orange-400 rounded-full text-sm font-medium">
-              {t("fullstackDev")}
+              {t("seniorEngineer")}
             </div>
 
             <h3 className="text-2xl font-bold text-slate-800 dark:text-white">{t("transformingIdeas")}</h3>
 
             <div className="space-y-4 text-slate-700 dark:text-slate-300">
-              <p className="text-lg">{t("aboutIntro1")}</p>
-              <p>{t("aboutIntro2")}</p>
+              <p className="text-lg">{comEmpresa(t("aboutIntro1"))}</p>
+              <p>{comEmpresa(t("aboutIntro2"))}</p>
               <p>{t("aboutIntro3")}</p>
             </div>
 
@@ -121,11 +164,11 @@ export default function About() {
               </a>
               <a
                 href="#projects"
-                className="px-6 py-3 bg-slate-100 hover:bg-slate-200
-                 dark:bg-slate-800 dark:hover:bg-slate-700
+                className="px-6 py-3 bg-areia-100 hover:bg-slate-200
+                 dark:bg-navy-800 dark:hover:bg-slate-700
                   text-slate-800 dark:text-white
                    rounded-lg font-medium transition-all
-                    border border-slate-200 dark:border-slate-700">
+                    border border-slate-200 dark:border-navy-700">
                 {t("seeProjects")}
               </a>
             </div>
@@ -139,23 +182,28 @@ export default function About() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          {services.map((service, index) => (
+          {dominios.map((service, index) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.7 + index * 0.1 }}
-              className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all hover:shadow-xl group"
+              className="bg-white dark:bg-navy-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-navy-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all hover:shadow-xl group"
             >
               <div className="flex flex-col h-full">
-                <div className="p-3 rounded-lg bg-blue-100 dark:bg-slate-700 text-blue-600 dark:text-orange-500 w-fit mb-4 group-hover:bg-blue-600 dark:group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                <div className="p-3 rounded-lg bg-blue-100 dark:bg-navy-700 text-blue-600 dark:text-orange-500 w-fit mb-4 group-hover:bg-blue-600 dark:group-hover:bg-orange-600 group-hover:text-white transition-colors">
                   {service.icon}
                 </div>
 
                 <h3 className="font-bold text-slate-800 dark:text-white mb-2">{service.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-200 flex-grow">{service.description}</p>
 
-                <div className="mt-4 h-0.5 w-12 bg-blue-200 dark:bg-orange-700 group-hover:w-full transition-all duration-300"></div>
+                <div /* Ambar nos DOIS temas, e nao azul no claro / laranja no escuro.
+                  E o unico detalhe que nao troca de cor junto com o tema, de
+                  proposito: amarra os dois a mesma foto do Hero, onde a luz dos
+                  postes e ambar tanto de dia quanto de noite. Fica nos tracinhos
+                  decorativos e nao nos botoes — acento, nao acao. */
+              className="mt-4 h-0.5 w-12 bg-amber-400 dark:bg-amber-500 group-hover:w-full transition-all duration-300"></div>
               </div>
             </motion.div>
           ))}

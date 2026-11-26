@@ -71,7 +71,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
   ]
 
   return (
-    <section id="now" className="py-20 px-4 md:px-8 bg-white dark:bg-slate-900 relative">
+    <section id="now" className="py-20 px-4 md:px-8 bg-white dark:bg-navy-900 relative">
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-white mb-3 text-center"
@@ -103,14 +103,19 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
-              className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all hover:shadow-xl group"
+              className="bg-white dark:bg-navy-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-navy-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all hover:shadow-xl group"
             >
-              <div className="p-3 rounded-lg bg-blue-100 dark:bg-slate-700 text-blue-600 dark:text-orange-500 w-fit mb-4 group-hover:bg-blue-600 dark:group-hover:bg-orange-600 group-hover:text-white transition-colors">
+              <div className="p-3 rounded-lg bg-blue-100 dark:bg-navy-700 text-blue-600 dark:text-orange-500 w-fit mb-4 group-hover:bg-blue-600 dark:group-hover:bg-orange-600 group-hover:text-white transition-colors">
                 {card.icon}
               </div>
               <h3 className="font-bold text-slate-800 dark:text-white mb-2">{t(card.titleKey)}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-300">{t(card.bodyKey)}</p>
-              <div className="mt-4 h-0.5 w-12 bg-blue-200 dark:bg-orange-700 group-hover:w-full transition-all duration-300"></div>
+              <div /* Ambar nos DOIS temas, e nao azul no claro / laranja no escuro.
+                  E o unico detalhe que nao troca de cor junto com o tema, de
+                  proposito: amarra os dois a mesma foto do Hero, onde a luz dos
+                  postes e ambar tanto de dia quanto de noite. Fica nos tracinhos
+                  decorativos e nao nos botoes — acento, nao acao. */
+              className="mt-4 h-0.5 w-12 bg-amber-400 dark:bg-amber-500 group-hover:w-full transition-all duration-300"></div>
             </motion.div>
           ))}
         </div>
@@ -140,7 +145,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                         initial={{ opacity: 0, y: 20 }}
                         animate={isInView ? { opacity: 1, y: 0 } : {}}
                         transition={{ duration: 0.5, delay: 0.45 }}
-                        className="flex flex-col bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-orange-800 hover:shadow-xl transition-all group"
+                        className="flex flex-col bg-white dark:bg-navy-800 rounded-xl overflow-hidden shadow-lg border border-slate-100 dark:border-navy-700 hover:border-blue-200 dark:hover:border-orange-800 hover:shadow-xl transition-all group"
                       >
                         {destaque.capa && (
                           <a href={destaque.link} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
@@ -151,7 +156,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                               alt=""
                               loading="lazy"
                               decoding="async"
-                              className="w-full aspect-video object-cover bg-slate-100 dark:bg-slate-700"
+                              className="w-full aspect-video object-cover bg-areia-100 dark:bg-navy-700"
                             />
                           </a>
                         )}
@@ -172,7 +177,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                             {destaque.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-slate-700 text-blue-700 dark:text-orange-400 rounded-full"
+                                className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-navy-700 text-blue-700 dark:text-orange-400 rounded-full"
                               >
                                 {tag}
                               </span>
@@ -208,7 +213,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                             initial={{ opacity: 0, y: 16 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.4, delay: 0.5 + index * 0.07 }}
-                            className="flex gap-4 bg-white dark:bg-slate-800 rounded-xl p-4 shadow-md border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-orange-800 hover:shadow-lg transition-all group"
+                            className="flex gap-4 bg-white dark:bg-navy-800 rounded-xl p-4 shadow-md border border-slate-100 dark:border-navy-700 hover:border-blue-200 dark:hover:border-orange-800 hover:shadow-lg transition-all group"
                           >
                             {post.capa && (
                               <img
@@ -216,7 +221,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                                 alt=""
                                 loading="lazy"
                                 decoding="async"
-                                className="w-24 h-24 flex-shrink-0 rounded-lg object-cover bg-slate-100 dark:bg-slate-700"
+                                className="w-24 h-24 flex-shrink-0 rounded-lg object-cover bg-areia-100 dark:bg-navy-700"
                               />
                             )}
                             <div className="flex flex-col min-w-0">
@@ -227,7 +232,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                                 {post.tags.slice(0, 3).map((tag) => (
                                   <span
                                     key={tag}
-                                    className="text-[11px] px-1.5 py-0.5 bg-blue-100 dark:bg-slate-700 text-blue-700 dark:text-orange-400 rounded-full"
+                                    className="text-[11px] px-1.5 py-0.5 bg-blue-100 dark:bg-navy-700 text-blue-700 dark:text-orange-400 rounded-full"
                                   >
                                     {tag}
                                   </span>
@@ -254,7 +259,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                   href={MEDIUM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-orange-700 hover:text-blue-600 dark:hover:text-orange-400 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-orange-700 hover:text-blue-600 dark:hover:text-orange-400 transition-colors shadow-sm"
                 >
                   {t("seeAllOnMedium")} <ExternalLink size={15} />
                 </a>
@@ -266,7 +271,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
               href={MEDIUM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block bg-white dark:bg-slate-800 rounded-xl p-8 text-center shadow-lg border border-slate-100 dark:border-slate-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all"
+              className="block bg-white dark:bg-navy-800 rounded-xl p-8 text-center shadow-lg border border-slate-100 dark:border-navy-700 hover:border-blue-200 dark:hover:border-orange-800 transition-all"
             >
               <p className="text-slate-600 dark:text-slate-300">{t("writingFallback")}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-orange-400">
@@ -288,7 +293,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="mt-16 rounded-xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg overflow-hidden"
+            className="mt-16 rounded-xl border border-slate-100 dark:border-navy-700 bg-white dark:bg-navy-800 shadow-lg overflow-hidden"
           >
             {/*
               A faixa fina no topo usa a cor dominante que a propria Apple extrai
@@ -357,7 +362,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="w-40 h-40 sm:w-44 sm:h-44 rounded-lg object-cover shadow-md bg-slate-100 dark:bg-slate-700"
+                    className="w-40 h-40 sm:w-44 sm:h-44 rounded-lg object-cover shadow-md bg-areia-100 dark:bg-navy-700"
                   />
                 </a>
               )}
@@ -418,7 +423,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                     href={playlist.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-orange-700 hover:text-blue-600 dark:hover:text-orange-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-navy-700 text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-orange-700 hover:text-blue-600 dark:hover:text-orange-400 transition-colors"
                   >
                     {t("listenOnApple")} <ArrowUpRight size={15} />
                   </a>

@@ -1,21 +1,49 @@
 "use client"
-import { Fragment } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
 import { criarSnippets } from "@/lib/terminal-snippets"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/components/language-provider"
-import { Code, Award, Briefcase, CheckCircle2, Building2, Database, Radio } from "lucide-react"
+import { Code, Award, Briefcase, CheckCircle2, Building2, Database, Radio, Eye, EyeOff } from "lucide-react"
 import CodeTerminal from "./code-terminal"
 
 interface HeroProps {
   name: string
   title: string
-  photoUrl: string
+  /* Nao e um retrato: alimenta so o `backgroundImage` desfocado da secao. O
+     nome anterior dizia "foto", e isso levou a trocar o retrato do About
+     achando que se estava trocando o fundo do Hero. */
+  wallpaperUrl: string
   yearsOfExperience?: number
 }
 
-export default function Hero({ name, title, photoUrl, yearsOfExperience = anosDeExperiencia() }: HeroProps) {
+export default function Hero({ name, title, wallpaperUrl, yearsOfExperience = anosDeExperiencia() }: HeroProps) {
   const { t } = useLanguage()
+
+  /*
+    "Ver a foto": tira o blur e mostra o wallpaper inteiro.
+
+    Trocar `cover` por `contain` e parte essencial, nao enfeite. Com `cover`
+    numa tela larga, uma foto 3:4 so aparece como uma faixa horizontal — tirar
+    o blur mostraria a mesma faixa, nitida, e nao "a foto por completo".
+    `contain` cabe a imagem inteira e o fundo escuro preenche as sobras.
+
+    Enquanto esta aberto o conteudo sai (opacidade + `pointer-events: none`):
+    o texto do hero depende do escurecimento para ser legivel, entao deixa-lo
+    sobre a foto nitida daria texto ilegivel E imagem poluida ao mesmo tempo.
+    Esc fecha, porque um modo que so sai pelo mesmo botao prende quem entrou
+    sem querer.
+  */
+  const [verFoto, setVerFoto] = useState(false)
+
+  useEffect(() => {
+    if (!verFoto) return
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVerFoto(false)
+    }
+    window.addEventListener("keydown", aoTeclar)
+    return () => window.removeEventListener("keydown", aoTeclar)
+  }, [verFoto])
   const nameWords = name.split(" ")
 
   // Os dois codigos vivem em lib/terminal-snippets.ts: o terminal precisa do
@@ -31,20 +59,30 @@ export default function Hero({ name, title, photoUrl, yearsOfExperience = anosDe
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Background image with blur */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 bg-navy-950 transition-[filter,background-size] duration-500"
         style={{
-          backgroundImage: `url(${photoUrl})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          filter: "blur(8px) brightness(0.7)",
+          backgroundImage: `url(${wallpaperUrl})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: verFoto ? "contain" : "cover",
+          /* 70% e nao "center": a foto e 3:4 e numa tela larga o `cover` corta
+             uma faixa horizontal. Centralizada, essa faixa caia no ceu — que e
+             a maior parte da imagem — e a praca com os predios ficava de fora.
+             70% desce o recorte para onde os predios estao. */
+          backgroundPosition: verFoto ? "center" : "center 70%",
+          filter: verFoto ? "none" : "blur(8px) brightness(0.7)",
         }}
       />
 
       {/* Overlay for better text visibility with gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/40 to-slate-900/60 dark:from-slate-900/80 dark:to-black/80 backdrop-blur-sm z-10" />
+      <div
+        className={`absolute inset-0 bg-gradient-to-b from-blue-900/40 to-slate-900/60 dark:from-navy-900/80 dark:to-black/80 backdrop-blur-sm z-10 transition-opacity duration-500 ${verFoto ? "opacity-0" : "opacity-100"}`}
+      />
 
       {/* Content */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+      <div
+        className={`relative z-20 w-full max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center transition-opacity duration-500 ${verFoto ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+        aria-hidden={verFoto}
+      >
         {/* Left side - Text content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -209,7 +247,7 @@ export default function Hero({ name, title, photoUrl, yearsOfExperience = anosDe
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 1.1 + index * 0.1 }}
-              className="flex items-center gap-0.5 sm:gap-1.5 bg-slate-800/50 dark:bg-slate-900/50 backdrop-blur-sm border border-slate-700/50 dark:border-orange-900/30 rounded-full px-1.5 sm:px-3 py-0.5 sm:py-1.5 text-xs text-blue-100 dark:text-orange-100"
+              className="flex items-center gap-0.5 sm:gap-1.5 bg-slate-800/50 dark:bg-navy-900/50 backdrop-blur-sm border border-slate-700/50 dark:border-orange-900/30 rounded-full px-1.5 sm:px-3 py-0.5 sm:py-1.5 text-xs text-blue-100 dark:text-orange-100"
             >
               {tech.icon}
               <span>{tech.text}</span>
@@ -234,6 +272,17 @@ export default function Hero({ name, title, photoUrl, yearsOfExperience = anosDe
           <div className="w-1 h-2 bg-white/70 dark:bg-orange-500/70 rounded-full mt-2"></div>
         </div>
       </motion.div>
+
+      {/* z-30 para continuar clicavel com o conteudo apagado. */}
+      <button
+        type="button"
+        onClick={() => setVerFoto((v) => !v)}
+        aria-pressed={verFoto}
+        className="absolute bottom-6 right-6 z-30 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+      >
+        {verFoto ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        {verFoto ? t("hidePhoto") : t("viewPhoto")}
+      </button>
     </section>
   )
 }

@@ -45,7 +45,7 @@ export default function GithubStats({ dados }: { dados: GithubDados }) {
   ]
 
   return (
-    <section id="github" className="py-20 px-4 md:px-8 bg-blue-50 dark:bg-slate-800 relative">
+    <section id="github" className="py-20 px-4 md:px-8 bg-areia-50 dark:bg-navy-800 relative">
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-white mb-3 text-center"
@@ -72,7 +72,7 @@ export default function GithubStats({ dados }: { dados: GithubDados }) {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
-              className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 text-center"
+              className="bg-white dark:bg-navy-900 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-navy-700 text-center"
             >
               <div className="flex items-center justify-center gap-2 text-blue-600 dark:text-orange-500 mb-2">
                 {n.icon}
@@ -91,7 +91,7 @@ export default function GithubStats({ dados }: { dados: GithubDados }) {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.45 }}
-          className="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700"
+          className="bg-white dark:bg-navy-900 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-navy-700"
         >
           <div className="flex items-center justify-between gap-4 mb-5">
             <h3 className="font-bold text-slate-800 dark:text-white">{t("ghLanguages")}</h3>
@@ -106,7 +106,7 @@ export default function GithubStats({ dados }: { dados: GithubDados }) {
           </div>
 
           {/* barra unica proporcional, como no GitHub */}
-          <div className="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-700 mb-5">
+          <div className="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-200 dark:bg-navy-700 mb-5">
                 {stats.languages.map((l) => (
                   <div
                     key={l.name}
@@ -128,7 +128,7 @@ export default function GithubStats({ dados }: { dados: GithubDados }) {
                 ))}
               </div>
           {stats.lastPush && (
-                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-navy-700 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <CircleDot size={12} className="text-green-500" />
                   {t("ghLastPush")}{" "}
                   {new Date(stats.lastPush).toLocaleDateString(undefined, {

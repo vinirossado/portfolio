@@ -31,11 +31,11 @@ export default async function Home() {
   ])
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+    <main className="min-h-screen bg-gradient-to-b from-areia-50 to-areia-50 dark:from-navy-900 dark:to-navy-800">
       <ThemeToggle />
       <LanguageSwitcher />
       <BuyMeACoffeeButton variant="header" />
-      <Hero name="Vinicius Rossado" title="Senior Software Engineer" photoUrl="/profilepic.jpeg" />
+      <Hero name="Vinicius Rossado" title="Senior Software Engineer" wallpaperUrl="/hero-wallpaper.webp" />
       <About />
       <Skills repos={github.lista} />
       <Projects />

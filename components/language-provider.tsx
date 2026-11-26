@@ -63,6 +63,8 @@ const translations = {
     exp0Resp4:
       "Propriedade ponta a ponta: do desenho ao container Docker rodando em producao (you build it, you run it)",
     currentlyAt: "Atualmente na",
+    viewPhoto: "Ver a foto",
+    hidePhoto: "Fechar a foto",
     welcome: "Bem-vindo ao meu portfolio",
     about: "Sobre Mim",
     skills: "Minhas Habilidades",
@@ -220,6 +222,30 @@ const translations = {
     skillTerraformCategory: "DevOps",
     skillTerraformDescription:
       "Usei junto com Bicep dependendo de onde a coisa precisava rodar. Mesma ideia, alcance maior. Ganhando mais da minha atenção agora que AWS entrou no horizonte.",
+    skillPulsarName:
+      "Apache Pulsar",
+    skillPulsarCategory:
+      "Dados e eventos",
+    skillPulsarDescription:
+      "Mensageria e streaming entre domínios: o transporte por onde os eventos atravessam os serviços na LEGO.",
+    skillEventSourcingName:
+      "Event sourcing",
+    skillEventSourcingCategory:
+      "Dados e eventos",
+    skillEventSourcingDescription:
+      "O estado como a soma do que aconteceu, e não como uma linha sobrescrita. É o modelo dos serviços que mantenho hoje.",
+    skillRdfSparqlName:
+      "RDF e SPARQL",
+    skillRdfSparqlCategory:
+      "Dados e eventos",
+    skillRdfSparqlDescription:
+      "Dado como grafo em vez de tabela: triplas em Turtle e consultas em SPARQL. Vindo de SQL, exige desaprender bastante coisa.",
+    skillOntologyName:
+      "Ontologia",
+    skillOntologyCategory:
+      "Dados e eventos",
+    skillOntologyDescription:
+      "O vocabulário comum que faz domínios diferentes falarem do mesmo objeto sem combinar schema a cada integração.",
     projectUrlShortenerTitle: "URL-Shortener",
     projectUrlShortenerDescription:
       "Plataforma para encurtar URLS sendo capaz de suportar um grade volume de dados, tendo sido feito deploy na Azure.",
@@ -299,7 +325,7 @@ const translations = {
     viewWork: "Conheça meu trabalho",
     contactMe: "Entre em contato",
     seeAll: "Ver Todos",
-    fullstackDev: "Engenheiro de Software Sênior",
+    seniorEngineer: "Engenheiro de Software Sênior",
     seeProjects: "Ver projetos",
     sendMessage: "Enviar Mensagem",
     name: "Nome",
@@ -323,11 +349,8 @@ const translations = {
     description: "Descrição",
     clickSkill: "Clique em uma habilidade para ver mais detalhes",
     transformingIdeas:
-      "Transformando ideias em experiências digitais excepcionais",
-    frontendDev: "Desenvolvimento Frontend",
-    backendDev: "Desenvolvimento Backend",
+      "Construindo os sistemas que sustentam um produto — e aprendendo em voz alta no caminho",
     database: "Banco de Dados",
-    fullWebApps: "Aplicações Web Completas",
     yearsExperience: "anos de experiência",
     seniorAchievement1: "Liderança técnica em projetos de grande escala",
     seniorAchievement2: "Arquitetura de soluções escaláveis e resilientes",
@@ -346,20 +369,28 @@ const translations = {
     expTeamCollaboration: "Colaboração efetiva com equipes multidisciplinares",
     expBestPractices: "Implementação de melhores práticas de desenvolvimento",
     expCodeReview: "Revisão de código e mentoria de desenvolvedores juniores",
-    aboutServiceFrontend:
-      "Criação de interfaces modernas e responsivas com React, Next.js e Tailwind CSS.",
-    aboutServiceBackend:
-      "Construção de APIs robustas e escaláveis com Node.js, Express e TypeScript.",
-    aboutServiceDatabase:
-      "Modelagem e otimização de bancos de dados SQL e NoSQL.",
-    aboutServiceFullWebApps:
-      "Desenvolvimento full-stack de aplicações web de ponta a ponta.",
     aboutIntro1:
-      "Olá! Sou um desenvolvedor FullStack apaixonado por criar soluções web elegantes e funcionais.",
+      "Olá, me chamo Vinicius. Sou engenheiro de software sênior na {empresa}, em Billund, e trabalho nos sistemas por trás de como um produto LEGO é desenhado e chega à prateleira.",
     aboutIntro2:
-      "Olá, me chamo Vinicius. Atualmente trabalho com Stencil e .NET Core em uma empresa financeira. Uma das minhas atividades favoritas no tempo livre (além de tocar guitarra) é criar novas arquiteturas para me desafiar com novos padrões de desenvolvimento. Além disso, um dos meus hobbies é aprender novas stacks, por exemplo, agora estou bastante interessado em Golang.",
+      "No dia a dia isso é o time PELM, dentro de Product Delivery Technology: serviços event-sourced, muito dado circulando entre domínios via Pulsar, e uma ontologia que dá a tudo isso um vocabulário comum. Vim de anos de C# orientado a objetos, então estou cobrindo a distância até o lado funcional e os knowledge graphs — F#, RDF, Turtle e SPARQL. Fora do trabalho, além de tocar guitarra, gosto de desenhar arquiteturas que ainda não têm serventia nenhuma, só para cair num padrão que eu não conheço.",
     aboutIntro3:
-      "Nos últimos anos também tenho me interessado por aprender novos idiomas e culturas, especialmente as nórdicas. Você pode me contatar por e-mail, e se quiser ver meus projetos pessoais, confira a seção de projetos.",
+      "Nos últimos anos também tenho me interessado por aprender novos idiomas e culturas, especialmente as nórdicas — algo que ficou bem mais concreto depois da mudança para a Dinamarca. Você pode me contatar por e-mail, e se quiser ver meus projetos pessoais, confira a seção de projetos.",
+    aboutDomainPayments:
+      "Pagamentos",
+    aboutDomainPaymentsBody:
+      "Quatro anos em produtos financeiros na Riverty: microserviços .NET Core e o design system que vários times usavam.",
+    aboutDomainMobile:
+      "Mobile iOS",
+    aboutDomainMobileBody:
+      "SwiftUI e Swift Data sobre backend .NET. O Tripfinity é o que está em produção.",
+    aboutDomainTooling:
+      "Ferramentas de dev",
+    aboutDomainToolingBody:
+      "GCLI e seu template avançado: scaffolding de APIs em Go com Gorm, Zap e Swagger já ligados. Nasceu de não querer repetir o mesmo setup.",
+    aboutDomainEvents:
+      "Event sourcing e ontologia",
+    aboutDomainEventsBody:
+      "Na {empresa}: serviços event-sourced, dados atravessando domínios e a modelagem semântica que os mantém falando a mesma língua.",
     // Project media translations
     viewDemo: "Ver Demo",
     watchVideo: "Assistir Vídeo",
@@ -453,24 +484,35 @@ const translations = {
     exp0Resp4:
       "End-to-end ownership: from design to the Docker container running in production (you build it, you run it)",
     currentlyAt: "Currently at",
+    viewPhoto: "View photo",
+    hidePhoto: "Close photo",
     welcome: "Welcome to my portfolio",
     about: "About Me",
     skills: "My Skills",
     seeAllRepos: "See All Repositories",
     seeAll: "See All",
-    aboutServiceFrontend:
-      "Creating modern and responsive interfaces with React, Next.js and Tailwind CSS.",
-    aboutServiceBackend:
-      "Building robust and scalable APIs with Node.js, Express and TypeScript.",
-    aboutServiceDatabase: "Modeling and optimizing SQL and NoSQL databases.",
-    aboutServiceFullWebApps:
-      "Full-stack development of end-to-end web applications.",
     aboutIntro1:
-      "Hello! I'm a Senior Software Engineer passionate about creating elegant and functional web solutions.",
+      "Hi, I'm Vinicius. I'm a senior software engineer at {empresa} in Billund, working on the systems behind how a LEGO product gets designed and makes it to the shelf.",
     aboutIntro2:
-      "Hi, I'm Vinicius. Currently working with Stencil and .NET Core at a financial company. One of my favorite things to do on my free time (besides playing the guitar) is to build new architectures in order to challenge myself with new development patterns. Besides, one of my hobbies includes learning new stacks, for instance, right now I'm quite interested in Swift / SwiftUI.",
+      "Day to day that's the PELM team, inside Product Delivery Technology: event-sourced services, a lot of data moving between domains over Pulsar, and an ontology that gives all of it one shared vocabulary. I came from years of object-oriented C#, so I'm closing the distance to the functional side and to knowledge graphs — F#, RDF, Turtle and SPARQL. Outside work, besides playing the guitar, I like designing architectures that have no use yet, just to land in a pattern I don't know.",
     aboutIntro3:
-      "For the past few years I've also been interested in learning new languages and cultures, especially the nordic ones. You can reach me at my e-mail, if you want to see my personal projects, check out projects section.",
+      "For the past few years I've also been interested in learning new languages and cultures, especially the Nordic ones — which got a lot more concrete after moving to Denmark. You can reach me by e-mail, and if you want to see my personal projects, check the projects section.",
+    aboutDomainPayments:
+      "Payments",
+    aboutDomainPaymentsBody:
+      "Four years on financial products at Riverty: .NET Core microservices and the design system several teams built on.",
+    aboutDomainMobile:
+      "iOS mobile",
+    aboutDomainMobileBody:
+      "SwiftUI and Swift Data over a .NET backend. Tripfinity is the one in production.",
+    aboutDomainTooling:
+      "Developer tooling",
+    aboutDomainToolingBody:
+      "GCLI and its advanced template: Go API scaffolding with Gorm, Zap and Swagger already wired. It came out of not wanting to repeat the same setup.",
+    aboutDomainEvents:
+      "Event sourcing & ontology",
+    aboutDomainEventsBody:
+      "At {empresa}: event-sourced services, data crossing domains, and the semantic modelling that keeps them speaking one language.",
     projects: "Recent Projects",
     exp1Title: "Senior Software Engineer",
     exp1Company: "Riverty",
@@ -622,6 +664,30 @@ const translations = {
     skillTerraformCategory: "DevOps",
     skillTerraformDescription:
       "Used alongside Bicep depending on where things had to run. Same idea, wider reach. Getting more of my attention now that AWS is on the horizon.",
+    skillPulsarName:
+      "Apache Pulsar",
+    skillPulsarCategory:
+      "Data & events",
+    skillPulsarDescription:
+      "Messaging and streaming across domains: how events travel between services at LEGO.",
+    skillEventSourcingName:
+      "Event sourcing",
+    skillEventSourcingCategory:
+      "Data & events",
+    skillEventSourcingDescription:
+      "State as the sum of what happened, not a row overwritten in place. It is the model behind the services I work on today.",
+    skillRdfSparqlName:
+      "RDF & SPARQL",
+    skillRdfSparqlCategory:
+      "Data & events",
+    skillRdfSparqlDescription:
+      "Data as a graph instead of a table: triples in Turtle, queries in SPARQL. Coming from SQL, it takes a fair amount of unlearning.",
+    skillOntologyName:
+      "Ontology",
+    skillOntologyCategory:
+      "Data & events",
+    skillOntologyDescription:
+      "The shared vocabulary that lets different domains talk about the same thing without negotiating a schema per integration.",
     projectUrlShortenerTitle: "URL-Shortener",
     projectUrlShortenerDescription:
       "Platform for shortening URLs, capable of supporting a large volume of data, deployed on Azure.",
@@ -699,7 +765,7 @@ const translations = {
     contact: "Contact Me",
     viewWork: "View my work",
     contactMe: "Contact me",
-    fullstackDev: "Senior Software Engineer",
+    seniorEngineer: "Senior Software Engineer",
     seeProjects: "See projects",
     sendMessage: "Send Message",
     name: "Name",
@@ -723,11 +789,8 @@ const translations = {
     description: "Description",
     clickSkill: "Click on a skill to see more details",
     transformingIdeas:
-      "Transforming ideas into exceptional digital experiences",
-    frontendDev: "Frontend Development",
-    backendDev: "Backend Development",
+      "Building the systems a product runs on — and learning out loud along the way",
     database: "Database",
-    fullWebApps: "Full Web Applications",
     yearsExperience: "years of experience",
     seniorAchievement1: "Technical leadership in large-scale projects",
     seniorAchievement2: "Architecture of scalable and resilient solutions",
@@ -835,6 +898,8 @@ const translations = {
     exp0Resp4:
       "Полная ответственность: от проектирования до Docker-контейнера в продуктиве (you build it, you run it)",
     currentlyAt: "Сейчас в",
+    viewPhoto: "Посмотреть фото",
+    hidePhoto: "Закрыть фото",
     welcome: "Добро пожаловать в мое портфолио",
     about: "Обо мне",
     seeAllRepos: "Посмотреть все репозитории",
@@ -844,7 +909,7 @@ const translations = {
     contact: "Связаться со мной",
     viewWork: "Посмотреть мои работы",
     contactMe: "Связаться со мной",
-    fullstackDev: "Старший инженер-программист",
+    seniorEngineer: "Старший инженер-программист",
     seeProjects: "Посмотреть проекты",
     sendMessage: "Отправить сообщение",
     name: "Имя",
@@ -861,30 +926,36 @@ const translations = {
     seeMoreGithub: "Смотреть больше на GitHub",
     buyMeACoffee: "Купить мне кофе",
     checkoutMyLinkedIn: "LinkedIn",
-    aboutServiceFrontend:
-      "Создание современных и адаптивных интерфейсов с помощью React, Next.js и Tailwind CSS.",
-    aboutServiceBackend:
-      "Разработка надёжных и масштабируемых API с Node.js, Express и TypeScript.",
-    aboutServiceDatabase: "Моделирование и оптимизация SQL и NoSQL баз данных.",
-    aboutServiceFullWebApps:
-      "Full-stack разработка веб-приложений от начала до конца.",
     aboutIntro1:
-      "Привет! Я FullStack-разработчик, увлечённый созданием элегантных и функциональных веб-решений.",
+      "Привет, я Винисиус. Старший инженер-программист в {empresa} в Биллунне: работаю над системами, которые стоят за тем, как продукт LEGO проектируется и доходит до полки.",
     aboutIntro2:
-      "Привет, я Винисиус. Сейчас работаю со Stencil и .NET Core в финансовой компании. В свободное время (кроме игры на гитаре) люблю строить новые архитектуры, чтобы бросать себе вызов новыми паттернами разработки. Также мне нравится изучать новые стеки — например, сейчас интересуюсь Golang.",
+      "Изо дня в день это команда PELM в Product Delivery Technology: event-sourced сервисы, много данных, идущих между доменами через Pulsar, и онтология, которая даёт всему этому общий словарь. За плечами годы объектно-ориентированного C#, поэтому сейчас я осваиваю функциональную сторону и графы знаний — F#, RDF, Turtle и SPARQL. Вне работы, кроме игры на гитаре, люблю проектировать архитектуры, которым пока нет применения, просто чтобы попасть в незнакомый паттерн.",
     aboutIntro3:
-      "В последние годы я также интересуюсь изучением новых языков и культур, особенно северных. Связаться со мной можно по e-mail, а если хотите увидеть мои личные проекты — смотрите раздел проектов.",
+      "В последние годы я также интересуюсь изучением новых языков и культур, особенно северных — и это стало куда более предметным после переезда в Данию. Связаться со мной можно по e-mail, а если хотите увидеть мои личные проекты — смотрите раздел проектов.",
+    aboutDomainPayments:
+      "Платежи",
+    aboutDomainPaymentsBody:
+      "Четыре года над финансовыми продуктами в Riverty: микросервисы .NET Core и дизайн-система, которой пользовались несколько команд.",
+    aboutDomainMobile:
+      "Мобильная разработка под iOS",
+    aboutDomainMobileBody:
+      "SwiftUI и Swift Data поверх бэкенда на .NET. Tripfinity — тот, что в продакшене.",
+    aboutDomainTooling:
+      "Инструменты разработчика",
+    aboutDomainToolingBody:
+      "GCLI и его расширенный шаблон: генерация API на Go с уже подключёнными Gorm, Zap и Swagger. Вырос из нежелания повторять одну и ту же настройку.",
+    aboutDomainEvents:
+      "Event sourcing и онтология",
+    aboutDomainEventsBody:
+      "В {empresa}: event-sourced сервисы, данные между доменами и семантическое моделирование, благодаря которому они говорят на одном языке.",
     fromYear: "0",
     untilYear: "Лет",
     skillDetails: "Детали",
     proficiencyLevel: "Опыт работы",
     description: "Описание",
     clickSkill: "Нажмите на навык, чтобы увидеть подробности",
-    transformingIdeas: "Превращаю идеи в исключительный цифровой опыт",
-    frontendDev: "Фронтенд-разработка",
-    backendDev: "Бэкенд-разработка",
+    transformingIdeas: "Строю системы, на которых держится продукт, — и учусь вслух по пути",
     database: "Базы данных",
-    fullWebApps: "Полные веб-приложения",
     yearsExperience: "лет опыта",
     seniorAchievement1: "Техническое руководство в крупномасштабных проектах",
     seniorAchievement2: "Архитектура масштабируемых и отказоустойчивых решений",
@@ -1053,6 +1124,30 @@ const translations = {
     skillTerraformCategory: "DevOps",
     skillTerraformDescription:
       "Использовал вместе с Bicep в зависимости от того, где всё должно работать. Та же идея, но шире охват. Получает больше моего внимания теперь, когда на горизонте AWS.",
+    skillPulsarName:
+      "Apache Pulsar",
+    skillPulsarCategory:
+      "Данные и события",
+    skillPulsarDescription:
+      "Обмен сообщениями и стриминг между доменами: транспорт, по которому события ходят между сервисами в LEGO.",
+    skillEventSourcingName:
+      "Event sourcing",
+    skillEventSourcingCategory:
+      "Данные и события",
+    skillEventSourcingDescription:
+      "Состояние как сумма произошедшего, а не перезаписанная строка. Это модель сервисов, над которыми я работаю сейчас.",
+    skillRdfSparqlName:
+      "RDF и SPARQL",
+    skillRdfSparqlCategory:
+      "Данные и события",
+    skillRdfSparqlDescription:
+      "Данные как граф, а не таблица: тройки в Turtle и запросы на SPARQL. После SQL приходится многое разучивать.",
+    skillOntologyName:
+      "Онтология",
+    skillOntologyCategory:
+      "Данные и события",
+    skillOntologyDescription:
+      "Общий словарь, который позволяет разным доменам говорить об одном и том же без согласования схемы на каждую интеграцию.",
     // Projects
     projectUrlShortenerTitle: "URL-Shortener",
     projectUrlShortenerDescription:
@@ -1214,6 +1309,8 @@ const translations = {
     exp0Resp4:
       "Täielik omanikustaatus: disainist kuni tootmises jooksva Docker-konteinerini (you build it, you run it)",
     currentlyAt: "Praegu ettevõttes",
+    viewPhoto: "Vaata fotot",
+    hidePhoto: "Sulge foto",
     welcome: "Tere tulemast minu portfooliosse",
     about: "Minust",
     skills: "Minu oskused",
@@ -1223,7 +1320,7 @@ const translations = {
     contact: "Võta ühendust",
     viewWork: "Vaata minu tööd",
     contactMe: "Võta minuga ühendust",
-    fullstackDev: "Vanemtarkvarainsener",
+    seniorEngineer: "Vanemtarkvarainsener",
     seeProjects: "Vaata projekte",
     sendMessage: "Saada sõnum",
     name: "Nimi",
@@ -1241,30 +1338,35 @@ const translations = {
     buyMeACoffee: "Osta mulle kohv",
     checkoutMyLinkedIn: "LinkedIn",
     fromYear: "0",
-    aboutServiceFrontend:
-      "Kaasaegsete ja responsiivste liideste loomine Reacti, Next.js-i ja Tailwind CSS-iga.",
-    aboutServiceBackend:
-      "Tugevate ja skaleeritavate API-de loomine Node.js, Expressi ja TypeScriptiga.",
-    aboutServiceDatabase:
-      "SQL ja NoSQL andmebaaside modelleerimine ja optimeerimine.",
-    aboutServiceFullWebApps:
-      "Full-stack veebirakenduste arendamine algusest lõpuni.",
     aboutIntro1:
-      "Tere! Olen FullStack-arendaja, kelle kirg on luua elegantseid ja funktsionaalseid veebilahendusi.",
+      "Tere, mina olen Vinicius. Olen vanemtarkvarainsener {empresa}-s Billundis ja töötan süsteemidega, mis on selle taga, kuidas LEGO toode sünnib ja poelettidele jõuab.",
     aboutIntro2:
-      "Tere, mina olen Vinicius. Töötan praegu Stenciliga ja .NET Core'iga finantsettevõttes. Vabal ajal (peale kitarri mängimise) meeldib mulle ehitada uusi arhitektuure, et end proovile panna uute arendusmustritega. Lisaks on minu hobiks uute stackide õppimine — näiteks praegu huvitab mind Golang.",
+      "Igapäevaselt tähendab see PELM-tiimi Product Delivery Technology all: event-sourced teenused, palju andmeid, mis liiguvad domeenide vahel Pulsari kaudu, ja ontoloogia, mis annab sellele kõigele ühise sõnavara. Tulen aastatest objektorienteeritud C#-i juures, nii et katan praegu vahemaad funktsionaalse poole ja teadmusgraafideni — F#, RDF, Turtle ja SPARQL. Väljaspool tööd meeldib mulle peale kitarri mängimise kujundada arhitektuure, millel pole veel mingit kasutust, lihtsalt et sattuda mustrisse, mida ma ei tunne.",
     aboutIntro3:
-      "Viimastel aastatel olen huvitunud ka uute keelte ja kultuuride õppimisest, eriti põhjamaistest. Võid minuga ühendust võtta e-posti teel. Kui tahad näha minu isiklikke projekte, vaata projektide sektsiooni.",
+      "Viimastel aastatel olen huvitunud ka uute keelte ja kultuuride õppimisest, eriti põhjamaistest — mis sai pärast Taani kolimist tunduvalt käegakatsutavamaks. Võid minuga ühendust võtta e-posti teel, ja kui tahad näha minu isiklikke projekte, vaata projektide osa.",
+    aboutDomainPayments:
+      "Maksed",
+    aboutDomainPaymentsBody:
+      "Neli aastat finantstoodete kallal Rivertys: .NET Core mikroteenused ja disainisüsteem, mida kasutas mitu tiimi.",
+    aboutDomainMobile:
+      "iOS-i mobiilirakendused",
+    aboutDomainMobileBody:
+      "SwiftUI ja Swift Data .NET-i backendi peal. Tripfinity on see, mis on tootmises.",
+    aboutDomainTooling:
+      "Arendaja tööriistad",
+    aboutDomainToolingBody:
+      "GCLI ja selle täiustatud mall: Go API skaffolding, kus Gorm, Zap ja Swagger on juba ühendatud. Sündis soovist mitte korrata sama seadistust.",
+    aboutDomainEvents:
+      "Event sourcing ja ontoloogia",
+    aboutDomainEventsBody:
+      "{empresa}-s: event-sourced teenused, domeene läbivad andmed ja semantiline modelleerimine, mis hoiab neid ühes keeles.",
     untilYear: "Aastat",
     skillDetails: "Üksikasjad",
     proficiencyLevel: "Kogemuse aeg",
     description: "Kirjeldus",
     clickSkill: "Klõpsa oskusel, et näha rohkem üksikasju",
-    transformingIdeas: "Muudan ideed erakordseteks digitaalseteks kogemusteks",
-    frontendDev: "Frontendi arendus",
-    backendDev: "Backendi arendus",
+    transformingIdeas: "Ehitan süsteeme, millel toode püsib — ja õpin kõva häälega teel",
     database: "Andmebaasid",
-    fullWebApps: "Täielikud veebirakendused",
     yearsExperience: "aastat kogemust",
     seniorAchievement1: "Tehniline juhtimine suuremahulistes projektides",
     seniorAchievement2:
@@ -1437,6 +1539,30 @@ const translations = {
     skillTerraformCategory: "DevOps",
     skillTerraformDescription:
       "Kasutasin Bicepi kõrval sõltuvalt sellest, kus asi pidi jooksma. Sama mõte, laiem ulatus. Saab nüüd rohkem tähelepanu, kui AWS on silmapiiril.",
+    skillPulsarName:
+      "Apache Pulsar",
+    skillPulsarCategory:
+      "Andmed ja sündmused",
+    skillPulsarDescription:
+      "Sõnumivahetus ja voogedastus domeenide vahel: transport, mille kaudu sündmused LEGO teenuste vahel liiguvad.",
+    skillEventSourcingName:
+      "Event sourcing",
+    skillEventSourcingCategory:
+      "Andmed ja sündmused",
+    skillEventSourcingDescription:
+      "Olek kui juhtunu summa, mitte ülekirjutatud rida. See on mudel teenuste taga, millega ma täna töötan.",
+    skillRdfSparqlName:
+      "RDF ja SPARQL",
+    skillRdfSparqlCategory:
+      "Andmed ja sündmused",
+    skillRdfSparqlDescription:
+      "Andmed graafina, mitte tabelina: kolmikud Turtle'is ja päringud SPARQL-is. Pärast SQL-i tuleb päris palju ümber õppida.",
+    skillOntologyName:
+      "Ontoloogia",
+    skillOntologyCategory:
+      "Andmed ja sündmused",
+    skillOntologyDescription:
+      "Ühine sõnavara, mis laseb eri domeenidel rääkida samast asjast, ilma et iga liidese jaoks skeemi kokku lepitaks.",
     // Projects
     projectUrlShortenerTitle: "URL-Shortener",
     projectUrlShortenerDescription:

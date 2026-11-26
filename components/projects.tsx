@@ -24,7 +24,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 px-4 md:px-8 bg-gradient-to-b from-white dark:from-slate-900 to-blue-50 dark:to-slate-800 relative"
+      className="py-20 px-4 md:px-8 bg-gradient-to-b from-white dark:from-navy-900 to-areia-50 dark:to-navy-800 relative"
     >
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
@@ -53,10 +53,10 @@ export default function Projects() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: Math.min(0.06 * index, 0.36) }}
-              className="bg-white dark:bg-slate-800 rounded-xl
+              className="bg-white dark:bg-navy-800 rounded-xl
                overflow-hidden shadow-lg hover:shadow-xl transition-all
                duration-300
-               border border-slate-100 dark:border-slate-700
+               border border-slate-100 dark:border-navy-700
                group h-full flex flex-col"
               onMouseEnter={() => setActiveProject(index)}
               onMouseLeave={() => setActiveProject(null)}
@@ -153,7 +153,7 @@ export default function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 bg-blue-100 dark:bg-slate-700 text-blue-700 dark:text-orange-400 text-xs rounded-full"
+                      className="px-3 py-1 bg-blue-100 dark:bg-navy-700 text-blue-700 dark:text-orange-400 text-xs rounded-full"
                     >
                       {tag}
                     </span>

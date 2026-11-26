@@ -22,7 +22,7 @@ export default function ThemeToggle() {
     return (
         <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="fixed top-4 left-4 z-50 p-2 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm shadow-md text-slate-700 dark:text-orange-400 hover:bg-white dark:hover:bg-slate-800 transition-colors"
+            className="fixed top-4 left-4 z-50 p-2 rounded-full bg-white/80 dark:bg-navy-800/80 backdrop-blur-sm shadow-md text-slate-700 dark:text-orange-400 hover:bg-white dark:hover:bg-slate-800 transition-colors"
             aria-label={theme === "dark" ? t("switchToLight") : t("switchToDark")}
         >
             {theme === "dark" ? <Sun size={20} className="text-orange-400" /> : <Moon size={20} />}
