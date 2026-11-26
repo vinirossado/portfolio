@@ -34,16 +34,23 @@ jobs:
 
       - run: npm ci
 
-      # As credenciais do Tidal e do Medium sao lidas DURANTE o build: o site e
+      # A playlist e o feed do Medium sao lidos DURANTE o build: o site e
       # estatico, entao o que nao for buscado aqui nao existe na pagina. Sem
-      # estas variaveis a secao da playlist simplesmente nao e renderizada — a
+      # esta variavel a secao da playlist simplesmente nao e renderizada — a
       # pagina continua correta, so mais pobre. Por isso nao ha verificacao que
-      # falhe por causa delas.
+      # falhe por causa dela (ao contrario do Medium, logo abaixo).
+      #
+      # `vars` e nao `secrets`: isto e a URL publica de uma playlist publica.
+      # O Tidal exigia tres SEGREDOS (client id, client secret e playlist) so
+      # para ler catalogo publico; o Apple Music nao exige credencial nenhuma.
+      # Guardar uma URL publica como segredo esconderia de graca a unica coisa
+      # que alguem precisaria saber para reproduzir o build.
+      #
+      #   gh variable set APPLE_MUSIC_PLAYLIST --repo vinirossado/portfolio \
+      #     --body 'https://music.apple.com/dk/playlist/lets-work/pl.u-b3b8Vd4cKN3Vl7J'
       - run: npm run build
         env:
-          TIDAL_CLIENT_ID: ${{ secrets.TIDAL_CLIENT_ID }}
-          TIDAL_CLIENT_SECRET: ${{ secrets.TIDAL_CLIENT_SECRET }}
-          TIDAL_PLAYLIST: ${{ secrets.TIDAL_PLAYLIST }}
+          APPLE_MUSIC_PLAYLIST: ${{ vars.APPLE_MUSIC_PLAYLIST }}
 
       # ---------------------------------------------------------------------
       # Portao de qualidade antes de publicar.
@@ -70,6 +77,33 @@ jobs:
                  "falhou (getMediumPosts devolveu []). Deploy abortado para nao" \
                  "publicar o site sem a secao Writing."
             exit 1
+          fi
+
+      # ---------------------------------------------------------------------
+      # A playlist NAO bloqueia o deploy — mas o silencio tambem nao serve.
+      #
+      # A lista de faixas depende do payload interno da pagina do Apple Music,
+      # que e estrutura deles e pode mudar sem aviso. Se mudar, o card perde a
+      # lista e mantem capa, nome e o player. Isso e degradacao aceitavel para
+      # publicar, e nao e aceitavel descobrir por acaso meses depois. Entao:
+      # anotacao de warning no log do job, visivel sem reprovar nada.
+      # ---------------------------------------------------------------------
+      - name: Warn if the playlist did not make it into the build
+        if: ${{ vars.APPLE_MUSIC_PLAYLIST != '' }}
+        run: |
+          # O marcador e o link canonico da playlist, que o card renderiza no
+          # nome, na capa e no botao "Ouvir no Apple Music". NAO vale procurar
+          # embed.music.apple.com aqui: o iframe do player so e criado no
+          # clique, entao essa string mora no chunk JS e nunca no index.html —
+          # medido, 0 ocorrencias. Um gate que sempre avisa nao e um gate.
+          count=$(grep -oE 'music\.apple\.com/[a-z]{2}/playlist/' out/index.html \
+            | wc -l | tr -d ' ')
+          echo "Links para a playlist no HTML: $count"
+          if [ "$count" -eq 0 ]; then
+            echo "::warning::A secao da playlist nao foi renderizada." \
+                 "APPLE_MUSIC_PLAYLIST esta definida, entao getApplePlaylist()" \
+                 "devolveu null — pagina fora do ar, playlist privada, ou o" \
+                 "formato da pagina mudou. Deploy segue; o site fica sem a secao."
           fi
 
       - name: Deploy to Azure Static Web Apps

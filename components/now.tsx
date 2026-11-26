@@ -4,32 +4,59 @@ import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Compass, Hammer, Sprout, ExternalLink, ArrowUpRight, Music, Play, X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
+import { useTheme } from "@/components/theme-provider"
 import type { MediumPost } from "@/lib/medium"
-import type { TidalPlaylist } from "@/lib/tidal"
+import type { ApplePlaylist } from "@/lib/apple-music"
 
 const MEDIUM_URL = "https://medium.com/@viniciusrossado"
 
-export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist: TidalPlaylist | null }) {
+/* Altura e largura que a propria Apple usa no snippet do botao Share do embed
+   de playlist. O player tem rolagem interna, entao estes numeros nao dependem
+   do tamanho da playlist — foi o que obrigava o calculo que havia aqui no
+   Tidal, cujo embed crescia com a lista. */
+const ALTURA_PLAYER = 450
+const LARGURA_MAX_PLAYER = 660
+
+/**
+ * O embed da Apple aceita `?theme=dark|light`. O Tidal nao aceitava nada: o
+ * iframe era de outra origem, `color-scheme` no elemento nao mudava o que ele
+ * pintava, e ?theme / ?darkMode / ?colorScheme devolviam uma imagem byte a byte
+ * identica — ele seguia o `prefers-color-scheme` do sistema e pronto. Era a
+ * unica parte da pagina que ignorava o tema escolhido no site.
+ *
+ * "system" nao e um valor que a Apple entenda, entao resolve aqui.
+ */
+function temaDoEmbed(tema: string): "dark" | "light" {
+  if (tema === "dark" || tema === "light") return tema
+  return typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light"
+}
+
+export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist: ApplePlaylist | null }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px 15% 0px" })
   const { t } = useLanguage()
+  const { theme } = useTheme()
   /*
-    O player do Tidal so e montado depois de um clique. Enquanto ninguem pede,
-    nenhuma requisicao sai para o dominio deles e nenhum script de terceiro
-    roda — quem esta so passando pelo site nao paga por um player que nao vai
-    usar. Tambem evita que a interface do Tidal, que e preta e nao segue o
-    tema da pagina, apareca para quem nao escolheu ve-la.
+    O player so e montado depois de um clique. Enquanto ninguem pede, nenhuma
+    requisicao sai para o dominio da Apple e nenhum script de terceiro roda —
+    quem esta so passando pelo site nao paga por um player que nao vai usar.
   */
   const [tocando, setTocando] = useState(false)
   /*
-    Nao da para alinhar o player ao tema do site, e isso foi verificado, nao
-    presumido: o iframe e de outra origem (ler o documento dele levanta
-    TypeError), `color-scheme` no elemento nao muda o que ele pinta, e
-    ?theme=dark / ?darkMode / ?colorScheme produzem uma imagem byte a byte
-    identica. Ele segue o `prefers-color-scheme` do sistema operacional e
-    pronto. O que da para controlar e a moldura em volta e a altura.
+    O tema vai para o state no momento em que o player abre, em vez de ser lido
+    do provider a cada render. Trocar o tema muda a URL do iframe, e mudar a URL
+    do iframe recarrega o player e reinicia a musica no meio. Um player com o
+    tema de um segundo atras incomoda menos que a faixa voltando ao inicio.
   */
-  const alturaPlayer = Math.min(520, 108 + Math.max(1, playlist?.totalFaixas ?? 1) * 56)
+  const [temaAoAbrir, setTemaAoAbrir] = useState<"dark" | "light">("dark")
+
+  function abrirPlayer() {
+    setTemaAoAbrir(temaDoEmbed(theme))
+    setTocando(true)
+  }
 
   /*
     O terceiro card era "Lendo", com um livro que eu tinha inventado. Trocado
@@ -250,9 +277,9 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
         </motion.div>
 
         {/*
-          ---------- Playlist / Tidal ----------
+          ---------- Playlist / Apple Music ----------
           Depois do Writing de proposito. A tira e curta parada, mas o player
-          aberto chega a 520px, e antes do Writing isso empurraria os artigos
+          aberto chega a 450px, e antes do Writing isso empurraria os artigos
           para baixo exatamente quando alguem esta mexendo na musica. O que eu
           escrevi vale mais que o que eu escuto, entao vem antes.
         */}
@@ -264,12 +291,21 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
             className="mt-16 rounded-xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg overflow-hidden"
           >
             {/*
-              A faixa fina no topo usa a cor dominante que o proprio Tidal
-              extrai da capa. E o unico lugar do site com uma cor que nao e
-              azul/laranja — e ela muda junto com a playlist, entao o bloco
-              sempre combina com a arte que esta mostrando.
+              A faixa fina no topo usa a cor dominante que a propria Apple extrai
+              da capa, quando existe uma que sirva de acento. E o unico lugar do
+              site com uma cor que nao e azul/laranja — e ela muda junto com a
+              playlist, entao o bloco sempre combina com a arte que esta
+              mostrando.
+
+              Quando a playlist nao tem arte propria, a Apple gera uma capa a
+              partir do titulo e a paleta dela vem em escala de cinza. Nesse caso
+              lib/apple-music.ts devolve `cor: null` e a tira cai para o acento
+              do site, em vez de pintar uma barra preta. Ver SATURACAO_MINIMA la.
             */}
-            {playlist.cor && <div className="h-1 w-full" style={{ backgroundColor: playlist.cor }} />}
+            <div
+              className={`h-1 w-full ${playlist.cor ? "" : "bg-blue-600 dark:bg-orange-500"}`}
+              style={playlist.cor ? { backgroundColor: playlist.cor } : undefined}
+            />
 
             {tocando ? (
               <div className="p-6">
@@ -286,15 +322,24 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                 </div>
                 {/* O player ja mostra capa e nome, entao a coluna da esquerda
                     sai enquanto ele esta aberto — senao a mesma capa apareceria
-                    duas vezes lado a lado. */}
+                    duas vezes lado a lado.
+
+                    `allow` e `sandbox` sao exatamente os do snippet que a Apple
+                    da no botao Share: `allow-storage-access-by-user-activation`
+                    e o que deixa o player reconhecer uma sessao do Apple Music
+                    para quem e assinante, e sem `allow-popups` o botao de abrir
+                    no app nao funciona. Nao sao copiados por habito: tirar
+                    qualquer um deles quebra uma funcao visivel do player. */}
                 <iframe
-                  src={`https://embed.tidal.com/playlists/${playlist.id}`}
-                  title="TIDAL"
+                  src={`https://embed.music.apple.com/${playlist.loja}/playlist/${playlist.slug}/${playlist.id}?theme=${temaAoAbrir}`}
+                  title="Apple Music"
                   width="100%"
-                  height={alturaPlayer}
-                  allow="encrypted-media; clipboard-write https://embed.tidal.com"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
-                  className="w-full rounded-lg border-0 bg-white dark:bg-black"
+                  height={ALTURA_PLAYER}
+                  loading="lazy"
+                  allow="autoplay *; encrypted-media *;"
+                  sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                  style={{ maxWidth: LARGURA_MAX_PLAYER }}
+                  className="w-full mx-auto rounded-lg border-0 bg-transparent"
                 />
                 <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t("previewNote")}</p>
               </div>
@@ -332,6 +377,15 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   {playlist.totalFaixas} {t("tracks")} · {playlist.duracaoMin} min
                 </p>
+                {/* Quem montou a playlist. O Tidal nao devolvia isso; a pagina
+                    da Apple traz, e numa playlist propria o nome do dono e a
+                    informacao que diz que a curadoria e minha e nao de um
+                    editor da loja. */}
+                {playlist.curador && (
+                  <p className="text-xs text-slate-400 dark:text-slate-500">
+                    {t("curatedBy")} {playlist.curador}
+                  </p>
+                )}
 
                 {/* Todas as faixas, mas dentro de uma area que rola: uma
                     playlist de 40 musicas esticaria a secao inteira. */}
@@ -354,7 +408,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
 
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
-                    onClick={() => setTocando(true)}
+                    onClick={abrirPlayer}
                     aria-expanded={tocando}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 hover:bg-blue-700 dark:bg-orange-500 dark:hover:bg-orange-600 text-white transition-colors"
                   >
@@ -366,7 +420,7 @@ export default function Now({ posts, playlist }: { posts: MediumPost[]; playlist
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-orange-700 hover:text-blue-600 dark:hover:text-orange-400 transition-colors"
                   >
-                    {t("listenOnTidal")} <ArrowUpRight size={15} />
+                    {t("listenOnApple")} <ArrowUpRight size={15} />
                   </a>
                 </div>
               </div>

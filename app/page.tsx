@@ -13,7 +13,7 @@ import BuyMeACoffeeButton from "@/components/buy-me-a-coffee"
 import EasterEggs from "@/components/easter-eggs"
 import { getMediumPosts } from "@/lib/medium"
 import { getGithubData } from "@/lib/github"
-import { getTidalPlaylist } from "@/lib/tidal"
+import { getApplePlaylist } from "@/lib/apple-music"
 
 export default async function Home() {
   /*
@@ -23,11 +23,11 @@ export default async function Home() {
     Sem limite: a secao mostra todos os posts que o feed devolver. Fixar um
     numero aqui ja escondeu posts duas vezes — ver o comentario em lib/medium.ts.
   */
-  // As duas leituras externas correm juntas: uma nao espera a outra.
+  // As tres leituras externas correm juntas: uma nao espera a outra.
   const [posts, github, playlist] = await Promise.all([
     getMediumPosts(),
     getGithubData(),
-    getTidalPlaylist(),
+    getApplePlaylist(),
   ])
 
   return (

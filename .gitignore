@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...menos o template, que nao tem segredo nenhum e e o unico lugar que
+# documenta quais variaveis o build le.
+!.env.example
 
 # vercel
 .vercel
