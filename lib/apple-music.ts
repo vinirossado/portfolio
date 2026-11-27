@@ -126,9 +126,17 @@ function segundosDe(iso: string) {
   return h * 3600 + m * 60 + s
 }
 
-/** 238680 ms -> "3:58" */
+/**
+ * 238680 ms -> "3:58".
+ *
+ * TRUNCA, nao arredonda, e isso foi medido e nao escolhido: a propria pagina
+ * da Apple publica a duracao inteira em `music:song:duration`, e nas 14 faixas
+ * desta playlist em que truncar e arredondar divergem, o valor da Apple e o
+ * truncamento nas 14. Arredondando, o card mostrava um segundo a mais que o
+ * Apple Music em cerca de um terco das faixas.
+ */
 function tempoDe(ms: number) {
-  const total = Math.round(ms / 1000)
+  const total = Math.floor(ms / 1000)
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`
 }
 

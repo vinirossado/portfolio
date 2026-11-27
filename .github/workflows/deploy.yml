@@ -46,6 +46,21 @@ jobs:
 
       - run: npm ci
 
+      # ---------------------------------------------------------------------
+      # Testes ANTES do build, e reprovando o job.
+      #
+      # Aqui eles sao gate e nao relatorio: `vitest run --coverage` sai com
+      # codigo != 0 tanto quando uma assercao falha quanto quando a cobertura
+      # cai abaixo de 80% (o limiar esta em vitest.config.mts, nao repetido
+      # aqui — o numero mora num lugar so).
+      #
+      # Antes do build de proposito: um teste que roda depois de gerar o
+      # artefato so informa que o artefato ja estava errado.
+      # ---------------------------------------------------------------------
+      - run: npm run test:coverage
+
+      - run: npm run typecheck
+
       # A playlist e o feed do Medium sao lidos DURANTE o build: o site e
       # estatico, entao o que nao for buscado aqui nao existe na pagina. Sem
       # esta variavel a secao da playlist simplesmente nao e renderizada — a
