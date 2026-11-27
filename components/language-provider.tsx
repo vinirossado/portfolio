@@ -378,19 +378,19 @@ const translations = {
     aboutDomainPayments:
       "Pagamentos",
     aboutDomainPaymentsBody:
-      "Quatro anos em produtos financeiros na Riverty: microserviços .NET Core e o design system que vários times usavam.",
+      "Quatro anos em produtos financeiros na **Riverty**: microserviços .NET Core e o design system que vários times usavam.",
     aboutDomainMobile:
       "Mobile iOS",
     aboutDomainMobileBody:
-      "SwiftUI e Swift Data sobre backend .NET. O Tripfinity é o que está em produção.",
+      "SwiftUI e Swift Data sobre backend .NET. O **Tripfinity** é o que está em produção.",
     aboutDomainTooling:
       "Ferramentas de dev",
     aboutDomainToolingBody:
-      "GCLI e seu template avançado: scaffolding de APIs em Go com Gorm, Zap e Swagger já ligados. Nasceu de não querer repetir o mesmo setup.",
+      "**GCLI** e seu template avançado: scaffolding de APIs em Go com Gorm, Zap e Swagger já ligados. Nasceu de não querer repetir o mesmo setup.",
     aboutDomainEvents:
       "Event sourcing e ontologia",
     aboutDomainEventsBody:
-      "Na {empresa}: serviços event-sourced, dados atravessando domínios e a modelagem semântica que os mantém falando a mesma língua.",
+      "Na **{empresa}**: serviços event-sourced, dados atravessando domínios e a modelagem semântica que os mantém falando a mesma língua.",
     // Project media translations
     viewDemo: "Ver Demo",
     watchVideo: "Assistir Vídeo",
@@ -500,19 +500,19 @@ const translations = {
     aboutDomainPayments:
       "Payments",
     aboutDomainPaymentsBody:
-      "Four years on financial products at Riverty: .NET Core microservices and the design system several teams built on.",
+      "Four years on financial products at **Riverty**: .NET Core microservices and the design system several teams built on.",
     aboutDomainMobile:
       "iOS mobile",
     aboutDomainMobileBody:
-      "SwiftUI and Swift Data over a .NET backend. Tripfinity is the one in production.",
+      "SwiftUI and Swift Data over a .NET backend. **Tripfinity** is the one in production.",
     aboutDomainTooling:
       "Developer tooling",
     aboutDomainToolingBody:
-      "GCLI and its advanced template: Go API scaffolding with Gorm, Zap and Swagger already wired. It came out of not wanting to repeat the same setup.",
+      "**GCLI** and its advanced template: Go API scaffolding with Gorm, Zap and Swagger already wired. It came out of not wanting to repeat the same setup.",
     aboutDomainEvents:
       "Event sourcing & ontology",
     aboutDomainEventsBody:
-      "At {empresa}: event-sourced services, data crossing domains, and the semantic modelling that keeps them speaking one language.",
+      "At **{empresa}**: event-sourced services, data crossing domains, and the semantic modelling that keeps them speaking one language.",
     projects: "Recent Projects",
     exp1Title: "Senior Software Engineer",
     exp1Company: "Riverty",
@@ -935,19 +935,19 @@ const translations = {
     aboutDomainPayments:
       "Платежи",
     aboutDomainPaymentsBody:
-      "Четыре года над финансовыми продуктами в Riverty: микросервисы .NET Core и дизайн-система, которой пользовались несколько команд.",
+      "Четыре года над финансовыми продуктами в **Riverty**: микросервисы .NET Core и дизайн-система, которой пользовались несколько команд.",
     aboutDomainMobile:
       "Мобильная разработка под iOS",
     aboutDomainMobileBody:
-      "SwiftUI и Swift Data поверх бэкенда на .NET. Tripfinity — тот, что в продакшене.",
+      "SwiftUI и Swift Data поверх бэкенда на .NET. **Tripfinity** — тот, что в продакшене.",
     aboutDomainTooling:
       "Инструменты разработчика",
     aboutDomainToolingBody:
-      "GCLI и его расширенный шаблон: генерация API на Go с уже подключёнными Gorm, Zap и Swagger. Вырос из нежелания повторять одну и ту же настройку.",
+      "**GCLI** и его расширенный шаблон: генерация API на Go с уже подключёнными Gorm, Zap и Swagger. Вырос из нежелания повторять одну и ту же настройку.",
     aboutDomainEvents:
       "Event sourcing и онтология",
     aboutDomainEventsBody:
-      "В {empresa}: event-sourced сервисы, данные между доменами и семантическое моделирование, благодаря которому они говорят на одном языке.",
+      "В **{empresa}**: event-sourced сервисы, данные между доменами и семантическое моделирование, благодаря которому они говорят на одном языке.",
     fromYear: "0",
     untilYear: "Лет",
     skillDetails: "Детали",
@@ -1347,19 +1347,19 @@ const translations = {
     aboutDomainPayments:
       "Maksed",
     aboutDomainPaymentsBody:
-      "Neli aastat finantstoodete kallal Rivertys: .NET Core mikroteenused ja disainisüsteem, mida kasutas mitu tiimi.",
+      "Neli aastat finantstoodete kallal **Rivertys**: .NET Core mikroteenused ja disainisüsteem, mida kasutas mitu tiimi.",
     aboutDomainMobile:
       "iOS-i mobiilirakendused",
     aboutDomainMobileBody:
-      "SwiftUI ja Swift Data .NET-i backendi peal. Tripfinity on see, mis on tootmises.",
+      "SwiftUI ja Swift Data .NET-i backendi peal. **Tripfinity** on see, mis on tootmises.",
     aboutDomainTooling:
       "Arendaja tööriistad",
     aboutDomainToolingBody:
-      "GCLI ja selle täiustatud mall: Go API skaffolding, kus Gorm, Zap ja Swagger on juba ühendatud. Sündis soovist mitte korrata sama seadistust.",
+      "**GCLI** ja selle täiustatud mall: Go API skaffolding, kus Gorm, Zap ja Swagger on juba ühendatud. Sündis soovist mitte korrata sama seadistust.",
     aboutDomainEvents:
       "Event sourcing ja ontoloogia",
     aboutDomainEventsBody:
-      "{empresa}-s: event-sourced teenused, domeene läbivad andmed ja semantiline modelleerimine, mis hoiab neid ühes keeles.",
+      "**{empresa}**-s: event-sourced teenused, domeene läbivad andmed ja semantiline modelleerimine, mis hoiab neid ühes keeles.",
     untilYear: "Aastat",
     skillDetails: "Üksikasjad",
     proficiencyLevel: "Kogemuse aeg",

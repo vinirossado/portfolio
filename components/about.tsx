@@ -1,5 +1,7 @@
 "use client"
 
+import type React from "react"
+
 import { motion, useInView } from "framer-motion"
 import { useRef, } from "react"
 import { Code, CreditCard, Network, Smartphone, Terminal } from "lucide-react"
@@ -18,6 +20,36 @@ import PadraoDeFundo from "@/components/padrao-de-fundo"
  */
 function comEmpresa(texto: string) {
   return texto.replace(/\{empresa\}/g, EMPRESA_ATUAL.nome)
+}
+
+/**
+ * Destaca os trechos entre `**` de uma string traduzida.
+ *
+ * O alvo sao os nomes proprios dentro do corpo dos cards — e a diferenca
+ * entre "trabalho com event sourcing" e "trabalho com event sourcing NA
+ * LEGO". Sao eles que ancoram a afirmacao, e ficavam achatados no texto
+ * corrido.
+ *
+ * A marcacao vive na string traduzida, e nao no JSX, porque a posicao do nome
+ * muda com o idioma: em estoniano o nome da empresa recebe sufixo e vem antes
+ * do resto ("{empresa}-s: ..."). Partir a frase em pedacos no componente
+ * fixaria a ordem do portugues nos quatro idiomas.
+ *
+ * `**` e nao HTML na string: `dangerouslySetInnerHTML` sobre texto traduzido
+ * transforma qualquer edicao de traducao numa superficie de injecao, para
+ * ganhar um negrito.
+ */
+function realce(texto: string) {
+  return texto.split(/\*\*(.+?)\*\*/g).map((pedaco, i) =>
+    // os indices impares sao o que estava entre os asteriscos
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-slate-800 dark:text-white">
+        {pedaco}
+      </strong>
+    ) : (
+      pedaco
+    ),
+  )
 }
 
 export default function About() {
@@ -41,26 +73,26 @@ export default function About() {
     A ordem e cronologica ao contrario: o que eu faco HOJE vem primeiro. Antes
     abria com KYC, que e o trabalho mais antigo da lista.
   */
-  const dominios = [
+  const dominios: { icon: React.ReactNode; title: string; description: React.ReactNode }[] = [
     {
       icon: <Network className="w-5 h-5" />,
       title: t("aboutDomainEvents"),
-      description: comEmpresa(t("aboutDomainEventsBody")),
+      description: realce(comEmpresa(t("aboutDomainEventsBody"))),
     },
     {
       icon: <CreditCard className="w-5 h-5" />,
       title: t("aboutDomainPayments"),
-      description: t("aboutDomainPaymentsBody"),
+      description: realce(t("aboutDomainPaymentsBody")),
     },
     {
       icon: <Smartphone className="w-5 h-5" />,
       title: t("aboutDomainMobile"),
-      description: t("aboutDomainMobileBody"),
+      description: realce(t("aboutDomainMobileBody")),
     },
     {
       icon: <Terminal className="w-5 h-5" />,
       title: t("aboutDomainTooling"),
-      description: t("aboutDomainToolingBody"),
+      description: realce(t("aboutDomainToolingBody")),
     },
   ]
 
