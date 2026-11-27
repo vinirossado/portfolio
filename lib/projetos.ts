@@ -69,6 +69,52 @@ export const projects: Projeto[] = [
       "projectTravelAppFeature5",
     ],
   },
+  /*
+    Segundo e nao primeiro: o Tripfinity esta em producao e abre a lista; este
+    e declaradamente um projeto de estudo. Mas vem logo em seguida porque e a
+    unica coisa aqui que mostra, em codigo que da para abrir, o que o Sobre
+    passou a dizer que eu faco — event sourcing e F#. Ate esta semana o site
+    afirmava isso sem nenhuma evidencia alem de uma barra de "3 meses".
+
+    `kind: "terminal"` e nao uma captura de tela: e uma API, nao tem tela. O
+    `image` abaixo e o placeholder que as outras duas molduras de terminal
+    tambem usam — a moldura nao o renderiza.
+
+    As linhas do cmd sao reais: as rotas saem de
+    api/Endpoints/ReservationEndpoints.fs e os nomes dos eventos de
+    domain/Aggregates/Reservation/ReservationEvents.fs. `mt_events` e a tabela
+    que o Marten usa como fonte da verdade.
+  */
+  {
+    id: "bookingdotstudy",
+    kind: "terminal" as const,
+    cmd: [
+      "$ curl -X POST api/reservations \\",
+      "    -d '{\"guest\":\"Ada\",\"room\":\"204\"}'",
+      "",
+      "{ \"id\": \"a3f1\", \"status\": \"Pending\" }",
+      "",
+      "$ curl -X POST api/reservations/a3f1/confirm",
+      "",
+      "mt_events  1  ReservationCreated",
+      "           2  ReservationConfirmed",
+      "",
+      "$ _",
+    ],
+    titleKey: "projectBookingTitle",
+    descriptionKey: "projectBookingDescription",
+    image: "/placeholder.svg?height=600&width=800",
+    tags: ["F#", "Marten 9", "PostgreSQL", "CQRS", "Event sourcing", "ASP.NET Core", "xUnit"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/vinirossado/BookingDotStudy",
+    featureKeys: [
+      "projectBookingFeature1",
+      "projectBookingFeature2",
+      "projectBookingFeature3",
+      "projectBookingFeature4",
+      "projectBookingFeature5",
+    ],
+  },
   {
     id: "identitykit",
     kind: "ios" as const,
@@ -183,12 +229,22 @@ export const projects: Projeto[] = [
   {
     id: "gcli",
     kind: "terminal" as const,
+    /*
+      O comando aqui era `gcli new my-api --db postgres`, com uma saida de
+      "docker-compose.yml" e "migrations/". Nada disso existe: a unica flag de
+      `gcli new` e `--repo-url`, e o repositorio nao tem um so arquivo com
+      docker ou migration no caminho. Verificado na arvore do repo, nao
+      lembrado.
+
+      O que esta abaixo e o comando real, com a flag real, e os seis artefatos
+      que ele gera — que sao exatamente os seis templates em mustache/create/.
+    */
     cmd: [
-      "$ gcli new my-api --db postgres",
+      "$ gcli create all product \\",
+      "    -p \"title:string;price:float64\"",
       "",
-      "✓ scaffold criado",
-      "✓ docker-compose.yml",
-      "✓ migrations/",
+      "  handler   service   repository",
+      "  model     router    test",
       "",
       "$ _",
     ],
@@ -196,7 +252,8 @@ export const projects: Projeto[] = [
     descriptionKey: "projectGcliDescription",
     image: "/placeholder.svg?height=600&width=800",
     liveDemo: "https://github.com/vinirossado/gcli#installation", // Installation guide
-    tags: ["Golang", "PostgreSQL", "Mustache", "Cobra", "Gorm", "Docker"],
+    /* "Docker" saiu: zero arquivos com docker no caminho do repositorio. */
+    tags: ["Golang", "Cobra", "Mustache", "Gorm", "PostgreSQL", "Google Wire"],
     liveUrl: "#",
     githubUrl: "https://github.com/vinirossado/gcli",
     featureKeys: [

@@ -254,13 +254,13 @@ const translations = {
     projectUrlShortenerFeature4: "Observabilidade",
     projectGcliTitle: "GCLI",
     projectGcliDescription:
-      "CLI em Golang para criação de projetos projetos em Golang, ja contendo uma estrutura robusta e pronta para producao.",
+      "CLI em Go que gera a camada repetitiva de uma API: um comando produz handler, service, repository, model, router e o teste, a partir dos campos declarados na própria chamada.",
     projectGcliFeature1:
-      "Criação de projetos em Golang com multiplos templates",
-    projectGcliFeature2: "Geração de CRUDs de formas simplificadas",
-    projectGcliFeature3: "Servidor de Migration com Hot Reload",
-    projectGcliFeature4: "Dockerização do projeto",
-    projectGcliFeature5: "Pronto para produção",
+      "create all gera os seis arquivos de uma entidade de uma vez",
+    projectGcliFeature2: "Campos tipados na própria chamada: -p title:string;price:float64",
+    projectGcliFeature3: "Templates Mustache embutidos no binário, substituíveis por --mustache-path",
+    projectGcliFeature4: "gcli wire roda o Google Wire para a injeção de dependências",
+    projectGcliFeature5: "gcli upgrade atualiza a si mesmo; o Makefile compila para Linux, Windows e macOS (Intel e ARM)",
     projectMtgCardInventoryTitle: "MTG Card Inventory",
     projectMtgCardInventoryDescription:
       "Aplicativo para gerenciamento de inventário e decks de cartas de Magic The Gathering.",
@@ -312,6 +312,20 @@ const translations = {
     projectCookbookProFeature5: "Calculadora nutricional integrada",
     projectCookbookProFeature6: "Integração com Apple Watch",
 
+    projectBookingTitle:
+      "BookingDotStudy",
+    projectBookingDescription:
+      "API de reservas de hotel em F#, event-sourced. Escrita para aprender o padrão por dentro: os eventos são a fonte da verdade, e uma projeção inline do Marten mantém o modelo de leitura atualizado na mesma transação.",
+    projectBookingFeature1:
+      "Agregado puro: handle devolve eventos, apply dobra o estado",
+    projectBookingFeature2:
+      "Projeção inline do Marten 9 como snapshot sempre atual",
+    projectBookingFeature3:
+      "CQRS: escrita apensa ao stream, leitura carrega um documento",
+    projectBookingFeature4:
+      "Transições de ciclo de vida: Pending, Confirmed, CheckedIn, CheckedOut",
+    projectBookingFeature5:
+      "xUnit e Unquote, com testes de integração contra Postgres real",
     projectIdentityKitTitle: "IdentityKit SDK",
     projectIdentityKitDescription:
       "SDK iOS para verificação de identidade (KYC) — captura de documentos com detecção de bordas e verificação facial por liveness. Arquitetura modular com 5 módulos, 125 testes, zero dependências externas.",
@@ -685,12 +699,12 @@ const translations = {
     projectUrlShortenerFeature4: "Observability",
     projectGcliTitle: "GCLI",
     projectGcliDescription:
-      "CLI in Golang for creating Golang projects, already containing a robust and production-ready structure.",
-    projectGcliFeature1: "Create Golang projects with multiple templates",
-    projectGcliFeature2: "Simplified CRUD generation",
-    projectGcliFeature3: "Migration server with Hot Reload",
-    projectGcliFeature4: "Project Dockerization",
-    projectGcliFeature5: "Production ready",
+      "A Go CLI that generates the repetitive layer of an API: one command produces handler, service, repository, model, router and the test, from the fields declared in the call itself.",
+    projectGcliFeature1: "create all generates an entity six files in one go",
+    projectGcliFeature2: "Typed fields in the call itself: -p title:string;price:float64",
+    projectGcliFeature3: "Mustache templates embedded in the binary, overridable with --mustache-path",
+    projectGcliFeature4: "gcli wire runs Google Wire for dependency injection",
+    projectGcliFeature5: "gcli upgrade updates itself; the Makefile cross-compiles for Linux, Windows and macOS (Intel and ARM)",
     projectMtgCardInventoryTitle: "MTG Card Inventory",
     projectMtgCardInventoryDescription:
       "App for managing Magic The Gathering card inventory and decks.",
@@ -742,6 +756,20 @@ const translations = {
     projectCookbookProFeature5: "Integrated nutrition calculator",
     projectCookbookProFeature6: "Apple Watch Integration",
 
+    projectBookingTitle:
+      "BookingDotStudy",
+    projectBookingDescription:
+      "An event-sourced hotel reservation API in F#, written to learn the pattern from the inside: events are the source of truth, and a Marten inline projection keeps the read model current within the same transaction.",
+    projectBookingFeature1:
+      "Pure aggregate: handle returns events, apply folds state",
+    projectBookingFeature2:
+      "Marten 9 inline projection as an always-current snapshot",
+    projectBookingFeature3:
+      "CQRS: writes append to the stream, reads load one document",
+    projectBookingFeature4:
+      "Lifecycle transitions: Pending, Confirmed, CheckedIn, CheckedOut",
+    projectBookingFeature5:
+      "xUnit and Unquote, with integration tests against a real Postgres",
     projectIdentityKitTitle: "IdentityKit SDK",
     projectIdentityKitDescription:
       "iOS SDK for identity verification (KYC) — document capture with edge detection and facial liveness verification. Modular architecture with 5 modules, 125 tests, zero third-party dependencies.",
@@ -1126,12 +1154,12 @@ const translations = {
     projectUrlShortenerFeature4: "Наблюдаемость",
     projectGcliTitle: "GCLI",
     projectGcliDescription:
-      "CLI на Golang для создания проектов на Golang с надёжной структурой, готовой к продакшну.",
-    projectGcliFeature1: "Создание проектов на Golang с несколькими шаблонами",
-    projectGcliFeature2: "Упрощённая генерация CRUD",
-    projectGcliFeature3: "Сервер миграций с горячей перезагрузкой",
-    projectGcliFeature4: "Докеризация проекта",
-    projectGcliFeature5: "Готовность к продакшну",
+      "CLI на Go, генерирующая повторяющийся слой API: одна команда создаёт handler, service, repository, model, router и тест — из полей, объявленных прямо в вызове.",
+    projectGcliFeature1: "create all создаёт шесть файлов сущности за один раз",
+    projectGcliFeature2: "Типизированные поля прямо в вызове: -p title:string;price:float64",
+    projectGcliFeature3: "Шаблоны Mustache встроены в бинарник, заменяются через --mustache-path",
+    projectGcliFeature4: "gcli wire запускает Google Wire для внедрения зависимостей",
+    projectGcliFeature5: "gcli upgrade обновляет сам себя; Makefile собирает под Linux, Windows и macOS (Intel и ARM)",
     projectMtgCardInventoryTitle: "MTG Card Inventory",
     projectMtgCardInventoryDescription:
       "Приложение для управления инвентарём и колодами карт Magic: The Gathering.",
@@ -1180,6 +1208,20 @@ const translations = {
     projectCookbookProFeature5: "Встроенный калькулятор питательной ценности",
     projectCookbookProFeature6: "Интеграция с Apple Watch",
 
+    projectBookingTitle:
+      "BookingDotStudy",
+    projectBookingDescription:
+      "Event-sourced API бронирования отеля на F#. Написана, чтобы разобраться в паттерне изнутри: события — источник истины, а inline-проекция Marten держит модель чтения актуальной в той же транзакции.",
+    projectBookingFeature1:
+      "Чистый агрегат: handle возвращает события, apply сворачивает состояние",
+    projectBookingFeature2:
+      "Inline-проекция Marten 9 как всегда актуальный снимок",
+    projectBookingFeature3:
+      "CQRS: запись добавляется в поток, чтение загружает документ",
+    projectBookingFeature4:
+      "Переходы жизненного цикла: Pending, Confirmed, CheckedIn, CheckedOut",
+    projectBookingFeature5:
+      "xUnit и Unquote, с интеграционными тестами на реальном Postgres",
     projectIdentityKitTitle: "IdentityKit SDK",
     projectIdentityKitDescription:
       "iOS SDK для проверки личности (KYC) — захват документов с определением границ и проверка лица через liveness. Модульная архитектура с 5 модулями, 125 тестами, без сторонних зависимостей.",
@@ -1530,12 +1572,12 @@ const translations = {
     projectUrlShortenerFeature4: "Jälgitavus",
     projectGcliTitle: "GCLI",
     projectGcliDescription:
-      "CLI Golangis Golangi projektide loomiseks, sisaldab juba tugevat ja tootmisvalmis struktuuri.",
-    projectGcliFeature1: "Golangi projektide loomine mitme malliga",
-    projectGcliFeature2: "Lihtsustatud CRUD genereerimine",
-    projectGcliFeature3: "Migratsiooniserveriga kuumlaadimine",
-    projectGcliFeature4: "Projekti dokeriseermine",
-    projectGcliFeature5: "Tootmisvalmidus",
+      "Go CLI, mis genereerib API korduva kihi: üks käsk loob handleri, service i, repository, mudeli, routeri ja testi — väljadest, mis on deklareeritud samas käsus.",
+    projectGcliFeature1: "create all loob olemi kuus faili korraga",
+    projectGcliFeature2: "Tüübitud väljad samas käsus: -p title:string;price:float64",
+    projectGcliFeature3: "Mustache mallid on binaari sees, asendatavad --mustache-path abil",
+    projectGcliFeature4: "gcli wire käivitab Google Wire i sõltuvuste süstimiseks",
+    projectGcliFeature5: "gcli upgrade uuendab iseennast; Makefile kompileerib Linuxile, Windowsile ja macOS-ile (Intel ja ARM)",
     projectMtgCardInventoryTitle: "MTG Card Inventory",
     projectMtgCardInventoryDescription:
       "Rakendus Magic: The Gathering kaartide inventari ja pakkide haldamiseks.",
@@ -1584,6 +1626,20 @@ const translations = {
     projectCookbookProFeature5: "Integreeritud toitumiskalkulaator",
     projectCookbookProFeature6: "Apple Watchi integratsioon",
 
+    projectBookingTitle:
+      "BookingDotStudy",
+    projectBookingDescription:
+      "Sündmuspõhine hotellibroneeringute API F#-is, kirjutatud mustri seestpoolt õppimiseks: sündmused on tõe allikas ja Marteni inline-projektsioon hoiab lugemismudeli samas tehingus värskena.",
+    projectBookingFeature1:
+      "Puhas agregaat: handle tagastab sündmused, apply voldib oleku",
+    projectBookingFeature2:
+      "Marten 9 inline-projektsioon alati värske hetktõmmisena",
+    projectBookingFeature3:
+      "CQRS: kirjutamine lisab voogu, lugemine laeb ühe dokumendi",
+    projectBookingFeature4:
+      "Elutsükli üleminekud: Pending, Confirmed, CheckedIn, CheckedOut",
+    projectBookingFeature5:
+      "xUnit ja Unquote, integratsioonitestidega päris Postgresi vastu",
     projectIdentityKitTitle: "IdentityKit SDK",
     projectIdentityKitDescription:
       "iOS SDK identiteedi kinnitamiseks (KYC) — dokumendipilt servade tuvastamisega ja näo liveness-kontroll. Modulaarne arhitektuur 5 mooduliga, 125 testi, null kolmanda osapoole sõltuvust.",
