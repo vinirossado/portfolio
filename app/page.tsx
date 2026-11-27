@@ -7,7 +7,6 @@ import GithubStats from "@/components/github-stats"
 import Now from "@/components/now"
 import Footer from "@/components/footer"
 import LanguageSwitcher from "@/components/language-switcher"
-import Contact from "@/components/contact"
 import ThemeToggle from "@/components/theme-toggle"
 import BuyMeACoffeeButton from "@/components/buy-me-a-coffee"
 import EasterEggs from "@/components/easter-eggs"
@@ -42,17 +41,6 @@ export default async function Home() {
       <Experience />
       <GithubStats dados={github} />
       <Now posts={posts} playlist={playlist} />
-      {/*
-        Contato escondido por enquanto (sem backend para receber o envio).
-        O componente continua pronto: basta descomentar e, se quiser o envio
-        de verdade, definir NEXT_PUBLIC_CONTACT_ENDPOINT (Formspree/Web3Forms).
-        Sem essa variavel ele ja cai para mailto, que funciona sem servidor.
-
-        IMPORTANTE: enquanto isto estiver comentado, os CTAs do Hero e do About
-        NAO podem apontar para "#contact" — a ancora nao existe e o clique nao
-        faz nada. Eles estao em mailto: ate o contato voltar.
-      */}
-      {/* <Contact /> */}
       <Footer />
       <EasterEggs />
     </main>

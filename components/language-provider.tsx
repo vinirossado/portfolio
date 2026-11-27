@@ -37,7 +37,6 @@ const translations = {
     noReposFound: "Nenhum repositório público nesta linguagem.",
     switchToDark: "Mudar para o tema escuro",
     switchToLight: "Mudar para o tema claro",
-    contactSuccess: "Mensagem enviada. Obrigado!",
     English: "English",
     Portuguese: "Português",
     Russian: "Русский",
@@ -282,7 +281,8 @@ const translations = {
     projectPortfolioWebsiteFeature1: "Animações suaves",
     projectPortfolioWebsiteFeature2: "Design responsivo",
     projectPortfolioWebsiteFeature3: "Modo escuro",
-    projectPortfolioWebsiteFeature4: "Formulário de contato",
+    projectPortfolioWebsiteFeature4:
+      "Quatro idiomas, com plural correto em russo",
     // New Projects
     projectTravelAppTitle: "Travel App",
     projectTravelAppDescription:
@@ -321,21 +321,12 @@ const translations = {
     projectIdentityKitFeature4: "Armazenamento seguro via Keychain",
     projectIdentityKitFeature5: "Distribuição via Swift Package Manager",
 
-    contact: "Entre em Contato",
     viewWork: "Conheça meu trabalho",
     contactMe: "Entre em contato",
     seeAll: "Ver Todos",
     seniorEngineer: "Engenheiro de Software Sênior",
     seeProjects: "Ver projetos",
-    sendMessage: "Enviar Mensagem",
-    name: "Nome",
-    email: "Email",
-    message: "Mensagem",
     phone: "Telefone",
-    location: "Localização",
-    letsChat: "Vamos conversar!",
-    availableFor:
-      "Estou disponível para projetos freelance, oportunidades de trabalho ou apenas para trocar ideias sobre desenvolvimento web.",
     recentProjects:
       "Explore alguns dos meus trabalhos mais recentes, demonstrando minhas habilidades em desenvolvimento web full-stack.",
     mainFeatures: "Principais recursos:",
@@ -410,8 +401,6 @@ const translations = {
     imageOf: "Imagem {current} de {total}",
 
     // ---- Localizacao / contato ----
-    locationValue: "Dinamarca",
-    contactError: "Nao consegui enviar. Me escreva direto:",
     // ---- Secao Agora (EDITE ESTES TRES TEXTOS) ----
     now: "Agora",
     nowSubtitle:
@@ -458,7 +447,6 @@ const translations = {
     noReposFound: "No public repositories in this language.",
     switchToDark: "Switch to dark theme",
     switchToLight: "Switch to light theme",
-    contactSuccess: "Message sent. Thank you!",
     English: "English",
     Portuguese: "Português",
     Russian: "Русский",
@@ -723,7 +711,8 @@ const translations = {
     projectPortfolioWebsiteFeature1: "Smooth animations",
     projectPortfolioWebsiteFeature2: "Responsive design",
     projectPortfolioWebsiteFeature3: "Dark mode",
-    projectPortfolioWebsiteFeature4: "Contact form",
+    projectPortfolioWebsiteFeature4:
+      "Four languages, with correct Russian plurals",
 
     projectTravelAppTitle: "Travel App",
     projectTravelAppDescription:
@@ -762,20 +751,11 @@ const translations = {
     projectIdentityKitFeature4: "Secure storage via Keychain",
     projectIdentityKitFeature5: "Distribution via Swift Package Manager",
 
-    contact: "Contact Me",
     viewWork: "View my work",
     contactMe: "Contact me",
     seniorEngineer: "Senior Software Engineer",
     seeProjects: "See projects",
-    sendMessage: "Send Message",
-    name: "Name",
-    email: "Email",
-    message: "Message",
     phone: "Phone",
-    location: "Location",
-    letsChat: "Let's chat!",
-    availableFor:
-      "I'm available for freelance projects, job opportunities, or just to exchange ideas about web development.",
     recentProjects:
       "Explore some of my recent work, showcasing my skills in full-stack web development.",
     mainFeatures: "Main features:",
@@ -827,8 +807,6 @@ const translations = {
     previousImage: "Previous Image",
     imageOf: "Image {current} of {total}",
 
-    locationValue: "Denmark",
-    contactError: "Could not send. Reach me directly at:",
     now: "Now",
     nowSubtitle:
       "What I am building, learning, and heading towards right now.",
@@ -872,7 +850,6 @@ const translations = {
     noReposFound: "Нет публичных репозиториев на этом языке.",
     switchToDark: "Переключить на тёмную тему",
     switchToLight: "Переключить на светлую тему",
-    contactSuccess: "Сообщение отправлено. Спасибо!",
     English: "English",
     Portuguese: "Português",
     Russian: "Русский",
@@ -906,20 +883,11 @@ const translations = {
     skills: "Мои навыки",
     seeAll: "Посмотреть все",
     projects: "Недавние проекты",
-    contact: "Связаться со мной",
     viewWork: "Посмотреть мои работы",
     contactMe: "Связаться со мной",
     seniorEngineer: "Старший инженер-программист",
     seeProjects: "Посмотреть проекты",
-    sendMessage: "Отправить сообщение",
-    name: "Имя",
-    email: "Электронная почта",
-    message: "Сообщение",
     phone: "Телефон",
-    location: "Местоположение",
-    letsChat: "Давайте пообщаемся!",
-    availableFor:
-      "Я доступен для фриланс-проектов, предложений работы или просто для обмена идеями о веб-разработке.",
     recentProjects:
       "Ознакомьтесь с некоторыми из моих последних работ, демонстрирующих мои навыки в full-stack веб-разработке.",
     mainFeatures: "Основные функции:",
@@ -1183,7 +1151,8 @@ const translations = {
     projectPortfolioWebsiteFeature1: "Плавные анимации",
     projectPortfolioWebsiteFeature2: "Адаптивный дизайн",
     projectPortfolioWebsiteFeature3: "Тёмная тема",
-    projectPortfolioWebsiteFeature4: "Форма обратной связи",
+    projectPortfolioWebsiteFeature4:
+      "Четыре языка, с правильным множественным числом в русском",
     projectTravelAppTitle: "Travel App",
     projectTravelAppDescription:
       "Полноценное приложение для планирования и управления путешествиями с интеллектуальным построением маршрутов и обменом впечатлениями.",
@@ -1238,8 +1207,6 @@ const translations = {
     previousImage: "Предыдущее изображение",
     imageOf: "Изображение {current} из {total}",
 
-    locationValue: "Дания",
-    contactError: "Не удалось отправить. Напишите мне напрямую:",
     now: "Сейчас",
     nowSubtitle:
       "Что я сейчас строю, изучаю и куда двигаюсь.",
@@ -1283,7 +1250,6 @@ const translations = {
     noReposFound: "Selles keeles pole avalikke repositooriume.",
     switchToDark: "Lülitu tumedale teemale",
     switchToLight: "Lülitu heledale teemale",
-    contactSuccess: "Sõnum saadetud. Aitäh!",
     English: "English",
     Portuguese: "Português",
     Russian: "Русский",
@@ -1317,20 +1283,11 @@ const translations = {
     seeAllRepos: "Vaata kõiki repositooriume",
     projects: "Viimased projektid",
     seeAll: "Vaata kõiki",
-    contact: "Võta ühendust",
     viewWork: "Vaata minu tööd",
     contactMe: "Võta minuga ühendust",
     seniorEngineer: "Vanemtarkvarainsener",
     seeProjects: "Vaata projekte",
-    sendMessage: "Saada sõnum",
-    name: "Nimi",
-    email: "E-post",
-    message: "Sõnum",
     phone: "Telefon",
-    location: "Asukoht",
-    letsChat: "Räägime!",
-    availableFor:
-      "Olen saadaval vabakutseliste projektide, tööpakkumiste jaoks või lihtsalt veebiarenduse ideede vahetamiseks.",
     recentProjects:
       "Tutvu mõnede minu viimaste töödega, mis näitavad minu oskusi full-stack veebiarenduses.",
     mainFeatures: "Peamised funktsioonid:",
@@ -1599,7 +1556,8 @@ const translations = {
     projectPortfolioWebsiteFeature1: "Sujuvad animatsioonid",
     projectPortfolioWebsiteFeature2: "Responsiivne disain",
     projectPortfolioWebsiteFeature3: "Tume režiim",
-    projectPortfolioWebsiteFeature4: "Kontaktivorm",
+    projectPortfolioWebsiteFeature4:
+      "Neli keelt, korrektse vene mitmusega",
     projectTravelAppTitle: "Travel App",
     projectTravelAppDescription:
       "Täielik reisiplaneerimise ja -haldamise rakendus nutikate marsruudi funktsioonide ja kogemuste jagamise võimalustega.",
@@ -1653,8 +1611,6 @@ const translations = {
     previousImage: "Eelmine pilt",
     imageOf: "Pilt {current} / {total}",
 
-    locationValue: "Taani",
-    contactError: "Saatmine ebaonnestus. Kirjuta mulle otse:",
     now: "Praegu",
     nowSubtitle:
       "Mida ma praegu ehitan, opin ja kuhu liigun.",
