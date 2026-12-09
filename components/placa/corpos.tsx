@@ -211,7 +211,7 @@ export function CorpoArmazenamento({ t }: Corpo) {
 
   return (
     <div className="flex h-full flex-col gap-[0.35cqw] p-[0.6cqw]">
-      <Cabeca silk="M.2_1 · SATA" rotulo={t("professionalExperience")} />
+      <Cabeca silk="M.2_1 · SATA" rotulo={t("placaTrajetoria")} />
 
       <Trilho
         segmentos={segmentos}

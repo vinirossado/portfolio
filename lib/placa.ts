@@ -133,7 +133,7 @@ export const PECAS: Peca[] = [
     id: "armazenamento",
     papel: "armazenamento",
     silk: "M.2_1 · SATA",
-    rotuloKey: "professionalExperience",
+    rotuloKey: "placaTrajetoria",
     secao: "experience",
     x: 28.8,
     y: 12.8,

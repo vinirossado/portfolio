@@ -11,7 +11,8 @@ import Now from "@/components/now"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
 import Projects from "@/components/projects"
 import Skills from "@/components/skills"
-import type { Secao } from "@/lib/placa"
+import PainelSkills from "@/components/placa/painel-skills"
+import { PECAS, type Secao } from "@/lib/placa"
 
 /**
  * A secao aberta SOBRE a placa.
@@ -25,14 +26,25 @@ import type { Secao } from "@/lib/placa"
  * nenhuma traducao precisa ser mantida em dois lugares.
  */
 
-const ROTULO: Record<Secao, string> = {
-  about: "about",
-  skills: "skills",
-  projects: "projects",
-  experience: "professionalExperience",
-  github: "githubActivity",
-  now: "now",
-}
+/**
+ * A peca que abriu o painel — e com ela a serigrafia e o rotulo.
+ *
+ * Lido de `PECAS` e nao de uma tabela propria: um teste ja garante que cada
+ * secao aparece em exatamente uma peca, entao duplicar o mapa aqui so criaria
+ * um segundo lugar para o rotulo discordar do que esta impresso na placa.
+ */
+const pecaDaSecao = (secao: Secao) => PECAS.find((p) => p.secao === secao)
+
+/**
+ * As secoes que ja tem layout proprio de placa. So elas levam o titulo no
+ * cabecalho do painel.
+ *
+ * As outras ainda sao a secao da home, e a secao da home traz o PROPRIO
+ * titulo grande no meio — o cabecalho repetiria "Recent Projects" dois
+ * centimetros acima de "Recent Projects". Enquanto nao forem refeitas, o
+ * cabecalho mostra so a serigrafia, que e identificacao e nao titulo.
+ */
+const COM_LAYOUT_PROPRIO: Partial<Record<Secao, true>> = { skills: true }
 
 export default function Painel({
   secao,
@@ -45,6 +57,8 @@ export default function Painel({
 }) {
   const { t } = useLanguage()
   const botaoFechar = useRef<HTMLButtonElement>(null)
+  const peca = pecaDaSecao(secao)
+  const titulo = t(peca?.rotuloKey ?? secao)
 
   useEffect(() => {
     botaoFechar.current?.focus()
@@ -66,7 +80,9 @@ export default function Painel({
 
   const conteudo: Record<Secao, React.ReactNode> = {
     about: <About />,
-    skills: <Skills repos={dados.github.lista} />,
+    /* Skills tem layout proprio aqui: o grid de 19 cards da home chegava
+       dentro do painel como outro site. Ver painel-skills.tsx. */
+    skills: <PainelSkills repos={dados.github.lista} />,
     projects: <Projects />,
     experience: <Experience />,
     github: <GithubStats dados={dados.github} />,
@@ -81,14 +97,22 @@ export default function Painel({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={t(ROTULO[secao])}
+        aria-label={titulo}
         onClick={(evento) => evento.stopPropagation()}
         className="relative flex w-full max-w-5xl animate-in flex-col overflow-hidden bg-areia-50 shadow-2xl zoom-in-95 duration-200 dark:bg-navy-900 sm:rounded-2xl"
       >
-        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-amber-700/20 bg-areia-100/80 px-5 py-3 dark:border-amber-200/15 dark:bg-navy-800/80">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-700/70 dark:text-amber-200/55">
-            {t(ROTULO[secao])}
-          </p>
+        {/* Cabecalho de datasheet: a serigrafia da peca em cima, o nome
+            embaixo — e a mesma identificacao que esta impressa na placa, para
+            o painel nao parecer ter vindo de outro lugar. */}
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-amber-700/20 bg-areia-100/80 px-5 py-3 dark:border-amber-200/15 dark:bg-navy-800/80 sm:px-8">
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-700/70 dark:text-amber-200/55">
+              {peca?.silk ?? "VR-MB"}
+            </p>
+            {COM_LAYOUT_PROPRIO[secao] && (
+              <p className="truncate text-base font-semibold text-slate-800 dark:text-white">{titulo}</p>
+            )}
+          </div>
           <button
             ref={botaoFechar}
             type="button"
