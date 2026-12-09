@@ -3,15 +3,14 @@
 import { useEffect, useRef } from "react"
 import { X } from "lucide-react"
 
-import About from "@/components/about"
-import Experience from "@/components/experience"
-import GithubStats from "@/components/github-stats"
 import { useLanguage } from "@/components/language-provider"
-import Now from "@/components/now"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
-import Projects from "@/components/projects"
-import Skills from "@/components/skills"
-import PainelSkills from "@/components/placa/painel-skills"
+import PainelAgora from "@/components/placa/paineis/agora"
+import PainelGithub from "@/components/placa/paineis/github"
+import PainelProjetos from "@/components/placa/paineis/projetos"
+import PainelSkills from "@/components/placa/paineis/skills"
+import PainelSobre from "@/components/placa/paineis/sobre"
+import PainelTrajetoria from "@/components/placa/paineis/trajetoria"
 import { PECAS, type Secao } from "@/lib/placa"
 
 /**
@@ -35,16 +34,7 @@ import { PECAS, type Secao } from "@/lib/placa"
  */
 const pecaDaSecao = (secao: Secao) => PECAS.find((p) => p.secao === secao)
 
-/**
- * As secoes que ja tem layout proprio de placa. So elas levam o titulo no
- * cabecalho do painel.
- *
- * As outras ainda sao a secao da home, e a secao da home traz o PROPRIO
- * titulo grande no meio — o cabecalho repetiria "Recent Projects" dois
- * centimetros acima de "Recent Projects". Enquanto nao forem refeitas, o
- * cabecalho mostra so a serigrafia, que e identificacao e nao titulo.
- */
-const COM_LAYOUT_PROPRIO: Partial<Record<Secao, true>> = { skills: true }
+
 
 export default function Painel({
   secao,
@@ -78,15 +68,20 @@ export default function Painel({
     }
   }, [aoFechar])
 
+  /*
+    Cada secao tem layout proprio aqui, e nenhuma reaproveita o componente da
+    home. As duas descrevem a mesma coisa em formatos diferentes de proposito:
+    a home e uma PAGINA (titulo grande, cards generosos, uma ideia por tela), o
+    painel e um DATASHEET (identificacao, blocos com regua, tabela). O texto e
+    o dado sao os mesmos arquivos; so a forma muda.
+  */
   const conteudo: Record<Secao, React.ReactNode> = {
-    about: <About />,
-    /* Skills tem layout proprio aqui: o grid de 19 cards da home chegava
-       dentro do painel como outro site. Ver painel-skills.tsx. */
+    about: <PainelSobre />,
     skills: <PainelSkills repos={dados.github.lista} />,
-    projects: <Projects />,
-    experience: <Experience />,
-    github: <GithubStats dados={dados.github} />,
-    now: <Now posts={dados.posts} playlist={dados.playlist} />,
+    projects: <PainelProjetos />,
+    experience: <PainelTrajetoria />,
+    github: <PainelGithub dados={dados.github} />,
+    now: <PainelAgora posts={dados.posts} playlist={dados.playlist} />,
   }
 
   return (
@@ -109,9 +104,7 @@ export default function Painel({
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-700/70 dark:text-amber-200/55">
               {peca?.silk ?? "VR-MB"}
             </p>
-            {COM_LAYOUT_PROPRIO[secao] && (
-              <p className="truncate text-base font-semibold text-slate-800 dark:text-white">{titulo}</p>
-            )}
+            <p className="truncate text-base font-semibold text-slate-800 dark:text-white">{titulo}</p>
           </div>
           <button
             ref={botaoFechar}

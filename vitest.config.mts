@@ -32,13 +32,20 @@ export default defineConfig({
       /*
         Fora da conta, com o motivo nomeado — isencao nao declarada e violacao
         (regra 02):
-        - projetos.ts e skills.tsx sao tabelas de dados; skills.tsx tem UMA
-          linha de logica (LINGUAGENS_GITHUB), e essa linha tem teste.
+        - projetos.ts e experiencia.ts sao tabelas de dados puras; skills.tsx
+          tambem e tabela, com UMA linha de logica (LINGUAGENS_GITHUB), e essa
+          linha tem teste.
         - github.ts e medium.ts sao adaptadores de IO: >80% do corpo e fetch e
           mapeamento da resposta de terceiro, que se verifica por integracao.
         - terminal-snippets.ts e um template de texto sem ramo.
       */
-      exclude: ["lib/projetos.ts", "lib/github.ts", "lib/medium.ts", "lib/terminal-snippets.ts"],
+      exclude: [
+        "lib/projetos.ts",
+        "lib/experiencia.ts",
+        "lib/github.ts",
+        "lib/medium.ts",
+        "lib/terminal-snippets.ts",
+      ],
       reporter: ["text", "json-summary"],
       // a regra 02 pede >= 80 nos modulos testaveis; falhar o comando e o que
       // transforma o limiar em gate em vez de enfeite no relatorio

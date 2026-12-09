@@ -18,7 +18,7 @@ import PadraoDeFundo from "@/components/padrao-de-fundo"
  * e `(key: string) => string` e mudar isso mexeria em 14 arquivos), entao a
  * troca acontece aqui, so onde e necessaria.
  */
-function comEmpresa(texto: string) {
+export function comEmpresa(texto: string) {
   return texto.replace(/\{empresa\}/g, EMPRESA_ATUAL.nome)
 }
 
@@ -39,7 +39,7 @@ function comEmpresa(texto: string) {
  * transforma qualquer edicao de traducao numa superficie de injecao, para
  * ganhar um negrito.
  */
-function realce(texto: string) {
+export function realce(texto: string) {
   return texto.split(/\*\*(.+?)\*\*/g).map((pedaco, i) =>
     // os indices impares sao o que estava entre os asteriscos
     i % 2 === 1 ? (

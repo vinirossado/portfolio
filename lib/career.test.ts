@@ -153,6 +153,13 @@ describe("segmentosDaCarreira", () => {
     expect(segmentosDaCarreira()[0].de).toBe(CARREIRA_INICIO)
   })
 
+  /* A regressao que o `anoFracionarioAtual` conserta: a passagem atual comecou
+     no ano corrente, entao com o ano cheio ela media zero — e era justamente a
+     unica pintada em ambar na barra. */
+  test("a passagem atual tem largura visivel", () => {
+    expect(segmentosDaCarreira().at(-1)?.fracao).toBeGreaterThan(0)
+  })
+
   test("a TRAJETORIA real termina na empresa atual", () => {
     const ultimo = segmentosDaCarreira().at(-1)
     expect(ultimo?.empresa).toBe(EMPRESA_ATUAL.nome)

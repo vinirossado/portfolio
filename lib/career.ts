@@ -69,6 +69,23 @@ export const TRAJETORIA: Passagem[] = [
   { empresa: "Freelance", de: CARREIRA_INICIO },
 ]
 
+/**
+ * O ano corrente com a fracao do ano ja decorrida, em MESES INTEIROS.
+ *
+ * Existe porque a barra da carreira terminava no ano cheio, e a passagem atual
+ * comecou neste mesmo ano: `2026 - 2026 = 0` dava um segmento de largura zero,
+ * e o emprego de hoje — o unico pintado em ambar — era o unico invisivel na
+ * barra.
+ *
+ * Meses inteiros e nao dias pelo motivo de sempre neste repo: o site e
+ * `output: 'export'`, o HTML sai no build e o cliente recalcula ao abrir. Um
+ * valor continuo divergiria entre os dois e quebraria a hidratacao.
+ */
+export const anoFracionarioAtual = () => {
+  const agora = new Date()
+  return agora.getFullYear() + agora.getMonth() / 12
+}
+
 export type Segmento = Passagem & { ate: number; fracao: number }
 
 /**
@@ -78,7 +95,7 @@ export type Segmento = Passagem & { ate: number; fracao: number }
  * construcao — e o que permite desenhar a barra com `flex-grow` sem ninguem
  * calcular porcentagem no JSX.
  */
-export function segmentosDaCarreira(ate = new Date().getFullYear(), trajetoria = TRAJETORIA): Segmento[] {
+export function segmentosDaCarreira(ate = anoFracionarioAtual(), trajetoria = TRAJETORIA): Segmento[] {
   if (trajetoria.length === 0) {
     throw new RangeError("segmentosDaCarreira: trajetoria vazia")
   }

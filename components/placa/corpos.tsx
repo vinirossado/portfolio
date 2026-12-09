@@ -7,6 +7,7 @@ import { anosDeExperiencia, CARREIRA_INICIO, segmentosDaCarreira } from "@/lib/c
 import type { GithubDados } from "@/lib/github"
 import type { MediumPost } from "@/lib/medium"
 import { Barra, Trilho } from "@/components/placa/barras"
+import { experiences } from "@/lib/experiencia"
 import { projects } from "@/lib/projetos"
 import { skills } from "@/lib/skills"
 
@@ -218,7 +219,7 @@ export function CorpoArmazenamento({ t }: Corpo) {
         legenda={
           <>
             <span>{CARREIRA_INICIO}</span>
-            <span>{atual.ate}</span>
+            <span>{Math.floor(atual.ate)}</span>
           </>
         }
       />
@@ -227,7 +228,7 @@ export function CorpoArmazenamento({ t }: Corpo) {
         {atual.empresa}
       </p>
       <Mono>
-        {anosDeExperiencia()} {t("years")} · {segmentos.length} {t("placaPassagens")}
+        {anosDeExperiencia()} {t("years")} · {experiences.length} {t("placaPassagens")}
       </Mono>
 
       {/* Duas portas SATA, viradas de lado como numa placa de verdade. */}
