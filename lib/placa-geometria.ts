@@ -103,6 +103,9 @@ export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro 
       ancora(para, b.paraLado, (b.paraDesvio ?? 0) + offset),
       b.estilo,
       chanfro,
+      /* O mesmo deslocamento vai para a perna do meio: sem isso as faixas de um
+         dogleg se sobrepoem no trecho horizontal (ver lib/trilha.ts). */
+      offset,
     )
   })
 }

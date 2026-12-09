@@ -3,7 +3,7 @@
 import Parte from "@/components/placa/parte"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
 import Trilhas from "@/components/placa/trilhas"
-import { PECAS } from "@/lib/placa"
+import { PECAS, type Secao } from "@/lib/placa"
 
 /**
  * A placa montada: o cobre embaixo, as pecas por cima.
@@ -13,31 +13,28 @@ import { PECAS } from "@/lib/placa"
  * espacamento das pecas e em `cqw`, relativo a LARGURA DA PLACA. A placa inteira
  * escala como uma imagem, em qualquer janela, sem media query nenhuma.
  *
- * `aspect-[30/24]` e a mesma proporcao do viewBox das trilhas. As duas camadas
+ * `aspect-[34/19]` e a mesma proporcao do viewBox das trilhas. As duas camadas
  * precisam concordar: e disso que depende a peca cair sobre a propria via.
  *
- * A largura e um `min()` de tres limites, e o terceiro e o que importa: a
- * ALTURA que sobra na janela, convertida em largura pela propria proporcao.
- *
- * Uma placa e uma figura. Cortada ao meio pela dobra ela deixa de ser lida como
- * um objeto so, e um indice que exige rolagem para mostrar metade dos destinos
- * nao e um indice. Entao a placa nunca passa de `100svh - 15rem`, que e o
- * cabecalho mais a folga.
+ * A largura e o menor entre a largura disponivel e a ALTURA da janela
+ * convertida em largura pela propria proporcao. Assim a placa ocupa a tela
+ * inteira sem nunca passar da dobra: ela e a pagina, nao um bloco dentro de
+ * uma.
  *
  * Em `width` e nao em `height` de proposito: com a altura fixada, uma janela
  * estreita faria o `max-width` cortar a largura sem a altura acompanhar, a
  * proporcao quebraria, e as pecas sairiam de cima das proprias vias — o SVG e
  * as pecas so coincidem enquanto os dois concordam em 30/24.
  */
-export default function PlacaMae({ dados }: { dados: DadosDaPlaca }) {
+export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAbrir: (secao: Secao) => void }) {
   return (
     <div
-      className="relative aspect-[30/24] w-[min(100%,1150px,calc((100svh_-_15rem)*1.25))] rounded-[0.9cqw] shadow-[0_1.5cqw_3.5cqw_-1cqw_rgba(2,6,23,0.45)]"
+      className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_1cqw_3cqw_-0.8cqw_rgba(2,6,23,0.5)]"
       style={{ containerType: "inline-size" }}
     >
       <Trilhas />
       {PECAS.map((peca) => (
-        <Parte key={peca.id} peca={peca} dados={dados} />
+        <Parte key={peca.id} peca={peca} dados={dados} aoAbrir={aoAbrir} />
       ))}
     </div>
   )

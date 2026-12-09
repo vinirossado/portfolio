@@ -25,9 +25,22 @@ describe("a PLACA de verdade", () => {
     expect(validarPlaca().fora).toEqual([])
   })
 
-  test("cada destino aparece no maximo uma vez", () => {
-    const destinos = PECAS.map((p) => p.destino).filter((d): d is string => Boolean(d))
-    expect(new Set(destinos).size).toBe(destinos.length)
+  /* Duas pecas apontando para o mesmo lugar fariam a metafora mentir: o
+     visitante clicaria em dois componentes diferentes e veria a mesma coisa. */
+  test("cada secao aparece no maximo uma vez", () => {
+    const secoes = PECAS.map((p) => p.secao).filter(Boolean)
+    expect(new Set(secoes).size).toBe(secoes.length)
+  })
+
+  test("cada href aparece no maximo uma vez", () => {
+    const hrefs = PECAS.map((p) => p.href).filter(Boolean)
+    expect(new Set(hrefs).size).toBe(hrefs.length)
+  })
+
+  /* Uma peca ou abre uma secao, ou sai para um href, ou age na propria placa —
+     nunca duas coisas. As tres sao tratadas por ramos diferentes em parte.tsx. */
+  test("nenhuma peca tem secao e href ao mesmo tempo", () => {
+    expect(PECAS.filter((p) => p.secao && p.href).map((p) => p.id)).toEqual([])
   })
 
   test("todo barramento liga pecas que existem", () => {
@@ -50,9 +63,18 @@ describe("a PLACA de verdade", () => {
     isto reprova antes de eu abrir o navegador.
   */
   test("nenhuma trilha atravessa um footprint", () => {
+    /*
+      A folga de 1e-9 nao e frouxidao: `caixa` calcula a borda como `y + h`, e
+      4.2 + 8.4 da 12.600000000000001 em ponto flutuante. A ancora da trilha
+      cai em 12.6 exato, que e MENOR que essa borda — entao sem a folga o ponto
+      que esta sobre a borda e classificado como dentro dela, e o teste reprova
+      um roteamento correto. A pergunta geometrica e "esta estritamente
+      dentro", e em float ela precisa de tolerancia.
+    */
+    const FOLGA = 1e-9
     const dentro = (x: number, y: number, p: Peca) => {
       const b = caixa(p)
-      return x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2
+      return x > b.x1 + FOLGA && x < b.x2 - FOLGA && y > b.y1 + FOLGA && y < b.y2 - FOLGA
     }
 
     for (const barramento of BARRAMENTOS) {

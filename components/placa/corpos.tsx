@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react"
 import type { ApplePlaylist } from "@/lib/apple-music"
 import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
 import type { GithubDados } from "@/lib/github"
+import type { MediumPost } from "@/lib/medium"
 import { projects } from "@/lib/projetos"
 import { skills } from "@/lib/skills"
 
@@ -27,6 +28,7 @@ import { skills } from "@/lib/skills"
 export type DadosDaPlaca = {
   github: GithubDados
   playlist: ApplePlaylist | null
+  posts: MediumPost[]
 }
 
 export type Corpo = {

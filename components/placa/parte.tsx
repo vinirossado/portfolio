@@ -7,7 +7,7 @@ import type { ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { CorpoArmazenamento, CorpoClock, CorpoCpu, CorpoPcie, CorpoRam, CorpoVrm, type DadosDaPlaca } from "@/components/placa/corpos"
 import { CorpoDip, CorpoForca, CorpoIo, CorpoJumper, CorpoLed } from "@/components/placa/corpos-io"
-import { GRADE, type Peca } from "@/lib/placa"
+import { GRADE, type Peca, type Secao } from "@/lib/placa"
 
 /**
  * Uma peca na placa: a moldura, a posicao e a escolha do corpo.
@@ -66,7 +66,15 @@ function Seta() {
   )
 }
 
-export default function Parte({ peca, dados }: { peca: Peca; dados: DadosDaPlaca }) {
+export default function Parte({
+  peca,
+  dados,
+  aoAbrir,
+}: {
+  peca: Peca
+  dados: DadosDaPlaca
+  aoAbrir: (secao: Secao) => void
+}) {
   const { t } = useLanguage()
 
   const posicao = {
@@ -80,9 +88,21 @@ export default function Parte({ peca, dados }: { peca: Peca; dados: DadosDaPlaca
 
   return (
     <div className="absolute" style={posicao}>
-      {peca.destino && peca.externo ? (
+      {peca.secao ? (
+        /* Abre o painel sobre a placa. Botao e nao link: nao ha navegacao, e um
+           link que nao navega mente para o teclado e para o leitor de tela. */
+        <button
+          type="button"
+          onClick={() => aoAbrir(peca.secao as Secao)}
+          title={t("placaAbrir")}
+          className={`${MOLDURA} ${CLICAVEL} text-left`}
+        >
+          {dentro}
+          <Seta />
+        </button>
+      ) : peca.href && peca.externo ? (
         <a
-          href={peca.destino}
+          href={peca.href}
           target="_blank"
           rel="noopener noreferrer"
           title={t(peca.rotuloKey)}
@@ -91,8 +111,8 @@ export default function Parte({ peca, dados }: { peca: Peca; dados: DadosDaPlaca
           {dentro}
           <Seta />
         </a>
-      ) : peca.destino ? (
-        <Link href={peca.destino} title={t("placaAbrir")} className={`${MOLDURA} ${CLICAVEL}`}>
+      ) : peca.href ? (
+        <Link href={peca.href} title={t(peca.rotuloKey)} className={`${MOLDURA} ${CLICAVEL}`}>
           {dentro}
           <Seta />
         </Link>

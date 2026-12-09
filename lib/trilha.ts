@@ -49,12 +49,15 @@ function exigirPonto(p: Ponto, qual: string): void {
  * sairia como um desvio de comprimento zero no path. A limpeza aqui e o que faz
  * os casos degenerados nao precisarem de ramo em quem chama.
  */
-export function vertices(de: Ponto, para: Ponto, estilo: Estilo): Ponto[] {
+export function vertices(de: Ponto, para: Ponto, estilo: Estilo, deslocMeio = 0): Ponto[] {
   exigirPonto(de, "de")
   exigirPonto(para, "para")
+  if (!finito(deslocMeio)) {
+    throw new RangeError("trilha: deslocMeio precisa ser um numero finito")
+  }
 
-  const meioX = (de.x + para.x) / 2
-  const meioY = (de.y + para.y) / 2
+  const meioX = (de.x + para.x) / 2 + deslocMeio
+  const meioY = (de.y + para.y) / 2 + deslocMeio
 
   const crus: Ponto[] =
     estilo === "hv"
@@ -157,9 +160,18 @@ export function pontosDoPath(d: string): Ponto[] {
   return pontos
 }
 
-/** A rota pronta, em unidades da grade da placa. */
-export function trilha(de: Ponto, para: Ponto, estilo: Estilo, chanfro = 1): string {
-  return paraPath(chanfrar(vertices(de, para, estilo), chanfro))
+/**
+ * A rota pronta, em unidades da grade da placa.
+ *
+ * `deslocMeio` so faz efeito nos estilos de dogleg, e existe por causa das
+ * faixas paralelas. Num dogleg as duas ancoras ficam em bordas HORIZONTAIS,
+ * entao o desvio de faixa anda em X nas duas pontas — e a perna do meio, que e
+ * horizontal, cairia no mesmo Y para todas as faixas: tres trilhas desenhadas
+ * por cima uma da outra. Deslocando o meio junto, as faixas ficam de fato
+ * paralelas no trecho inteiro.
+ */
+export function trilha(de: Ponto, para: Ponto, estilo: Estilo, chanfro = 1, deslocMeio = 0): string {
+  return paraPath(chanfrar(vertices(de, para, estilo, deslocMeio), chanfro))
 }
 
 /**

@@ -15,7 +15,16 @@ import type { Estilo } from "@/lib/trilha"
 
 export type Grade = { largura: number; altura: number }
 
-export const GRADE: Grade = { largura: 30, altura: 24 }
+/*
+  34 x 19 = 1.789, que e 16:9 arredondado.
+
+  A grade original era 30 x 24 (1.25), proporcao de placa ATX de verdade — e
+  errada aqui, porque a placa nao esta numa caixa, esta numa TELA. Em 1.25 ela
+  sobrava altura e faltava largura em qualquer monitor, e o resultado era uma
+  placa pequena no meio de uma pagina grande. Em 16:9 ela preenche a janela, e
+  e a janela que vira a placa.
+*/
+export const GRADE: Grade = { largura: 34, altura: 19 }
 
 /** O que a peca E, em hardware. Decide o desenho do corpo, nao o destino. */
 export type Papel =
@@ -33,6 +42,14 @@ export type Papel =
 
 export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin" | "medium" | "instagram" }
 
+/**
+ * As secoes que abrem SOBRE a placa, em painel, em vez de navegar para fora.
+ *
+ * Esta uniao e o contrato com `components/placa/painel.tsx`: adicionar um valor
+ * aqui sem desenhar o painel correspondente vira erro de compilacao.
+ */
+export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now"
+
 export type Peca = {
   id: string
   papel: Papel
@@ -41,10 +58,16 @@ export type Peca = {
   /** Chave do language-provider. Reusa a chave da secao sempre que ela existe. */
   rotuloKey: string
   /**
-   * Ancora na pagina principal, URL externa, ou ausente quando a peca age na
-   * propria placa (DIP de idioma, LED de tema).
+   * A secao que a peca abre, em painel sobre a placa.
+   *
+   * Em painel e nao em navegacao: a placa e a pagina, entao clicar num
+   * componente nao pode te tirar dela. Era o que a primeira versao fazia —
+   * cada peca era um link para `/#secao`, o clique levava para outro documento
+   * e a placa sumia. Do lado de ca o clique parecia nao ter feito nada.
    */
-  destino?: string
+  secao?: Secao
+  /** Saida para fora do site, ou para a vista classica. */
+  href?: string
   externo?: boolean
   /** Portas individuais, para o I/O traseiro — cada uma e um link proprio. */
   portas?: Porta[]
@@ -71,66 +94,73 @@ export const PECAS: Peca[] = [
     papel: "cpu",
     silk: "U1 · VR-2017",
     rotuloKey: "about",
-    destino: "/#about",
-    x: 10,
-    y: 4.6,
-    w: 8,
-    h: 7.8,
+    secao: "about",
+    x: 11,
+    y: 4.2,
+    w: 9,
+    h: 8.4,
   },
   {
     id: "ram",
     papel: "ram",
     silk: "DIMM_A1–A4",
     rotuloKey: "skills",
-    destino: "/#skills",
-    x: 20,
-    y: 3.4,
+    secao: "skills",
+    x: 21.6,
+    y: 3.0,
     w: 5.6,
-    h: 10,
+    h: 9.6,
   },
   {
     id: "pcie",
     papel: "pcie",
     silk: "PCIE_X16_1",
     rotuloKey: "projects",
-    destino: "/#projects",
+    secao: "projects",
+    /*
+      y = 13.4 e nao 13: o corredor entre a base da CPU (12.6) e o topo daqui
+      precisa caber as DUAS faixas do PCIE_BUS, que saem deslocadas +-0.21 do
+      meio. Com 0.4 de corredor a faixa de cima caia em 12.59, dentro do
+      footprint da CPU — o teste de "nenhuma trilha atravessa peca" reprovou
+      isso antes de aparecer na tela.
+    */
     x: 1,
-    y: 13.6,
-    w: 15,
-    h: 8,
+    y: 13.4,
+    w: 15.5,
+    h: 4.8,
   },
   {
     id: "armazenamento",
     papel: "armazenamento",
     silk: "M.2_1 · SATA",
     rotuloKey: "professionalExperience",
-    destino: "/#experience",
-    x: 24.6,
-    y: 14.2,
-    w: 4.6,
-    h: 5.6,
+    secao: "experience",
+    x: 28.8,
+    y: 12.8,
+    w: 4.4,
+    h: 5.4,
   },
   {
     id: "vrm",
     papel: "vrm",
     silk: "VRM_PWM",
     rotuloKey: "githubActivity",
-    destino: "/#github",
-    x: 10,
-    y: 0.9,
-    w: 8,
-    h: 2.4,
+    secao: "github",
+    x: 11,
+    y: 0.8,
+    w: 9,
+    h: 2.2,
   },
   {
     id: "clock",
     papel: "clock",
     silk: "XTAL1",
     rotuloKey: "now",
-    destino: "/#now",
-    x: 19.4,
-    y: 15.4,
-    w: 4.2,
-    h: 3,
+    secao: "now",
+    x: 17.8,
+    y: 15.2,
+    w: 4.8,
+    h: 2.8,
   },
   {
     id: "io",
@@ -138,8 +168,8 @@ export const PECAS: Peca[] = [
     silk: "REAR_IO",
     rotuloKey: "contactMe",
     x: 1,
-    y: 1.2,
-    w: 7,
+    y: 1,
+    w: 7.5,
     h: 3.2,
     portas: [
       { rotulo: "GitHub", href: "https://www.github.com/vinirossado", icone: "github" },
@@ -153,12 +183,12 @@ export const PECAS: Peca[] = [
     papel: "forca",
     silk: "ATX_24P",
     rotuloKey: "buyMeACoffee",
-    destino: "https://buymeacoffee.com/qY3QfHG",
+    href: "https://buymeacoffee.com/qY3QfHG",
     externo: true,
-    x: 26.6,
-    y: 3.4,
-    w: 2.6,
-    h: 5,
+    x: 30.4,
+    y: 3.0,
+    w: 2.8,
+    h: 5.4,
   },
   {
     id: "dip",
@@ -166,8 +196,8 @@ export const PECAS: Peca[] = [
     silk: "SW_LANG",
     rotuloKey: "placaIdioma",
     x: 1,
-    y: 6.2,
-    w: 4.4,
+    y: 5.6,
+    w: 4.8,
     h: 2.6,
   },
   {
@@ -176,8 +206,8 @@ export const PECAS: Peca[] = [
     silk: "PWR_LED",
     rotuloKey: "placaTema",
     x: 1,
-    y: 9.8,
-    w: 4.4,
+    y: 9.4,
+    w: 4.8,
     h: 2.4,
   },
   {
@@ -185,11 +215,11 @@ export const PECAS: Peca[] = [
     papel: "jumper",
     silk: "J_CLASSIC",
     rotuloKey: "placaClassico",
-    destino: "/",
-    x: 19.4,
-    y: 21,
-    w: 9.8,
-    h: 2,
+    href: "/",
+    x: 23.6,
+    y: 15.2,
+    w: 4.4,
+    h: 2.8,
   },
 ]
 
@@ -221,12 +251,12 @@ export type Barramento = {
 */
 export const BARRAMENTOS: Barramento[] = [
   { id: "mem", silk: "MEM_BUS", de: "cpu", deLado: "dir", deDesvio: -1.2, para: "ram", paraLado: "esq", estilo: "hv", faixas: 3 },
-  { id: "pcie", silk: "PCIE_BUS", de: "cpu", deLado: "baixo", deDesvio: -1.5, para: "pcie", paraLado: "topo", paraDesvio: -1, estilo: "vhv", faixas: 2 },
-  { id: "dmi", silk: "DMI", de: "cpu", deLado: "dir", deDesvio: 2, para: "armazenamento", paraLado: "topo", estilo: "vh" },
+  { id: "pcie", silk: "PCIE_BUS", de: "cpu", deLado: "baixo", deDesvio: -2, para: "pcie", paraLado: "topo", paraDesvio: -1.5, estilo: "vhv", faixas: 2 },
+  { id: "dmi", silk: "DMI", de: "cpu", deLado: "dir", deDesvio: 2.4, para: "armazenamento", paraLado: "topo", estilo: "vh" },
   { id: "pwr", silk: "VCORE", de: "cpu", deLado: "topo", para: "vrm", paraLado: "baixo", estilo: "hv", faixas: 3 },
   { id: "clk", silk: "CLK", de: "cpu", deLado: "baixo", deDesvio: 3, para: "clock", paraLado: "topo", estilo: "vh" },
-  { id: "iobus", silk: "IO_BUS", de: "io", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: -2.5, estilo: "vh", faixas: 2 },
+  { id: "iobus", silk: "IO_BUS", de: "io", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: -2.6, estilo: "vh", faixas: 2 },
   { id: "sw", silk: "SW", de: "dip", deLado: "dir", para: "cpu", paraLado: "esq", estilo: "vh" },
-  { id: "pwrsw", silk: "PWR_SW", de: "led", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: 2, estilo: "vh" },
+  { id: "pwrsw", silk: "PWR_SW", de: "led", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: 2.2, estilo: "hv" },
   { id: "v12", silk: "+12V", de: "forca", deLado: "esq", para: "vrm", paraLado: "dir", estilo: "vh", faixas: 2 },
 ]

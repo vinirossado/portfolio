@@ -17,21 +17,21 @@ import { atraso, pontosDoPath } from "@/lib/trilha"
 
 /* Furos de fixacao onde o padrao ATX os coloca: bordas e meio. */
 const FUROS = [
-  { x: 0.85, y: 0.85 },
-  { x: 9, y: 0.85 },
-  { x: 29.15, y: 0.85 },
-  { x: 0.85, y: 12 },
-  { x: 17, y: 12.9 },
-  { x: 0.85, y: 23.15 },
-  { x: 17.5, y: 23.15 },
-  { x: 29.15, y: 23.15 },
+  { x: 0.5, y: 0.5 },
+  { x: 9.6, y: 0.5 },
+  { x: 33.5, y: 0.5 },
+  { x: 0.5, y: 12.4 },
+  { x: 17.2, y: 12.3 },
+  { x: 0.5, y: 18.5 },
+  { x: 17.2, y: 18.5 },
+  { x: 33.5, y: 18.5 },
 ]
 
 /* Cruzes de alinhamento. Servem a maquina de montagem, nao ao olho — e e
    justamente por serem inuteis aqui que elas fazem a placa parecer real. */
 const FIDUCIAIS = [
-  { x: 6.6, y: 11.4 },
-  { x: 18.6, y: 20.4 },
+  { x: 7.4, y: 12.3 },
+  { x: 28.2, y: 10.4 },
 ]
 
 /** O pulso leva o mesmo tempo em toda trilha porque `pathLength` normaliza. */
@@ -141,10 +141,11 @@ export default function Trilhas() {
 
       {/* Serigrafia. Em placa de verdade isto e o que sobra de espaco vazio. */}
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
-        <text x="1.1" y="12.9">VR-MB · REV 2.0</text>
-        <text x="1.1" y="22.5">MADE IN BILLUND, DK</text>
-        <text x="17.4" y="14.1">PCH</text>
-        <text x="19.5" y="20.3">FP_AUDIO</text>
+        <text x="1" y="12.6">VR-MB · REV 2.0</text>
+        <text x="1" y="18.9">MADE IN BILLUND, DK</text>
+        <text x="16.9" y="13.9">PCH</text>
+        <text x="28.2" y="11.6">FP_AUDIO</text>
+        <text x="6.3" y="4">VR / 2017</text>
       </g>
     </svg>
   )

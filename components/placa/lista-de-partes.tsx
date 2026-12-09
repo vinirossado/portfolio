@@ -8,7 +8,7 @@ import { useLanguage } from "@/components/language-provider"
 import { useTheme } from "@/components/theme-provider"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
 import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
-import { PECAS, type Peca } from "@/lib/placa"
+import { PECAS, type Peca, type Secao } from "@/lib/placa"
 import { projects } from "@/lib/projetos"
 import { skills } from "@/lib/skills"
 
@@ -47,7 +47,13 @@ function Celula({ peca, resumo, acao }: { peca: Peca; resumo: string; acao: Reac
   )
 }
 
-export default function ListaDePartes({ dados }: { dados: DadosDaPlaca }) {
+export default function ListaDePartes({
+  dados,
+  aoAbrir,
+}: {
+  dados: DadosDaPlaca
+  aoAbrir: (secao: Secao) => void
+}) {
   const { language, setLanguage, t } = useLanguage()
   const { theme, setTheme } = useTheme()
   const escuro = theme !== "light"
@@ -190,12 +196,20 @@ export default function ListaDePartes({ dados }: { dados: DadosDaPlaca }) {
         const classe =
           "flex items-center gap-3 border-b border-amber-700/15 px-4 py-3 last:border-b-0 active:bg-amber-100/40 dark:border-amber-200/10 dark:active:bg-navy-800"
 
+        if (peca.secao) {
+          return (
+            <button key={peca.id} type="button" onClick={() => aoAbrir(peca.secao as Secao)} aria-label={rotulo} className={`w-full text-left ${classe}`}>
+              {conteudo}
+            </button>
+          )
+        }
+
         return peca.externo ? (
-          <a key={peca.id} href={peca.destino} target="_blank" rel="noopener noreferrer" aria-label={rotulo} className={classe}>
+          <a key={peca.id} href={peca.href} target="_blank" rel="noopener noreferrer" aria-label={rotulo} className={classe}>
             {conteudo}
           </a>
         ) : (
-          <Link key={peca.id} href={peca.destino ?? "/"} aria-label={rotulo} className={classe}>
+          <Link key={peca.id} href={peca.href ?? "/"} aria-label={rotulo} className={classe}>
             {conteudo}
           </Link>
         )

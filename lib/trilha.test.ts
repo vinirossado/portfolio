@@ -115,6 +115,44 @@ describe("paraPath", () => {
   })
 })
 
+describe("deslocMeio", () => {
+  const de = { x: 0, y: 0 }
+  const para = { x: 8, y: 6 }
+
+  /* O meio do dogleg anda; as pontas nao. E o que torna duas faixas do mesmo
+     barramento paralelas no trecho do meio em vez de sobrepostas. */
+  test("desloca a perna do meio de um dogleg em pe", () => {
+    expect(vertices(de, para, "hvh", 1)).toEqual([
+      { x: 0, y: 0 },
+      { x: 5, y: 0 },
+      { x: 5, y: 6 },
+      { x: 8, y: 6 },
+    ])
+  })
+
+  test("desloca a perna do meio de um dogleg deitado", () => {
+    expect(vertices(de, para, "vhv", 1)).toEqual([
+      { x: 0, y: 0 },
+      { x: 0, y: 4 },
+      { x: 8, y: 4 },
+      { x: 8, y: 6 },
+    ])
+  })
+
+  /* Particao dos estilos sem perna do meio: o argumento existe mas nao tem
+     onde agir, e tem de ser ignorado em vez de deslocar a rota inteira. */
+  test.each([["hv"], ["vh"]] as const)("estilo %s ignora o deslocamento", (est) => {
+    expect(vertices(de, para, est, 3)).toEqual(vertices(de, para, est))
+  })
+
+  test.each([
+    ["NaN", Number.NaN],
+    ["Infinity", Number.POSITIVE_INFINITY],
+  ])("rejeita deslocamento %s", (_nome, valor) => {
+    expect(() => vertices(de, para, "hvh", valor)).toThrow(RangeError)
+  })
+})
+
 describe("trilha — propriedades", () => {
   /*
     Categoria 6, difícil provar e fácil verificar: eu nao recalculo a rota, so
@@ -123,8 +161,8 @@ describe("trilha — propriedades", () => {
   */
   test("os extremos sao preservados", () => {
     fc.assert(
-      fc.property(ponto, ponto, estilo, chanfro, (de, para, est, ch) => {
-        const ps = pontosDoPath(trilha(de, para, est, ch))
+      fc.property(ponto, ponto, estilo, chanfro, coord, (de, para, est, ch, meio) => {
+        const ps = pontosDoPath(trilha(de, para, est, ch, meio))
         expect(ps[0]).toEqual(de)
         expect(ps[ps.length - 1]).toEqual(para)
       }),
@@ -138,8 +176,8 @@ describe("trilha — propriedades", () => {
   */
   test("todo segmento e H, V ou exatamente 45 graus", () => {
     fc.assert(
-      fc.property(ponto, ponto, estilo, chanfro, (de, para, est, ch) => {
-        for (const { dx, dy } of segmentos(pontosDoPath(trilha(de, para, est, ch)))) {
+      fc.property(ponto, ponto, estilo, chanfro, coord, (de, para, est, ch, meio) => {
+        for (const { dx, dy } of segmentos(pontosDoPath(trilha(de, para, est, ch, meio)))) {
           expect(dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy)).toBe(true)
         }
       }),
