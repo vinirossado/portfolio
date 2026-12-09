@@ -2,6 +2,8 @@ import { trilha } from "@/lib/trilha"
 import { BARRAMENTOS, GRADE, PECAS, type Barramento, type Grade, type Lado, type Peca } from "@/lib/placa"
 import type { Ponto } from "@/lib/trilha"
 
+const finito = (n: number) => Number.isFinite(n)
+
 /**
  * O que se DERIVA da topologia: ancoras de trilha, rotas e validacao.
  *
@@ -108,4 +110,44 @@ export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro 
       offset,
     )
   })
+}
+
+/**
+ * Os centros das celulas de grade onde NAO ha peca — onde cabe serigrafia.
+ *
+ * Placa de verdade e coberta de designadores de referencia (R21, C104, J3) em
+ * todo espaco vago, e e esse ruido impresso que faz o substrato parecer
+ * fabricado em vez de desenhado. Para espalha-los sem colidir com peca, o
+ * desenho precisa saber onde ha vao — e essa e uma pergunta sobre a topologia,
+ * nao sobre o SVG, entao a resposta mora aqui.
+ *
+ * `margem` infla cada footprint antes do teste: serigrafia colada na borda da
+ * peca parece legenda dela, e nao marcacao do substrato.
+ */
+export function celulasLivres(
+  pecas: Peca[] = PECAS,
+  grade: Grade = GRADE,
+  passo = 1,
+  margem = 0.45,
+): Ponto[] {
+  if (!finito(passo) || passo <= 0) {
+    throw new RangeError("celulasLivres: passo precisa ser um numero finito > 0")
+  }
+  if (!finito(margem) || margem < 0) {
+    throw new RangeError("celulasLivres: margem precisa ser um numero finito >= 0")
+  }
+
+  const caixas = pecas.map(caixa)
+  const livres: Ponto[] = []
+
+  for (let y = passo / 2; y < grade.altura; y += passo) {
+    for (let x = passo / 2; x < grade.largura; x += passo) {
+      const ocupada = caixas.some(
+        (b) => x > b.x1 - margem && x < b.x2 + margem && y > b.y1 - margem && y < b.y2 + margem,
+      )
+      if (!ocupada) livres.push({ x, y })
+    }
+  }
+
+  return livres
 }

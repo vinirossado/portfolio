@@ -2,11 +2,14 @@
 
 import Parte from "@/components/placa/parte"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
+import Pinagem from "@/components/placa/pinagem"
+import Substrato from "@/components/placa/substrato"
 import Trilhas from "@/components/placa/trilhas"
 import { PECAS, type Secao } from "@/lib/placa"
 
 /**
- * A placa montada: o cobre embaixo, as pecas por cima.
+ * A placa montada: substrato, cobre e pinagem em SVG; as pecas em HTML por
+ * cima.
  *
  * `container-type: inline-size` existe por uma razao so, e e a que faz a placa
  * parecer desenhada em vez de montada: com ele todo tamanho de fonte e
@@ -32,7 +35,10 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
       className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_1cqw_3cqw_-0.8cqw_rgba(2,6,23,0.5)]"
       style={{ containerType: "inline-size" }}
     >
+      {/* A ordem e a da fabricacao: fibra, cobre, solda, componente. */}
+      <Substrato />
       <Trilhas />
+      <Pinagem />
       {PECAS.map((peca) => (
         <Parte key={peca.id} peca={peca} dados={dados} aoAbrir={aoAbrir} />
       ))}

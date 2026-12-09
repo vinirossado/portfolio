@@ -1,7 +1,17 @@
 import { describe, expect, test } from "vitest"
 
 import { BARRAMENTOS, PECAS, type Peca } from "./placa"
-import { ancora, caixa, centro, colisoes, foraDaGrade, pecaPorId, rotasDoBarramento, validarPlaca } from "./placa-geometria"
+import {
+  ancora,
+  caixa,
+  celulasLivres,
+  centro,
+  colisoes,
+  foraDaGrade,
+  pecaPorId,
+  rotasDoBarramento,
+  validarPlaca,
+} from "./placa-geometria"
 import { pontosDoPath } from "./trilha"
 
 const peca = (parcial: Partial<Peca> & Pick<Peca, "id" | "x" | "y" | "w" | "h">): Peca => ({
@@ -220,5 +230,61 @@ describe("rotasDoBarramento", () => {
     ["faixas fracionarias", 2.5],
   ])("rejeita %s", (_nome, faixas) => {
     expect(() => rotasDoBarramento({ ...base, faixas }, pecas)).toThrow(RangeError)
+  })
+})
+
+describe("celulasLivres", () => {
+  const grade = { largura: 4, altura: 4 } as const
+
+  /*
+    Particoes por ocupacao do tabuleiro. A grade de 4x4 com passo 1 tem 16
+    celulas, entao cada caso diz quantas sobram — contagem exata e nao "mais
+    que zero", porque o que esta sendo verificado e a geometria do teste de
+    ocupacao, nao a existencia dele.
+  */
+  test("sem peca nenhuma, toda celula e livre", () => {
+    expect(celulasLivres([], grade, 1, 0)).toHaveLength(16)
+  })
+
+  test("peca cobrindo a grade inteira nao deixa celula", () => {
+    const tudo = peca({ id: "a", x: 0, y: 0, w: 4, h: 4 })
+    expect(celulasLivres([tudo], grade, 1, 0)).toHaveLength(0)
+  })
+
+  test("peca num quadrante tira as celulas daquele quadrante", () => {
+    const quadrante = peca({ id: "a", x: 0, y: 0, w: 2, h: 2 })
+    expect(celulasLivres([quadrante], grade, 1, 0)).toHaveLength(12)
+  })
+
+  /*
+    Fronteira da margem: o centro da celula (1.5, 0.5) fica a 0.5 da borda
+    direita de uma peca que vai ate x=1. Com margem 0.49 ele ainda e livre;
+    com 0.51 ja esta ocupado. O par existe porque a diferenca entre os dois e
+    um `<` contra um `<=` na inflacao da caixa.
+  */
+  const encostada = peca({ id: "a", x: 0, y: 0, w: 1, h: 4 })
+  const contem = (pontos: Array<{ x: number; y: number }>, x: number, y: number) =>
+    pontos.some((p) => p.x === x && p.y === y)
+
+  test("margem menor que a distancia deixa a celula livre", () => {
+    expect(contem(celulasLivres([encostada], grade, 1, 0.49), 1.5, 0.5)).toBe(true)
+  })
+
+  test("margem maior que a distancia ocupa a celula", () => {
+    expect(contem(celulasLivres([encostada], grade, 1, 0.51), 1.5, 0.5)).toBe(false)
+  })
+
+  test.each([
+    ["passo zero", 0, 0.5],
+    ["passo negativo", -1, 0.5],
+    ["margem negativa", 1, -0.1],
+    ["passo NaN", Number.NaN, 0.5],
+  ])("rejeita %s", (_nome, passo, margem) => {
+    expect(() => celulasLivres([], grade, passo, margem)).toThrow(RangeError)
+  })
+
+  /* Na PLACA real: tem de sobrar vao, senao nao ha onde imprimir nada. */
+  test("a PLACA real deixa vao para serigrafia", () => {
+    expect(celulasLivres().length).toBeGreaterThan(10)
   })
 })

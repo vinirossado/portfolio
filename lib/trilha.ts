@@ -175,6 +175,66 @@ export function trilha(de: Ponto, para: Ponto, estilo: Estilo, chanfro = 1, desl
 }
 
 /**
+ * Trilha com meandro: o zigue-zague de casamento de comprimento.
+ *
+ * E o detalhe mais reconhecivel de uma placa-mae e ele existe por um motivo
+ * fisico: num barramento paralelo todos os bits tem de chegar juntos, e trilhas
+ * de comprimentos diferentes chegam em instantes diferentes. Entao a curta e
+ * ALONGADA de proposito, serpenteando, ate empatar com a longa.
+ *
+ * Eixo obrigatoriamente alinhado — meandro em diagonal nao existe em placa, e
+ * aceitar um aqui so adiaria o erro para o desenho.
+ *
+ * `voltas` sao as corcovas; `amplitude` e a altura de cada uma, perpendicular
+ * ao percurso. O chanfro de 45 graus entra depois, por `chanfrar`, igual ao
+ * resto do modulo.
+ */
+export function serpentina(
+  de: Ponto,
+  para: Ponto,
+  { voltas = 4, amplitude = 0.5 }: { voltas?: number; amplitude?: number } = {},
+): Ponto[] {
+  exigirPonto(de, "de")
+  exigirPonto(para, "para")
+  if (!Number.isInteger(voltas) || voltas < 1) {
+    throw new RangeError("serpentina: voltas precisa ser inteiro >= 1")
+  }
+  if (!finito(amplitude) || amplitude <= 0) {
+    throw new RangeError("serpentina: amplitude precisa ser um numero finito > 0")
+  }
+
+  const horizontal = de.y === para.y
+  const vertical = de.x === para.x
+  if (horizontal === vertical) {
+    throw new RangeError("serpentina: os pontos precisam estar alinhados em um eixo so")
+  }
+
+  /* Trabalha em (avanco, desvio) e so no fim volta para (x, y). Assim a conta
+     e escrita uma vez e serve para os dois eixos. */
+  const inicio = horizontal ? de.x : de.y
+  const fim = horizontal ? para.x : para.y
+  const base = horizontal ? de.y : de.x
+  const passo = (fim - inicio) / voltas
+
+  const pontos: Ponto[] = []
+  const por = (avanco: number, desvio: number): Ponto =>
+    horizontal ? { x: avanco, y: base + desvio } : { x: base + desvio, y: avanco }
+
+  pontos.push(por(inicio, 0))
+  for (let k = 0; k < voltas; k++) {
+    const corcova = inicio + k * passo
+    const lado = k % 2 === 0 ? amplitude : -amplitude
+    pontos.push(por(corcova + passo / 4, 0))
+    pontos.push(por(corcova + passo / 4, lado))
+    pontos.push(por(corcova + (passo * 3) / 4, lado))
+    pontos.push(por(corcova + (passo * 3) / 4, 0))
+  }
+  pontos.push(por(fim, 0))
+
+  return pontos
+}
+
+/**
  * Atraso do pulso de uma trilha, em segundos.
  *
  * Derivado do id por hash, e nao por `Math.random`, por uma razao de runtime e
