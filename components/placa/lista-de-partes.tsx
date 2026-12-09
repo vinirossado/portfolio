@@ -113,6 +113,8 @@ export default function ListaDePartes({
         return `${dados.github.repos} repos · ${dados.github.stars}★ · ${dados.github.forks}⑂`
       case "clock":
         return dados.playlist?.faixas[0] ? `♪ ${dados.playlist.faixas[0].titulo}` : t("nowBuilding")
+      case "terminal":
+        return "C# · F#"
       case "io":
         return (peca.portas ?? []).map((p) => p.rotulo).join(" · ")
       case "forca":

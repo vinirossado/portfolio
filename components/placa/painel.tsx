@@ -10,6 +10,7 @@ import PainelGithub from "@/components/placa/paineis/github"
 import PainelProjetos from "@/components/placa/paineis/projetos"
 import PainelSkills from "@/components/placa/paineis/skills"
 import PainelSobre from "@/components/placa/paineis/sobre"
+import PainelTerminal from "@/components/placa/paineis/terminal"
 import PainelTrajetoria from "@/components/placa/paineis/trajetoria"
 import { PECAS, type Secao } from "@/lib/placa"
 
@@ -82,6 +83,7 @@ export default function Painel({
     experience: <PainelTrajetoria />,
     github: <PainelGithub dados={dados.github} />,
     now: <PainelAgora posts={dados.posts} playlist={dados.playlist} />,
+    terminal: <PainelTerminal />,
   }
 
   return (

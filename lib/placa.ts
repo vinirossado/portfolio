@@ -39,6 +39,7 @@ export type Papel =
   | "dip"
   | "led"
   | "jumper"
+  | "terminal"
 
 export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin" | "medium" | "instagram" }
 
@@ -48,7 +49,7 @@ export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin"
  * Esta uniao e o contrato com `components/placa/painel.tsx`: adicionar um valor
  * aqui sem desenhar o painel correspondente vira erro de compilacao.
  */
-export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now"
+export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now" | "terminal"
 
 export type Peca = {
   id: string
@@ -118,16 +119,33 @@ export const PECAS: Peca[] = [
     rotuloKey: "projects",
     secao: "projects",
     /*
-      y = 13.4 e nao 13: o corredor entre a base da CPU (12.6) e o topo daqui
-      precisa caber as DUAS faixas do PCIE_BUS, que saem deslocadas +-0.21 do
-      meio. Com 0.4 de corredor a faixa de cima caia em 12.59, dentro do
-      footprint da CPU — o teste de "nenhuma trilha atravessa peca" reprovou
-      isso antes de aparecer na tela.
+      Toda a faixa de baixo comeca em y = 13.2, e os 0.6 ate a base da CPU
+      (12.6) sao corredor de trilha, nao folga estetica: por ali passam as duas
+      faixas do PCIE_BUS, o UART0 e o DMI, todos deslocados +-0.21 do meio. Com
+      0.4 de corredor a faixa de cima do PCIE_BUS caiu dentro do footprint da
+      CPU, e o teste de "nenhuma trilha atravessa peca" reprovou antes de
+      aparecer na tela.
     */
     x: 1,
-    y: 13.4,
-    w: 15.5,
-    h: 4.8,
+    y: 13.2,
+    w: 11.4,
+    h: 5.0,
+  },
+  {
+    id: "terminal",
+    papel: "terminal",
+    silk: "UART0 · CONSOLE",
+    rotuloKey: "placaTerminal",
+    secao: "terminal",
+    /*
+      Onde estava a metade direita do bloco de projetos. A largura saiu dali e
+      nao da CPU porque a CPU e o centro da metafora: encolher o socket para
+      abrir espaco custa mais do que a stack de um projeto truncar um item.
+    */
+    x: 13.2,
+    y: 13.2,
+    w: 7.6,
+    h: 5.0,
   },
   {
     id: "armazenamento",
@@ -135,10 +153,10 @@ export const PECAS: Peca[] = [
     silk: "M.2_1 · SATA",
     rotuloKey: "placaTrajetoria",
     secao: "experience",
-    x: 28.8,
-    y: 12.8,
-    w: 4.4,
-    h: 5.4,
+    x: 27.6,
+    y: 13.2,
+    w: 5.6,
+    h: 5.0,
   },
   {
     id: "vrm",
@@ -160,10 +178,10 @@ export const PECAS: Peca[] = [
     silk: "XTAL1",
     rotuloKey: "now",
     secao: "now",
-    x: 17.8,
-    y: 15.2,
-    w: 4.8,
-    h: 2.8,
+    x: 21.6,
+    y: 13.2,
+    w: 5.2,
+    h: 2.6,
   },
   {
     id: "io",
@@ -219,10 +237,10 @@ export const PECAS: Peca[] = [
     silk: "J_CLASSIC",
     rotuloKey: "placaClassico",
     href: "/",
-    x: 23.6,
-    y: 15.2,
-    w: 4.4,
-    h: 2.8,
+    x: 21.6,
+    y: 16.4,
+    w: 5.2,
+    h: 1.8,
   },
 ]
 
@@ -255,9 +273,10 @@ export type Barramento = {
 export const BARRAMENTOS: Barramento[] = [
   { id: "mem", silk: "MEM_BUS", de: "cpu", deLado: "dir", deDesvio: -1.2, para: "ram", paraLado: "esq", estilo: "hv", faixas: 3 },
   { id: "pcie", silk: "PCIE_BUS", de: "cpu", deLado: "baixo", deDesvio: -2, para: "pcie", paraLado: "topo", paraDesvio: -1.5, estilo: "vhv", faixas: 2 },
-  { id: "dmi", silk: "DMI", de: "cpu", deLado: "dir", deDesvio: 2.4, para: "armazenamento", paraLado: "topo", estilo: "vh" },
+  { id: "uart", silk: "UART", de: "cpu", deLado: "baixo", para: "terminal", paraLado: "topo", estilo: "vhv", faixas: 2 },
+  { id: "dmi", silk: "DMI", de: "cpu", deLado: "baixo", deDesvio: 4, para: "armazenamento", paraLado: "topo", estilo: "vhv" },
   { id: "pwr", silk: "VCORE", de: "cpu", deLado: "topo", para: "vrm", paraLado: "baixo", estilo: "hv", faixas: 3 },
-  { id: "clk", silk: "CLK", de: "cpu", deLado: "baixo", deDesvio: 3, para: "clock", paraLado: "topo", estilo: "vh" },
+  { id: "clk", silk: "CLK", de: "cpu", deLado: "dir", deDesvio: 3.6, para: "clock", paraLado: "esq", estilo: "hv" },
   { id: "iobus", silk: "IO_BUS", de: "io", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: -2.6, estilo: "vh", faixas: 2 },
   { id: "sw", silk: "SW", de: "dip", deLado: "dir", para: "cpu", paraLado: "esq", estilo: "vh" },
   { id: "pwrsw", silk: "PWR_SW", de: "led", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: 2.2, estilo: "hv" },

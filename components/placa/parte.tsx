@@ -5,7 +5,16 @@ import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { useLanguage } from "@/components/language-provider"
-import { CorpoArmazenamento, CorpoClock, CorpoCpu, CorpoPcie, CorpoRam, CorpoVrm, type DadosDaPlaca } from "@/components/placa/corpos"
+import {
+  CorpoArmazenamento,
+  CorpoClock,
+  CorpoCpu,
+  CorpoPcie,
+  CorpoRam,
+  CorpoVrm,
+  type DadosDaPlaca,
+} from "@/components/placa/corpos"
+import CorpoTerminal from "@/components/placa/corpo-terminal"
 import { CorpoDip, CorpoForca, CorpoIo, CorpoJumper, CorpoLed } from "@/components/placa/corpos-io"
 import { GRADE, type Peca, type Secao } from "@/lib/placa"
 
@@ -37,6 +46,8 @@ function corpo(peca: Peca, dados: DadosDaPlaca, t: Tradutor): ReactNode {
       return <CorpoVrm dados={dados} t={t} />
     case "clock":
       return <CorpoClock dados={dados} t={t} />
+    case "terminal":
+      return <CorpoTerminal dados={dados} t={t} />
     case "io":
       return <CorpoIo peca={peca} t={t} />
     case "forca":

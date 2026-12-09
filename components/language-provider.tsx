@@ -450,6 +450,7 @@ const translations = {
     placaVerPlaca: "Ver como placa-mãe",
     placaPassagens: "empresas",
     placaTrajetoria: "Trajetória",
+    placaTerminal: "Terminal",
   },
   en: {
     playHere: "Play here",
@@ -880,6 +881,7 @@ const translations = {
     placaVerPlaca: "View it as a motherboard",
     placaPassagens: "companies",
     placaTrajetoria: "Career",
+    placaTerminal: "Terminal",
   },
   ru: {
     playHere: "Слушать здесь",
@@ -1307,6 +1309,7 @@ const translations = {
     placaVerPlaca: "Посмотреть как материнскую плату",
     placaPassagens: "компаний",
     placaTrajetoria: "Карьера",
+    placaTerminal: "Терминал",
   },
   et: {
     playHere: "Kuula siin",
@@ -1738,6 +1741,7 @@ const translations = {
     placaVerPlaca: "Vaata emaplaadina",
     placaPassagens: "ettevõtet",
     placaTrajetoria: "Karjäär",
+    placaTerminal: "Terminal",
   },
 };
 

@@ -21,17 +21,17 @@ const FUROS = [
   { x: 9.6, y: 0.5 },
   { x: 33.5, y: 0.5 },
   { x: 0.5, y: 12.4 },
-  { x: 17.2, y: 12.3 },
+  { x: 21.1, y: 12.3 },
   { x: 0.5, y: 18.5 },
-  { x: 17.2, y: 18.5 },
+  { x: 21.1, y: 18.6 },
   { x: 33.5, y: 18.5 },
 ]
 
 /* Cruzes de alinhamento. Servem a maquina de montagem, nao ao olho — e e
    justamente por serem inuteis aqui que elas fazem a placa parecer real. */
 const FIDUCIAIS = [
-  { x: 7.4, y: 12.3 },
-  { x: 28.2, y: 10.4 },
+  { x: 7.4, y: 12.4 },
+  { x: 29.2, y: 10.6 },
 ]
 
 /** O pulso leva o mesmo tempo em toda trilha porque `pathLength` normaliza. */
@@ -141,9 +141,9 @@ export default function Trilhas() {
 
       {/* Serigrafia. Em placa de verdade isto e o que sobra de espaco vazio. */}
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
-        <text x="1" y="12.6">VR-MB · REV 2.0</text>
-        <text x="16.9" y="13.9">PCH</text>
-        <text x="28.2" y="11.6">FP_AUDIO</text>
+        <text x="1" y="12.5">VR-MB · REV 2.0</text>
+        <text x="6.4" y="6.7">PCH</text>
+        <text x="27.7" y="12.5">FP_AUDIO</text>
         <text x="6.3" y="4">VR / 2017</text>
       </g>
     </svg>
