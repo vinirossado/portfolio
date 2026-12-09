@@ -142,7 +142,6 @@ export default function Trilhas() {
       {/* Serigrafia. Em placa de verdade isto e o que sobra de espaco vazio. */}
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
         <text x="1" y="12.6">VR-MB · REV 2.0</text>
-        <text x="1" y="18.9">MADE IN BILLUND, DK</text>
         <text x="16.9" y="13.9">PCH</text>
         <text x="28.2" y="11.6">FP_AUDIO</text>
         <text x="6.3" y="4">VR / 2017</text>

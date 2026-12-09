@@ -187,12 +187,12 @@ export function CorpoPcie({ t }: Corpo) {
         {tres.map((p) => (
           <div
             key={p.id}
-            className="relative flex flex-1 flex-col justify-center gap-[0.1cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/70 px-[0.7cqw] dark:border-amber-200/25 dark:bg-navy-800/70"
+            className="relative flex flex-1 flex-col justify-center gap-[0.35cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/70 px-[0.7cqw] dark:border-amber-200/25 dark:bg-navy-800/70"
           >
-            <span className="truncate text-[0.95cqw] font-medium leading-tight text-slate-800 dark:text-slate-100">
+            <span className="truncate text-[0.95cqw] font-medium leading-none text-slate-800 dark:text-slate-100">
               {t(p.titleKey)}
             </span>
-            <span className="truncate font-mono text-[0.64cqw] uppercase tracking-wide text-amber-700/75 dark:text-amber-200/60">
+            <span className="truncate font-mono text-[0.64cqw] uppercase leading-none tracking-wide text-amber-700/75 dark:text-amber-200/60">
               {p.tags.slice(0, 4).join(" · ")}
             </span>
             <div

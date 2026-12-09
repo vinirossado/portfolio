@@ -33,9 +33,47 @@ const IDIOMAS = [
   { codigo: "et", silk: "ET", nomeKey: "Estonian" },
 ] as const
 
-function Celula({ peca, resumo, acao }: { peca: Peca; resumo: string; acao: ReactNode }) {
+/**
+ * Uma linha da lista que NAO leva a uma secao: o controle mora dentro dela.
+ *
+ * `aoClicar` existe porque a linha do tema parecia tocavel e nao era — so o
+ * botao pequeno da direita respondia, e num celular o alvo obvio e a linha
+ * inteira. Quando a linha tem UM destino (tema), ela inteira vira o botao;
+ * quando tem varios (idioma, portas de I/O), ela continua sendo moldura e os
+ * alvos sao os controles.
+ */
+function Celula({
+  peca,
+  resumo,
+  acao,
+  aoClicar,
+  pressionado,
+}: {
+  peca: Peca
+  resumo: string
+  acao: ReactNode
+  aoClicar?: () => void
+  pressionado?: boolean
+}) {
+  const classe =
+    "flex w-full items-center gap-3 border-b border-amber-700/15 px-4 py-3 text-left last:border-b-0 dark:border-amber-200/10"
+
+  if (aoClicar) {
+    return (
+      <button type="button" onClick={aoClicar} aria-pressed={pressionado} className={`${classe} active:bg-amber-100/40 dark:active:bg-navy-800`}>
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50">
+            {peca.silk}
+          </p>
+          <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{resumo}</p>
+        </div>
+        {acao}
+      </button>
+    )
+  }
+
   return (
-    <div className="flex items-center gap-3 border-b border-amber-700/15 px-4 py-3 last:border-b-0 dark:border-amber-200/10">
+    <div className={classe}>
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50">
           {peca.silk}
@@ -133,18 +171,15 @@ export default function ListaDePartes({
               key={peca.id}
               peca={peca}
               resumo={t("placaTema")}
+              aoClicar={() => setTheme(escuro ? "light" : "dark")}
+              pressionado={escuro}
               acao={
-                <button
-                  type="button"
-                  onClick={() => setTheme(escuro ? "light" : "dark")}
-                  aria-pressed={escuro}
-                  className="flex items-center gap-2 rounded-md bg-slate-200/70 px-2 py-1 font-mono text-[11px] text-slate-600 dark:bg-navy-700 dark:text-slate-300"
-                >
+                <span className="flex items-center gap-2 rounded-md bg-slate-200/70 px-2 py-1 font-mono text-[11px] text-slate-600 dark:bg-navy-700 dark:text-slate-300">
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${escuro ? "bg-amber-300 shadow-[0_0_6px_rgba(252,211,77,0.8)]" : "bg-slate-400"}`}
                   />
                   {escuro ? "ON" : "OFF"}
-                </button>
+                </span>
               }
             />
           )
