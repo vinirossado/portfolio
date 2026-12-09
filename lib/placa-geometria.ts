@@ -1,0 +1,108 @@
+import { trilha } from "@/lib/trilha"
+import { BARRAMENTOS, GRADE, PECAS, type Barramento, type Grade, type Lado, type Peca } from "@/lib/placa"
+import type { Ponto } from "@/lib/trilha"
+
+/**
+ * O que se DERIVA da topologia: ancoras de trilha, rotas e validacao.
+ *
+ * Separado de lib/placa.ts pela mesma divisao que o repo ja usa entre
+ * lib/projetos.ts e quem desenha projeto: la mora o dado escrito a mao, aqui
+ * mora a conta sobre ele. Juntos passavam de 300 linhas (regra 01) sem que o
+ * arquivo tivesse uma responsabilidade so.
+ */
+
+export { BARRAMENTOS, GRADE, PECAS }
+
+/** Distancia entre trilhas paralelas do mesmo barramento, em unidades. */
+const PASSO_DA_FAIXA = 0.42
+
+export const caixa = (p: Peca) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.h })
+
+export const centro = (p: Peca): Ponto => ({ x: p.x + p.w / 2, y: p.y + p.h / 2 })
+
+/**
+ * O ponto onde a trilha encosta na peca.
+ *
+ * `desvio` anda ao longo da borda, nunca para fora dela: em borda vertical ele
+ * mexe em Y, em borda horizontal mexe em X. E o que permite tres trilhas
+ * paralelas saindo da mesma face sem cada uma precisar de coordenada propria.
+ */
+export function ancora(p: Peca, lado: Lado, desvio = 0): Ponto {
+  const c = centro(p)
+  const b = caixa(p)
+  switch (lado) {
+    case "topo":
+      return { x: c.x + desvio, y: b.y1 }
+    case "baixo":
+      return { x: c.x + desvio, y: b.y2 }
+    case "esq":
+      return { x: b.x1, y: c.y + desvio }
+    case "dir":
+      return { x: b.x2, y: c.y + desvio }
+  }
+}
+
+export function pecaPorId(id: string, pecas: Peca[] = PECAS): Peca {
+  const achada = pecas.find((p) => p.id === id)
+  if (!achada) throw new RangeError(`placa: nao existe peca com id "${id}"`)
+  return achada
+}
+
+/**
+ * Os pares de pecas cujos footprints se sobrepoem.
+ *
+ * Encostar e valido (duas pecas podem dividir uma borda); invadir um unico
+ * decimo de unidade nao e. Daí o `<` e nao o `<=` — e a fronteira que o teste
+ * cobre nas duas direcoes.
+ */
+export function colisoes(pecas: Peca[] = PECAS): Array<[string, string]> {
+  const pares: Array<[string, string]> = []
+  for (let i = 0; i < pecas.length; i++) {
+    for (let j = i + 1; j < pecas.length; j++) {
+      const a = caixa(pecas[i])
+      const b = caixa(pecas[j])
+      const cruza = a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2
+      if (cruza) pares.push([pecas[i].id, pecas[j].id])
+    }
+  }
+  return pares
+}
+
+/** Ids das pecas que escapam da grade. */
+export function foraDaGrade(pecas: Peca[] = PECAS, grade: Grade = GRADE): string[] {
+  return pecas
+    .filter((p) => {
+      const b = caixa(p)
+      return b.x1 < 0 || b.y1 < 0 || b.x2 > grade.largura || b.y2 > grade.altura
+    })
+    .map((p) => p.id)
+}
+
+export function validarPlaca(pecas: Peca[] = PECAS, grade: Grade = GRADE) {
+  return { colisoes: colisoes(pecas), fora: foraDaGrade(pecas, grade) }
+}
+
+/**
+ * Os `d` de um barramento — um por faixa, centrados na ancora pedida.
+ *
+ * Numero impar de faixas: uma passa pelo centro. Par: elas se distribuem em
+ * volta dele. Os dois casos saem da mesma formula.
+ */
+export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro = 0.9): string[] {
+  const de = pecaPorId(b.de, pecas)
+  const para = pecaPorId(b.para, pecas)
+  const faixas = b.faixas ?? 1
+  if (!Number.isInteger(faixas) || faixas < 1) {
+    throw new RangeError(`placa: barramento "${b.id}" com faixas invalidas`)
+  }
+
+  return Array.from({ length: faixas }, (_, i) => {
+    const offset = (i - (faixas - 1) / 2) * PASSO_DA_FAIXA
+    return trilha(
+      ancora(de, b.deLado, (b.deDesvio ?? 0) + offset),
+      ancora(para, b.paraLado, (b.paraDesvio ?? 0) + offset),
+      b.estilo,
+      chanfro,
+    )
+  })
+}

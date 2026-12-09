@@ -437,6 +437,17 @@ const translations = {
     ghForks: "Forks",
     ghLanguages: "Linguagens por repositorio",
     ghLastPush: "Ultimo push em",
+
+    /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
+       (about, skills, projects...); so o que nao existia entra aqui. */
+    placaTitulo: "Placa-mãe",
+    placaSubtitulo: "O portfolio desenhado como uma placa: a CPU sou eu, e cada componente leva a uma seção. Clique em qualquer peça.",
+    placaAbrir: "Abrir seção",
+    placaIdioma: "Idioma",
+    placaTema: "Tema",
+    placaClassico: "Portfolio clássico",
+    placaPlacas: "placas",
+    placaVerPlaca: "Ver como placa-mãe",
   },
   en: {
     playHere: "Play here",
@@ -854,6 +865,17 @@ const translations = {
     ghForks: "Forks",
     ghLanguages: "Languages by repository",
     ghLastPush: "Last push on",
+
+    /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
+       (about, skills, projects...); so o que nao existia entra aqui. */
+    placaTitulo: "Motherboard",
+    placaSubtitulo: "The portfolio drawn as a board: the CPU is me, and every component leads to a section. Click any part.",
+    placaAbrir: "Open section",
+    placaIdioma: "Language",
+    placaTema: "Theme",
+    placaClassico: "Classic portfolio",
+    placaPlacas: "cards",
+    placaVerPlaca: "View it as a motherboard",
   },
   ru: {
     playHere: "Слушать здесь",
@@ -1268,6 +1290,17 @@ const translations = {
     ghForks: "Форки",
     ghLanguages: "Языки по репозиториям",
     ghLastPush: "Последний push",
+
+    /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
+       (about, skills, projects...); so o que nao existia entra aqui. */
+    placaTitulo: "Материнская плата",
+    placaSubtitulo: "Портфолио в виде платы: процессор — это я, а каждый компонент ведёт к своему разделу. Нажмите на любую деталь.",
+    placaAbrir: "Открыть раздел",
+    placaIdioma: "Язык",
+    placaTema: "Тема",
+    placaClassico: "Классическое портфолио",
+    placaPlacas: "плат",
+    placaVerPlaca: "Посмотреть как материнскую плату",
   },
   et: {
     playHere: "Kuula siin",
@@ -1686,6 +1719,17 @@ const translations = {
     ghForks: "Forgid",
     ghLanguages: "Keeled repositooriumite kaupa",
     ghLastPush: "Viimane push",
+
+    /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
+       (about, skills, projects...); so o que nao existia entra aqui. */
+    placaTitulo: "Emaplaat",
+    placaSubtitulo: "Portfoolio plaadina: protsessor olen mina ja iga komponent viib ühe jaotise juurde. Klõpsa ükskõik millisel osal.",
+    placaAbrir: "Ava jaotis",
+    placaIdioma: "Keel",
+    placaTema: "Teema",
+    placaClassico: "Klassikaline portfoolio",
+    placaPlacas: "kaarti",
+    placaVerPlaca: "Vaata emaplaadina",
   },
 };
 
