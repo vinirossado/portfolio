@@ -3,9 +3,10 @@
 import type { CSSProperties, ReactNode } from "react"
 
 import type { ApplePlaylist } from "@/lib/apple-music"
-import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
+import { anosDeExperiencia, CARREIRA_INICIO, segmentosDaCarreira } from "@/lib/career"
 import type { GithubDados } from "@/lib/github"
 import type { MediumPost } from "@/lib/medium"
+import { Barra, Trilho } from "@/components/placa/barras"
 import { projects } from "@/lib/projetos"
 import { skills } from "@/lib/skills"
 
@@ -58,7 +59,10 @@ export function Silk({ children }: { children: ReactNode }) {
 
 export function Rotulo({ children }: { children: ReactNode }) {
   return (
-    <span className="truncate text-[1.05cqw] font-semibold leading-tight text-slate-800 dark:text-white">
+    /* Sem `truncate`: numa peca estreita o rotulo quebra em duas linhas em vez
+       de virar reticencias. "Professional Experie…" perde justamente a palavra
+       que diz o que a peca e. */
+    <span className="text-[1.05cqw] font-semibold leading-[1.15] text-slate-800 dark:text-white">
       {children}
     </span>
   )
@@ -98,9 +102,22 @@ export function CorpoCpu({ t }: Corpo) {
             Vinicius Rossado
           </p>
           <p className="text-[1cqw] leading-tight text-slate-600 dark:text-slate-300">{t("seniorEngineer")}</p>
-          <p className="font-mono text-[0.66cqw] uppercase tracking-[0.18em] text-amber-700/70 dark:text-amber-200/55">
-            {anosDeExperiencia()}Y · PT EN RU ET · BILLUND DK
-          </p>
+          {/* A faixa de especificacao, como a serigrafia de um encapsulamento
+              real: tres campos, hairline entre eles, nada de prosa. */}
+          <dl className="mt-[0.2cqw] flex w-full divide-x divide-slate-400/30 text-center font-mono dark:divide-navy-600">
+            {[
+              ["CORE", ".NET · F#"],
+              ["CLOCK", `${CARREIRA_INICIO}→`],
+              ["PKG", "BILLUND, DK"],
+            ].map(([campo, valor]) => (
+              <div key={campo} className="flex-1 px-[0.3cqw]">
+                <dt className="text-[0.56cqw] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                  {campo}
+                </dt>
+                <dd className="truncate text-[0.68cqw] text-amber-800/90 dark:text-amber-200/80">{valor}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </div>
@@ -108,35 +125,46 @@ export function CorpoCpu({ t }: Corpo) {
 }
 
 export function CorpoRam({ t }: Corpo) {
-  const tres = skills.slice(0, 3)
-  return (
-    <div className="flex h-full flex-col gap-[0.4cqw] p-[0.6cqw]">
-      <Cabeca silk="DIMM_A1–A4" rotulo={t("skills")} />
-      <Mono>{skills.length} MOD</Mono>
+  /* O maximo normaliza as barras entre si: o que a peca comunica e o tempo
+     RELATIVO de cada tecnologia, nao o valor absoluto, que ja esta no numero
+     ao lado. */
+  const mostradas = skills.slice(0, 6)
+  const maior = Math.max(...skills.map((s) => s.year))
 
-      {/* Quatro pentes. Decorativos: o conteudo real da secao esta do outro
-          lado do clique, aqui fica a densidade. */}
-      <div className="flex min-h-0 flex-1 items-stretch gap-[0.3cqw]">
+  return (
+    <div className="flex h-full flex-col gap-[0.35cqw] p-[0.6cqw]">
+      <div className="flex items-end justify-between gap-[0.4cqw]">
+        <Cabeca silk="DIMM_A1–A4" rotulo={t("skills")} />
+        <Mono>{skills.length} MOD</Mono>
+      </div>
+
+      {/* Quatro pentes. Decorativos: o conteudo real esta do outro lado do
+          clique, aqui fica a densidade. */}
+      <div className="flex min-h-0 shrink-0 basis-[28%] items-stretch gap-[0.3cqw]">
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
             className="flex flex-1 flex-col justify-evenly gap-[0.18cqw] rounded-t-[0.15cqw] border border-amber-700/30 bg-areia-50/80 p-[0.18cqw] dark:border-amber-200/20 dark:bg-navy-800/80"
           >
-            {[0, 1, 2, 3, 4, 5, 6].map((c) => (
-              <div key={c} className="h-[0.55cqw] rounded-[0.06cqw] bg-slate-400/40 dark:bg-navy-600" />
+            {[0, 1, 2, 3].map((c) => (
+              <div key={c} className="h-[0.45cqw] rounded-[0.06cqw] bg-slate-400/40 dark:bg-navy-600" />
             ))}
-            <div className="h-[0.32cqw] text-amber-600/80 dark:text-amber-300/70" style={DENTES} />
+            <div className="h-[0.3cqw] text-amber-600/80 dark:text-amber-300/70" style={DENTES} />
           </div>
         ))}
       </div>
 
-      <ul className="space-y-[0.1cqw]">
-        {tres.map((s) => (
-          <li key={s.nameKey} className="truncate font-mono text-[0.7cqw] text-slate-600 dark:text-slate-300">
-            {t(s.nameKey)}
-          </li>
+      <div className="flex min-h-0 flex-1 flex-col justify-evenly">
+        {mostradas.map((skill) => (
+          <Barra
+            key={skill.nameKey}
+            rotulo={t(skill.nameKey)}
+            fracao={skill.year / maior}
+            valor={skill.year >= 1 ? `${Math.round(skill.year)}a` : `${Math.round(skill.year * 12)}m`}
+            destaque={skill.year === maior}
+          />
         ))}
-      </ul>
+      </div>
     </div>
   )
 }
@@ -144,25 +172,27 @@ export function CorpoRam({ t }: Corpo) {
 export function CorpoPcie({ t }: Corpo) {
   const tres = projects.slice(0, 3)
   return (
-    <div className="flex h-full flex-col gap-[0.4cqw] p-[0.6cqw]">
+    <div className="flex h-full flex-col gap-[0.35cqw] p-[0.6cqw]">
       <div className="flex items-end justify-between gap-[0.6cqw]">
         <Cabeca silk="PCIE_X16_1–3" rotulo={t("projects")} />
-        <Mono>{projects.length} {t("placaPlacas")}</Mono>
+        <Mono>
+          {projects.length} {t("placaPlacas")}
+        </Mono>
       </div>
 
-      {/* Tres placas de expansao encaixadas: o conector dourado embaixo de cada
-          uma e o que faz a forma ser reconhecivel de cima. */}
-      <div className="flex min-h-0 flex-1 flex-col gap-[0.35cqw]">
+      {/* Tres placas de expansao encaixadas. O conector dourado embaixo de cada
+          uma e o que faz a forma ser reconhecivel vista de cima. */}
+      <div className="flex min-h-0 flex-1 flex-col gap-[0.3cqw]">
         {tres.map((p) => (
           <div
             key={p.id}
-            className="relative flex flex-1 items-center justify-between gap-[0.6cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/70 px-[0.7cqw] dark:border-amber-200/25 dark:bg-navy-800/70"
+            className="relative flex flex-1 flex-col justify-center gap-[0.1cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/70 px-[0.7cqw] dark:border-amber-200/25 dark:bg-navy-800/70"
           >
-            <span className="truncate text-[0.95cqw] font-medium text-slate-800 dark:text-slate-100">
+            <span className="truncate text-[0.95cqw] font-medium leading-tight text-slate-800 dark:text-slate-100">
               {t(p.titleKey)}
             </span>
-            <span className="shrink-0 font-mono text-[0.68cqw] uppercase text-amber-700/70 dark:text-amber-200/55">
-              {p.tags[0]}
+            <span className="truncate font-mono text-[0.64cqw] uppercase tracking-wide text-amber-700/75 dark:text-amber-200/60">
+              {p.tags.slice(0, 4).join(" · ")}
             </span>
             <div
               className="absolute inset-x-[1.2cqw] bottom-0 h-[0.22cqw] text-amber-600/70 dark:text-amber-300/60"
@@ -176,21 +206,29 @@ export function CorpoPcie({ t }: Corpo) {
 }
 
 export function CorpoArmazenamento({ t }: Corpo) {
+  const segmentos = segmentosDaCarreira()
+  const atual = segmentos[segmentos.length - 1]
+
   return (
     <div className="flex h-full flex-col gap-[0.35cqw] p-[0.6cqw]">
       <Cabeca silk="M.2_1 · SATA" rotulo={t("professionalExperience")} />
 
-      {/* O pente M.2 deitado, com o conector na ponta esquerda. */}
-      <div className="flex items-center gap-[0.25cqw] rounded-[0.12cqw] border border-amber-700/30 bg-areia-50/80 p-[0.2cqw] dark:border-amber-200/20 dark:bg-navy-800/80">
-        <div className="h-[0.7cqw] w-[1.1cqw] shrink-0 text-amber-600/80 dark:text-amber-300/70" style={DENTES} />
-        <div className="h-[0.7cqw] flex-1 rounded-[0.06cqw] bg-slate-400/40 dark:bg-navy-600" />
-      </div>
+      <Trilho
+        segmentos={segmentos}
+        legenda={
+          <>
+            <span>{CARREIRA_INICIO}</span>
+            <span>{atual.ate}</span>
+          </>
+        }
+      />
 
-      <p className="text-[2cqw] font-bold leading-none text-slate-900 dark:text-white">
-        {anosDeExperiencia()}
-        <span className="text-[0.85cqw] font-normal text-slate-500 dark:text-slate-400"> {t("years")}</span>
+      <p className="truncate text-[0.95cqw] font-semibold leading-tight text-slate-800 dark:text-white">
+        {atual.empresa}
       </p>
-      <p className="truncate text-[0.82cqw] text-slate-600 dark:text-slate-300">{EMPRESA_ATUAL.nome}</p>
+      <Mono>
+        {anosDeExperiencia()} {t("years")} · {segmentos.length} {t("placaPassagens")}
+      </Mono>
 
       {/* Duas portas SATA, viradas de lado como numa placa de verdade. */}
       <div className="mt-auto flex gap-[0.3cqw]">
@@ -206,22 +244,29 @@ export function CorpoArmazenamento({ t }: Corpo) {
 }
 
 export function CorpoVrm({ dados, t }: Corpo) {
-  const { repos, stars, forks } = dados.github
+  const { repos, stars, forks, languages } = dados.github
+  const tres = languages.slice(0, 3)
+  const maior = tres[0]?.pct ?? 1
+
   return (
-    <div className="flex h-full items-center gap-[0.7cqw] px-[0.7cqw]">
-      <Cabeca silk="VRM_PWM" rotulo={t("githubActivity")} />
-      <div className="ml-auto flex items-baseline gap-[0.7cqw] font-mono text-[0.86cqw] text-slate-700 dark:text-slate-200">
-        <span>{repos} repos</span>
-        <span className="text-amber-700 dark:text-amber-300">{stars}★</span>
-        <span>{forks}⑂</span>
+    <div className="flex h-full items-center gap-[0.9cqw] px-[0.7cqw]">
+      <div className="flex min-w-0 shrink-0 basis-[38%] flex-col">
+        <Cabeca silk="VRM_PWM" rotulo={t("githubActivity")} />
+        <Mono>
+          {repos} repos · {stars}★ · {forks}⑂
+        </Mono>
       </div>
-      {/* Capacitores. Em placa de verdade eles ficam exatamente aqui, entre o
-          socket e a borda, porque a entrega de corrente quer o caminho curto. */}
-      <div className="flex shrink-0 items-center gap-[0.22cqw]">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-[1.1cqw] w-[1.1cqw] rounded-full border border-slate-400/60 bg-gradient-to-br from-areia-100 to-areia-200 dark:border-navy-600 dark:from-navy-600 dark:to-navy-800"
+
+      {/* As linguagens como leitura de tensao: o que a peca faz no mundo real e
+          mostrar quanto de cada trilho esta sendo entregue. */}
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-[0.18cqw]">
+        {tres.map((lingua) => (
+          <Barra
+            key={lingua.name}
+            rotulo={lingua.name}
+            fracao={lingua.pct / maior}
+            valor={`${Math.round(lingua.pct)}%`}
+            destaque={lingua.pct === maior}
           />
         ))}
       </div>
@@ -231,8 +276,10 @@ export function CorpoVrm({ dados, t }: Corpo) {
 
 export function CorpoClock({ dados, t }: Corpo) {
   const faixa = dados.playlist?.faixas[0]
+  const post = dados.posts[0]
+
   return (
-    <div className="flex h-full flex-col justify-center gap-[0.3cqw] px-[0.6cqw]">
+    <div className="flex h-full flex-col justify-center gap-[0.25cqw] px-[0.6cqw]">
       <div className="flex items-center gap-[0.4cqw]">
         {/* A lata do cristal: metalica, oval, com a frequencia impressa. */}
         <div className="flex h-[1.3cqw] w-[2.2cqw] shrink-0 items-center justify-center rounded-full border border-slate-400/60 bg-gradient-to-b from-areia-50 to-areia-200 font-mono text-[0.5cqw] text-slate-500 dark:border-navy-500 dark:from-navy-600 dark:to-navy-800 dark:text-slate-300">
@@ -240,8 +287,12 @@ export function CorpoClock({ dados, t }: Corpo) {
         </div>
         <Cabeca silk="XTAL1" rotulo={t("now")} />
       </div>
-      <p className="truncate font-mono text-[0.72cqw] text-slate-600 dark:text-slate-300">
-        {faixa ? `♪ ${faixa.titulo}` : t("nowBuilding")}
+
+      <p className="truncate font-mono text-[0.7cqw] text-slate-600 dark:text-slate-300">
+        ♪ {faixa ? faixa.titulo : t("nowBuilding")}
+      </p>
+      <p className="truncate font-mono text-[0.7cqw] text-slate-600 dark:text-slate-300">
+        ✎ {post ? post.title : t("writingFallback")}
       </p>
     </div>
   )

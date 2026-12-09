@@ -448,6 +448,7 @@ const translations = {
     placaClassico: "Portfolio clássico",
     placaPlacas: "placas",
     placaVerPlaca: "Ver como placa-mãe",
+    placaPassagens: "empresas",
   },
   en: {
     playHere: "Play here",
@@ -876,6 +877,7 @@ const translations = {
     placaClassico: "Classic portfolio",
     placaPlacas: "cards",
     placaVerPlaca: "View it as a motherboard",
+    placaPassagens: "companies",
   },
   ru: {
     playHere: "Слушать здесь",
@@ -1301,6 +1303,7 @@ const translations = {
     placaClassico: "Классическое портфолио",
     placaPlacas: "плат",
     placaVerPlaca: "Посмотреть как материнскую плату",
+    placaPassagens: "компаний",
   },
   et: {
     playHere: "Kuula siin",
@@ -1730,6 +1733,7 @@ const translations = {
     placaClassico: "Klassikaline portfoolio",
     placaPlacas: "kaarti",
     placaVerPlaca: "Vaata emaplaadina",
+    placaPassagens: "ettevõtet",
   },
 };
 

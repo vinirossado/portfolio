@@ -146,10 +146,13 @@ export const PECAS: Peca[] = [
     silk: "VRM_PWM",
     rotuloKey: "githubActivity",
     secao: "github",
+    /* h = 2.8 e nao 2.2: a peca passou a desenhar as tres linguagens como
+       barras, e tres linhas nao cabiam em 2.2. Sobra 0.6 ate a CPU, que e o
+       corredor do VCORE. */
     x: 11,
     y: 0.8,
     w: 9,
-    h: 2.2,
+    h: 2.8,
   },
   {
     id: "clock",
