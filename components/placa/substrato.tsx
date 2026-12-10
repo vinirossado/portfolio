@@ -97,7 +97,6 @@ export default function Substrato() {
 
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
         <text x="1" y="12.5">VR-MB · REV 2.0</text>
-        <text x="6.4" y="6.7">PCH</text>
         <text x="27.7" y="12.5">FP_AUDIO</text>
       </g>
     </svg>

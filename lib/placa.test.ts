@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 
-import { BARRAMENTOS, PECAS, type Peca } from "./placa"
+import { BARRAMENTOS, ORNAMENTOS, PECAS, type Peca } from "./placa"
 import {
   ancora,
   caixa,
@@ -37,6 +37,19 @@ describe("a PLACA de verdade", () => {
 
   /* Duas pecas apontando para o mesmo lugar fariam a metafora mentir: o
      visitante clicaria em dois componentes diferentes e veria a mesma coisa. */
+  /*
+    Os ornamentos sao coordenada digitada a mao igual as pecas, entao levam o
+    mesmo censo. Sem isto um dissipador poderia nascer por cima da CPU e so o
+    olho pegaria.
+  */
+  test("nenhum ornamento invade uma peca", () => {
+    expect(colisoes([...PECAS, ...ORNAMENTOS] as Peca[])).toEqual([])
+  })
+
+  test("nenhum ornamento escapa da grade", () => {
+    expect(foraDaGrade(ORNAMENTOS as Peca[])).toEqual([])
+  })
+
   test("cada secao aparece no maximo uma vez", () => {
     const secoes = PECAS.map((p) => p.secao).filter(Boolean)
     expect(new Set(secoes).size).toBe(secoes.length)
@@ -82,10 +95,14 @@ describe("a PLACA de verdade", () => {
       dentro", e em float ela precisa de tolerancia.
     */
     const FOLGA = 1e-9
-    const dentro = (x: number, y: number, p: Peca) => {
+    const dentro = (x: number, y: number, p: { x: number; y: number; w: number; h: number }) => {
       const b = caixa(p)
       return x > b.x1 + FOLGA && x < b.x2 - FOLGA && y > b.y1 + FOLGA && y < b.y2 - FOLGA
     }
+
+    /* Dissipador entra no censo: ele cobre a area, entao trilha por baixo dele
+       sumiria do desenho sem sumir do codigo. */
+    const ocupantes = [...PECAS, ...ORNAMENTOS]
 
     for (const barramento of BARRAMENTOS) {
       for (const rota of rotasDoBarramento(barramento)) {
@@ -97,7 +114,7 @@ describe("a PLACA de verdade", () => {
           for (let k = 0; k <= passos; k++) {
             const x = a.x + ((b.x - a.x) * k) / passos
             const y = a.y + ((b.y - a.y) * k) / passos
-            const invadida = PECAS.find((p) => dentro(x, y, p))
+            const invadida = ocupantes.find((p) => dentro(x, y, p))
             expect(invadida?.id, `${barramento.id} em (${x.toFixed(2)}, ${y.toFixed(2)})`).toBeUndefined()
           }
         }

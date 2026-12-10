@@ -3,6 +3,7 @@
 import Parte from "@/components/placa/parte"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
 import Discretos from "@/components/placa/discretos"
+import Ornamentos from "@/components/placa/ornamentos"
 import Pinagem from "@/components/placa/pinagem"
 import Substrato from "@/components/placa/substrato"
 import Trilhas from "@/components/placa/trilhas"
@@ -36,9 +37,10 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
       className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_1cqw_3cqw_-0.8cqw_rgba(2,6,23,0.5)]"
       style={{ containerType: "inline-size" }}
     >
-      {/* A ordem e a da fabricacao: fibra, cobre, solda, componente. */}
+      {/* A ordem e a da fabricacao: fibra, cobre, dissipador, componente. */}
       <Substrato />
       <Trilhas />
+      <Ornamentos />
       <Discretos />
       <Pinagem />
       {PECAS.map((peca) => (

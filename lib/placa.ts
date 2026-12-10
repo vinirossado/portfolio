@@ -51,7 +51,10 @@ export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin"
  */
 export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now" | "terminal"
 
-export type Peca = {
+/** O retangulo que uma coisa ocupa na grade. Peca e ornamento compartilham. */
+export type Footprint = { x: number; y: number; w: number; h: number }
+
+export type Peca = Footprint & {
   id: string
   papel: Papel
   /** Serigrafia: o que estaria impresso na placa em branco, ao lado da peca. */
@@ -72,10 +75,6 @@ export type Peca = {
   externo?: boolean
   /** Portas individuais, para o I/O traseiro — cada uma e um link proprio. */
   portas?: Porta[]
-  x: number
-  y: number
-  w: number
-  h: number
 }
 
 /*
@@ -281,4 +280,30 @@ export const BARRAMENTOS: Barramento[] = [
   { id: "sw", silk: "SW", de: "dip", deLado: "dir", para: "cpu", paraLado: "esq", estilo: "vh" },
   { id: "pwrsw", silk: "PWR_SW", de: "led", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: 2.2, estilo: "hv" },
   { id: "v12", silk: "+12V", de: "forca", deLado: "esq", para: "vrm", paraLado: "dir", estilo: "vh", faixas: 2 },
+]
+
+/**
+ * O que ocupa espaco na placa sem ser clicavel: dissipadores.
+ *
+ * Nao sao pecas porque nao levam a lugar nenhum, e nao sao serigrafia porque
+ * tem volume. Precisam existir como DADO, e nao so como desenho, por dois
+ * motivos: os componentes discretos precisam saber que aquele vao esta
+ * ocupado, e as coordenadas sao digitadas a mao como as das pecas — entao
+ * merecem o mesmo teste de colisao.
+ *
+ * O dissipador do PCH fica onde a serigrafia "PCH" estava sozinha. Era o mesmo
+ * defeito dos designadores antes dos discretos: um rotulo sem o rotulado.
+ */
+export type Ornamento = Footprint & {
+  id: string
+  /** Impresso em cima, como a marca que vem estampada no dissipador. */
+  silk?: string
+}
+
+export const ORNAMENTOS: Ornamento[] = [
+  { id: "dissipador-vrm", x: 8.9, y: 0.9, w: 1.9, h: 2.7 },
+  /* x = 6.7 e nao 6.0: o chanfro do SW corta a diagonal entre (5.8, 7.65) e
+     (6.55, 8.4), e em 6.0 o dissipador comia essa quina. Foi o censo de
+     trilha que apontou, com a coordenada exata. */
+  { id: "dissipador-pch", x: 6.7, y: 5.9, w: 2.0, h: 1.9, silk: "PCH" },
 ]

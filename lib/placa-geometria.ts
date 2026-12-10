@@ -1,5 +1,15 @@
 import { trilha } from "@/lib/trilha"
-import { BARRAMENTOS, GRADE, PECAS, type Barramento, type Grade, type Lado, type Peca } from "@/lib/placa"
+import {
+  BARRAMENTOS,
+  GRADE,
+  ORNAMENTOS,
+  PECAS,
+  type Barramento,
+  type Footprint,
+  type Grade,
+  type Lado,
+  type Peca,
+} from "@/lib/placa"
 import type { Ponto } from "@/lib/trilha"
 
 const finito = (n: number) => Number.isFinite(n)
@@ -13,12 +23,14 @@ const finito = (n: number) => Number.isFinite(n)
  * arquivo tivesse uma responsabilidade so.
  */
 
-export { BARRAMENTOS, GRADE, PECAS }
+export { BARRAMENTOS, GRADE, ORNAMENTOS, PECAS }
 
 /** Distancia entre trilhas paralelas do mesmo barramento, em unidades. */
 const PASSO_DA_FAIXA = 0.42
 
-export const caixa = (p: Peca) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.h })
+/* Aceita qualquer footprint, e nao so `Peca`: dissipador tambem ocupa area,
+   e a conta e a mesma. */
+export const caixa = (p: Footprint) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.h })
 
 export const centro = (p: Peca): Ponto => ({ x: p.x + p.w / 2, y: p.y + p.h / 2 })
 
@@ -125,7 +137,7 @@ export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro 
  * peca parece legenda dela, e nao marcacao do substrato.
  */
 export function celulasLivres(
-  pecas: Peca[] = PECAS,
+  ocupantes: Footprint[] = [...PECAS, ...ORNAMENTOS],
   grade: Grade = GRADE,
   passo = 1,
   margem = 0.45,
@@ -137,7 +149,7 @@ export function celulasLivres(
     throw new RangeError("celulasLivres: margem precisa ser um numero finito >= 0")
   }
 
-  const caixas = pecas.map(caixa)
+  const caixas = ocupantes.map(caixa)
   const livres: Ponto[] = []
 
   for (let y = passo / 2; y < grade.altura; y += passo) {

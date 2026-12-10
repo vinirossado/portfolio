@@ -231,13 +231,34 @@ export function CorpoArmazenamento({ t }: Corpo) {
         {anosDeExperiencia()} {t("years")} · {experiences.length} {t("placaPassagens")}
       </Mono>
 
-      {/* Duas portas SATA, viradas de lado como numa placa de verdade. */}
-      <div className="mt-auto flex gap-[0.3cqw]">
+      {/*
+        O pente M.2 encaixado: dedos na ponta esquerda, parafuso de retencao na
+        direita. Ele sumiu desta peca quando o corpo foi reescrito para a barra
+        de carreira, e a peca ficou se chamando "M.2_1" sem ter um — o mesmo
+        defeito dos designadores sem componente.
+
+        O parafuso e o que diferencia um M.2 de um pedaco qualquer de placa, e
+        quem ja perdeu um sabe disso.
+      */}
+      <div className="mt-auto flex items-center gap-[0.25cqw] rounded-[0.12cqw] border border-amber-700/25 bg-areia-50/70 p-[0.18cqw] dark:border-amber-200/20 dark:bg-navy-800/70">
+        <span className="h-[0.6cqw] w-[1cqw] shrink-0 text-amber-600/80 dark:text-amber-300/70" style={DENTES} />
+        <span className="h-[0.6cqw] flex-1 rounded-[0.06cqw] bg-slate-400/40 dark:bg-navy-600" />
+        <span className="relative h-[0.56cqw] w-[0.56cqw] shrink-0 rounded-full border border-slate-500/60 bg-slate-300 dark:border-navy-400 dark:bg-navy-500">
+          <span className="absolute left-1/2 top-1/2 h-[0.07cqw] w-[0.34cqw] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-full bg-slate-600/70 dark:bg-navy-900/80" />
+        </span>
+      </div>
+
+      {/* Duas portas SATA. A fenda em L nao e enfeite: e ela que impede o cabo
+          de entrar de cabeca para baixo, e e por ela que a porta e
+          reconhecida de cima. */}
+      <div className="flex gap-[0.3cqw]">
         {[0, 1].map((i) => (
           <div
             key={i}
-            className="h-[0.8cqw] flex-1 rounded-[0.08cqw] border border-slate-400/50 bg-areia-100 dark:border-navy-600 dark:bg-navy-700"
-          />
+            className="flex h-[0.9cqw] flex-1 items-center rounded-[0.08cqw] border border-slate-400/50 bg-areia-100 px-[0.12cqw] dark:border-navy-600 dark:bg-navy-700"
+          >
+            <span className="h-[0.5cqw] w-full bg-slate-500/50 [clip-path:polygon(0_0,100%_0,100%_45%,32%_45%,32%_100%,0_100%)] dark:bg-navy-900/80" />
+          </div>
         ))}
       </div>
     </div>
