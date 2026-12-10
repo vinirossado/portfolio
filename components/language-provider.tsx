@@ -452,7 +452,6 @@ const translations = {
     placaPassagens: "empresas",
     placaTrajetoria: "Trajetória",
     placaTerminal: "Terminal",
-    placaTerminalPular: "Mostrar o código inteiro",
   },
   en: {
     playHere: "Play here",
@@ -885,7 +884,6 @@ const translations = {
     placaPassagens: "companies",
     placaTrajetoria: "Career",
     placaTerminal: "Terminal",
-    placaTerminalPular: "Show the whole snippet",
   },
   ru: {
     playHere: "Слушать здесь",
@@ -1315,7 +1313,6 @@ const translations = {
     placaPassagens: "компаний",
     placaTrajetoria: "Карьера",
     placaTerminal: "Терминал",
-    placaTerminalPular: "Показать весь код",
   },
   et: {
     playHere: "Kuula siin",
@@ -1749,7 +1746,6 @@ const translations = {
     placaPassagens: "ettevõtet",
     placaTrajetoria: "Karjäär",
     placaTerminal: "Terminal",
-    placaTerminalPular: "Näita kogu koodi",
   },
 };
 
