@@ -49,7 +49,7 @@ export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin"
  * Esta uniao e o contrato com `components/placa/painel.tsx`: adicionar um valor
  * aqui sem desenhar o painel correspondente vira erro de compilacao.
  */
-export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now" | "terminal"
+export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now"
 
 /** O retangulo que uma coisa ocupa na grade. Peca e ornamento compartilham. */
 export type Footprint = { x: number; y: number; w: number; h: number }
@@ -135,7 +135,15 @@ export const PECAS: Peca[] = [
     papel: "terminal",
     silk: "UART0 · CONSOLE",
     rotuloKey: "placaTerminal",
-    secao: "terminal",
+    /*
+      Sem `secao`: esta peca AGE no lugar, como o DIP de idioma e o LED de
+      tema. O painel que ela abria era um arquivo de 38 linhas num modal — com
+      scroll, e sem nada que o modulo ja nao dissesse.
+
+      O que o painel nunca entregou e o que o seletor sempre quis dizer: as
+      duas versoes do codigo dizem a mesma coisa, e comparar e o ponto. Isso
+      agora mora no cabecalho do proprio console.
+    */
     /*
       Onde estava a metade direita do bloco de projetos. A largura saiu dali e
       nao da CPU porque a CPU e o centro da metafora: encolher o socket para
