@@ -88,7 +88,10 @@ export default function Painel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex animate-in justify-center bg-navy-950/60 fade-in-0 backdrop-blur-sm duration-200 sm:p-6 lg:p-10"
+      /* `items-stretch` no celular e `items-center` acima dele: na tela pequena o
+         painel ocupa tudo, na grande ele encolhe para o tamanho do conteudo em
+         vez de esticar e deixar meia tela vazia embaixo. */
+      className="fixed inset-0 z-50 flex animate-in items-stretch justify-center bg-navy-950/60 fade-in-0 backdrop-blur-sm duration-200 sm:items-center sm:p-6 lg:p-10"
       onClick={aoFechar}
     >
       <div
@@ -96,7 +99,7 @@ export default function Painel({
         aria-modal="true"
         aria-label={titulo}
         onClick={(evento) => evento.stopPropagation()}
-        className="relative flex w-full max-w-5xl animate-in flex-col overflow-hidden bg-areia-50 shadow-2xl zoom-in-95 duration-200 dark:bg-navy-900 sm:rounded-2xl"
+        className="relative flex max-h-full w-full max-w-5xl animate-in flex-col overflow-hidden bg-areia-50 shadow-2xl zoom-in-95 duration-200 dark:bg-navy-900 sm:rounded-2xl"
       >
         {/* Cabecalho de datasheet: a serigrafia da peca em cima, o nome
             embaixo — e a mesma identificacao que esta impressa na placa, para

@@ -441,6 +441,7 @@ const translations = {
     /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
        (about, skills, projects...); so o que nao existia entra aqui. */
     placaTitulo: "Placa-mãe",
+    placaListaSub: "Toque num componente para abrir a seção.",
     placaSubtitulo: "O portfolio desenhado como uma placa: a CPU sou eu, e cada componente leva a uma seção. Clique em qualquer peça.",
     placaAbrir: "Abrir seção",
     placaIdioma: "Idioma",
@@ -872,6 +873,7 @@ const translations = {
     /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
        (about, skills, projects...); so o que nao existia entra aqui. */
     placaTitulo: "Motherboard",
+    placaListaSub: "Tap a component to open its section.",
     placaSubtitulo: "The portfolio drawn as a board: the CPU is me, and every component leads to a section. Click any part.",
     placaAbrir: "Open section",
     placaIdioma: "Language",
@@ -1300,6 +1302,7 @@ const translations = {
     /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
        (about, skills, projects...); so o que nao existia entra aqui. */
     placaTitulo: "Материнская плата",
+    placaListaSub: "Нажмите на компонент, чтобы открыть раздел.",
     placaSubtitulo: "Портфолио в виде платы: процессор — это я, а каждый компонент ведёт к своему разделу. Нажмите на любую деталь.",
     placaAbrir: "Открыть раздел",
     placaIdioma: "Язык",
@@ -1732,6 +1735,7 @@ const translations = {
     /* A vista /placa. Os rotulos das PECAS reusam as chaves das secoes
        (about, skills, projects...); so o que nao existia entra aqui. */
     placaTitulo: "Emaplaat",
+    placaListaSub: "Puuduta komponenti, et avada jaotis.",
     placaSubtitulo: "Portfoolio plaadina: protsessor olen mina ja iga komponent viib ühe jaotise juurde. Klõpsa ükskõik millisel osal.",
     placaAbrir: "Ava jaotis",
     placaIdioma: "Keel",

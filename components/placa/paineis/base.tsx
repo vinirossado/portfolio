@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 /**
  * As pecas de tipografia dos paineis: a folha, o bloco, a barra e as etiquetas.
@@ -38,10 +38,28 @@ export function formatarData(valor: string | null, idioma: string) {
   })
 }
 
+/*
+  A hachura do substrato, repetida dentro do painel.
+
+  O painel abria como uma folha branca por cima de uma placa — limpo, e sem
+  nenhum parentesco com o lugar de onde veio. A mesma hachura cruzada em
+  opacidade baixa resolve isso sem custar leitura: o olho registra a textura e
+  continua lendo o texto por cima dela.
+
+  Em CSS e nao em SVG porque aqui o conteudo e HTML; e a mesma figura que
+  `substrato.tsx` desenha, dita na outra linguagem.
+*/
+const HACHURA: CSSProperties = {
+  backgroundImage: [
+    "repeating-linear-gradient(45deg, rgb(180 83 9 / 0.045) 0 1px, transparent 1px 15px)",
+    "repeating-linear-gradient(-45deg, rgb(180 83 9 / 0.045) 0 1px, transparent 1px 15px)",
+  ].join(", "),
+}
+
 /** A folha inteira: respiro padrao e a linha de resumo em serigrafia. */
 export function Folha({ resumo, children }: { resumo: string; children: ReactNode }) {
   return (
-    <div className="px-5 py-6 sm:px-8 sm:py-8">
+    <div className="px-5 py-6 sm:px-8 sm:py-8" style={HACHURA}>
       <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber-700/70 dark:text-amber-200/55">
         {resumo}
       </p>
@@ -64,8 +82,16 @@ export function Bloco({
 }) {
   return (
     <section className={`mb-6 break-inside-avoid ${className}`}>
-      <header className="flex items-baseline justify-between gap-3 border-b border-amber-700/25 pb-1 dark:border-amber-200/20">
-        <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-amber-800 dark:text-amber-200">{titulo}</h3>
+      {/* A via antes do titulo e a regua tracejada sao a trilha chegando no
+          bloco: o mesmo vocabulario do cobre, em escala de texto. */}
+      <header className="flex items-baseline justify-between gap-3 border-b border-dashed border-amber-700/35 pb-1 dark:border-amber-200/25">
+        <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-amber-800 dark:text-amber-200">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 shrink-0 rounded-full border border-amber-600/70 bg-amber-500/40 dark:border-amber-300/60 dark:bg-amber-300/30"
+          />
+          {titulo}
+        </h3>
         {meta ? (
           <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">{meta}</span>
         ) : null}
@@ -127,4 +153,15 @@ export function Medidor({
       ) : null}
     </li>
   )
+}
+
+/**
+ * A faixa de dedos dourados: a aresta de contato de um modulo.
+ *
+ * Mesma forma que `pinagem.tsx` desenha em SVG para os slots da placa, dita em
+ * CSS para quem vive dentro do painel.
+ */
+export const DEDOS: CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(to right, rgb(217 119 6 / 0.85) 0 3px, transparent 3px 7px)",
 }

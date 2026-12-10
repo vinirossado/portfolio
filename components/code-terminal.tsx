@@ -113,7 +113,7 @@ function classeDoToken(token: string, lang: LinguagemTerminal) {
 */
 const LITERAL_DE_STRING = /("(?:[^"\\]|\\.)*(?:"|$))/
 
-function LinhaColorida({ line, lang }: { line: string; lang: LinguagemTerminal }) {
+export function LinhaColorida({ line, lang }: { line: string; lang: LinguagemTerminal }) {
     const partes = line.split(LITERAL_DE_STRING).flatMap((parte) =>
         parte.startsWith('"')
             ? [parte] // string inteira: um token so, uma cor so
