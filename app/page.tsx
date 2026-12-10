@@ -10,6 +10,7 @@ import LanguageSwitcher from "@/components/language-switcher"
 import ThemeToggle from "@/components/theme-toggle"
 import BuyMeACoffeeButton from "@/components/buy-me-a-coffee"
 import EasterEggs from "@/components/easter-eggs"
+import IrParaPlaca from "@/components/ir-para-placa"
 import { getMediumPosts } from "@/lib/medium"
 import { getGithubData } from "@/lib/github"
 import { getApplePlaylist } from "@/lib/apple-music"
@@ -32,6 +33,7 @@ export default async function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-areia-50 to-areia-50 dark:from-navy-900 dark:to-navy-800">
       <ThemeToggle />
+      <IrParaPlaca />
       <LanguageSwitcher />
       <BuyMeACoffeeButton variant="header" />
       <Hero name="Vinicius Rossado" title="Senior Software Engineer" wallpaperUrl="/hero-wallpaper.webp" />

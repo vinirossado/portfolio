@@ -1,9 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useReducedMotion } from "framer-motion"
-
 import { LinhaColorida } from "@/components/code-terminal"
+import { useDigitacao } from "@/components/placa/usar-digitacao"
 import type { Corpo } from "@/components/placa/corpos"
 import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
 import { criarSnippets } from "@/lib/terminal-snippets"
@@ -42,38 +40,7 @@ export default function CorpoTerminal({ t }: Corpo) {
      gastar tres delas com vao deixaria o modulo pela metade. */
   const linhas = fsharp.linhas.filter((linha) => linha.trim()).slice(0, 12)
 
-  const texto = linhas.join("\n")
-  const reduzido = useReducedMotion()
-
-  /*
-    Comeca REVELADO e so entao recolhe para digitar.
-
-    A ordem importa: o site e `output: 'export'`, entao o HTML do build ja
-    carrega o codigo inteiro — sem JavaScript, o modulo mostra o codigo em vez
-    de uma janela vazia. A primeira renderizacao do cliente bate com a do
-    servidor (as duas revelam tudo), e so o efeito, que roda depois da
-    hidratacao, recolhe e anima.
-  */
-  const [revelados, setRevelados] = useState(texto.length)
-
-  useEffect(() => {
-    if (reduzido) {
-      setRevelados(texto.length)
-      return
-    }
-
-    let i = 0
-    setRevelados(0)
-    const id = setInterval(() => {
-      i += 2
-      setRevelados(i)
-      if (i >= texto.length) clearInterval(id)
-    }, 28)
-    return () => clearInterval(id)
-  }, [texto, reduzido])
-
-  const visiveis = texto.slice(0, revelados).split("\n")
-  const digitando = revelados < texto.length
+  const { linhas: visiveis, digitando } = useDigitacao(linhas.join("\n"))
 
   /*
     Janela escura nos DOIS temas, e nao acompanhando o tema do site.
@@ -105,7 +72,7 @@ export default function CorpoTerminal({ t }: Corpo) {
           <div key={i} className="truncate">
             <LinhaColorida line={linha} lang="fsharp" />
             {digitando && i === visiveis.length - 1 ? (
-              <span className="ml-[0.05cqw] inline-block h-[0.7cqw] w-[0.16cqw] align-[-0.08cqw] bg-amber-300" />
+              <span className="ml-[0.05cqw] inline-block h-[0.7cqw] w-[0.16cqw] animate-pulse align-[-0.08cqw] bg-amber-300" />
             ) : null}
           </div>
         ))}
