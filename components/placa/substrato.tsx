@@ -1,5 +1,4 @@
 import { GRADE } from "@/lib/placa"
-import { celulasLivres } from "@/lib/placa-geometria"
 
 /**
  * O substrato: a placa nua, antes de qualquer componente.
@@ -29,43 +28,6 @@ const FIDUCIAIS = [
   { x: 7.4, y: 12.4 },
   { x: 29.2, y: 10.6 },
 ]
-
-/*
-  Designadores de referencia. Placa de verdade e coberta deles em todo espaco
-  vago, e e esse ruido impresso que separa "fabricada" de "desenhada".
-
-  As letras nao sao decorativas: R e resistor, C capacitor, L indutor, U
-  circuito integrado, J conector, D diodo. Usar a letra certa para a forma
-  errada seria o tipo de detalhe que quem reconhece a placa percebe.
-*/
-const PREFIXOS = ["R", "C", "U", "J", "L", "D"]
-
-/** Determinismo obrigatorio: o site e `output: 'export'` e rehidrata. */
-function designador(i: number) {
-  let h = 2166136261
-  for (const c of `ref${i}`) {
-    h ^= c.charCodeAt(0)
-    h = Math.imul(h, 16777619)
-  }
-  const n = (Math.abs(h) % 180) + 1
-  return `${PREFIXOS[i % PREFIXOS.length]}${n}`
-}
-
-/*
-  Uma a cada sete celulas livres: todas seria sopa, poucas seria enfeite.
-
-  O recorte da borda e separado porque `celulasLivres` responde sobre PECAS, e
-  a borda nao e peca: a primeira celula cai a 0.5 do corte da placa, e o texto
-  saia cortado pelo trilho de massa.
-*/
-const MARCACOES = celulasLivres(undefined, undefined, 1, 0.6).filter(
-  (c, i) =>
-    i % 7 === 0 &&
-    c.x > 1.4 &&
-    c.x < GRADE.largura - 1.4 &&
-    c.y > 1.2 &&
-    c.y < GRADE.altura - 1.2,
-)
 
 export default function Substrato() {
   return (
@@ -132,14 +94,6 @@ export default function Substrato() {
           <line x1={f.x} y1={f.y - 0.25} x2={f.x} y2={f.y + 0.25} />
         </g>
       ))}
-
-      <g className="fill-amber-800/35 font-mono dark:fill-amber-200/25" style={{ fontSize: "0.3px" }}>
-        {MARCACOES.map((celula, i) => (
-          <text key={`${celula.x}-${celula.y}`} x={celula.x} y={celula.y} textAnchor="middle">
-            {designador(i)}
-          </text>
-        ))}
-      </g>
 
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
         <text x="1" y="12.5">VR-MB · REV 2.0</text>

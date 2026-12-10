@@ -2,6 +2,7 @@
 
 import Parte from "@/components/placa/parte"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
+import Discretos from "@/components/placa/discretos"
 import Pinagem from "@/components/placa/pinagem"
 import Substrato from "@/components/placa/substrato"
 import Trilhas from "@/components/placa/trilhas"
@@ -38,6 +39,7 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
       {/* A ordem e a da fabricacao: fibra, cobre, solda, componente. */}
       <Substrato />
       <Trilhas />
+      <Discretos />
       <Pinagem />
       {PECAS.map((peca) => (
         <Parte key={peca.id} peca={peca} dados={dados} aoAbrir={aoAbrir} />

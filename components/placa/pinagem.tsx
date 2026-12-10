@@ -60,6 +60,33 @@ function Pernas({ p }: { p: Peca }) {
           </g>
         )
       })}
+      {/* Ponto do pino 1, do lado de FORA do encapsulamento: o corpo da peca e
+          HTML e cobre o footprint inteiro, entao qualquer marca por dentro
+          ficaria escondida. */}
+      <circle cx={b.x1 - 0.26} cy={b.y1 - 0.18} r="0.1" className="fill-amber-600/80 dark:fill-amber-300/70" />
+    </g>
+  )
+}
+
+/**
+ * A trava do slot: o clipe branco que prende o pente ou a placa.
+ *
+ * E a peca que mais identifica um slot de memoria numa foto, mais que os
+ * dedos: duas travas nas pontas e um pente; uma trava numa ponta so e uma
+ * placa de expansao. A diferenca entre as duas vale o `if`.
+ */
+function Travas({ p }: { p: Peca }) {
+  const b = caixa(p)
+  const pontas = p.papel === "ram" ? [b.x1 - 0.12, b.x2 - 0.2] : [b.x2 - 0.2]
+
+  return (
+    <g className="fill-areia-200 dark:fill-navy-600">
+      {pontas.map((x) => (
+        <g key={x}>
+          <rect x={x} y={b.y2 - 0.1} width="0.32" height="0.42" rx="0.08" />
+          <rect x={x + 0.1} y={b.y2 + 0.2} width="0.12" height="0.22" rx="0.05" className={METAL} />
+        </g>
+      ))}
     </g>
   )
 }
@@ -70,10 +97,13 @@ function Dedos({ p }: { p: Peca }) {
   const vao = (p.w - 0.6) / (n - 1)
 
   return (
-    <g className={OURO}>
-      {Array.from({ length: n }, (_, i) => (
-        <rect key={i} x={b.x1 + 0.3 + i * vao - 0.055} y={b.y2} width="0.11" height="0.22" rx="0.02" />
-      ))}
+    <g>
+      <g className={OURO}>
+        {Array.from({ length: n }, (_, i) => (
+          <rect key={i} x={b.x1 + 0.3 + i * vao - 0.055} y={b.y2} width="0.11" height="0.22" rx="0.02" />
+        ))}
+      </g>
+      <Travas p={p} />
     </g>
   )
 }
@@ -84,10 +114,24 @@ function Pads({ p }: { p: Peca }) {
   const vao = (p.w - 0.6) / (n - 1)
 
   return (
-    <g className={OURO}>
-      {Array.from({ length: n }, (_, i) => (
-        <rect key={i} x={b.x1 + 0.3 + i * vao - 0.08} y={b.y2 + 0.04} width="0.16" height="0.16" rx="0.04" />
-      ))}
+    <g>
+      <g className={OURO}>
+        {Array.from({ length: n }, (_, i) => (
+          <rect key={i} x={b.x1 + 0.3 + i * vao - 0.08} y={b.y2 + 0.04} width="0.16" height="0.16" rx="0.04" />
+        ))}
+      </g>
+      {/* A lingueta do conector de forca. Um 24 pinos sem ela nao trava, e
+          quem ja ligou uma fonte sente a falta antes de saber o nome. */}
+      {p.papel === "forca" ? (
+        <rect
+          x={(b.x1 + b.x2) / 2 - 0.26}
+          y={b.y1 - 0.22}
+          width="0.52"
+          height="0.26"
+          rx="0.08"
+          className="fill-areia-200 dark:fill-navy-600"
+        />
+      ) : null}
     </g>
   )
 }
