@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react"
 
 import type { ApplePlaylist } from "@/lib/apple-music"
-import { anosDeExperiencia, CARREIRA_INICIO, segmentosDaCarreira } from "@/lib/career"
+import { anosDeExperiencia, CARREIRA_INICIO, CIDADE, segmentosDaCarreira } from "@/lib/career"
 import type { GithubDados } from "@/lib/github"
 import type { MediumPost } from "@/lib/medium"
 import { Barra, Trilho } from "@/components/placa/barras"
@@ -94,10 +94,15 @@ export function CorpoCpu({ t }: Corpo) {
         />
         {/* O IHS: a tampa metalica onde o nome vem gravado a laser. */}
         <div className="relative flex h-full w-full flex-col items-center justify-center gap-[0.55cqw] rounded-[0.25cqw] bg-gradient-to-br from-areia-50 to-areia-200 px-[0.8cqw] text-center shadow-inner dark:from-navy-700 dark:to-navy-900">
+          {/* A mesma foto da home, e nao a do profilepic: e dela que a paleta
+              do site saiu. `objectPosition` alto porque e um plano aberto com
+              a figura no terco superior — recorte centralizado joga a cabeca
+              contra a borda do circulo. */}
           <img
-            src="/profilepic.jpeg"
+            src="/vinicius.b8a07633.webp"
             alt=""
             className="h-[7cqw] w-[7cqw] rounded-full object-cover ring-1 ring-amber-500/60"
+            style={{ objectPosition: "center 25%" }}
           />
           <p className="text-[1.8cqw] font-bold leading-none tracking-tight text-slate-900 dark:text-white">
             Vinicius Rossado
@@ -109,7 +114,7 @@ export function CorpoCpu({ t }: Corpo) {
             {[
               ["CORE", ".NET · F#"],
               ["CLOCK", `${CARREIRA_INICIO}→`],
-              ["PKG", "BILLUND, DK"],
+              ["PKG", CIDADE.toUpperCase()],
             ].map(([campo, valor]) => (
               <div key={campo} className="flex-1 px-[0.3cqw]">
                 <dt className="text-[0.56cqw] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">

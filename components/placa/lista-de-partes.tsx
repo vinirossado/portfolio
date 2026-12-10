@@ -7,7 +7,7 @@ import type { ReactNode } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { useTheme } from "@/components/theme-provider"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
-import { anosDeExperiencia, EMPRESA_ATUAL } from "@/lib/career"
+import { anosDeExperiencia, CIDADE, EMPRESA_ATUAL } from "@/lib/career"
 import { PECAS, type Peca, type Secao } from "@/lib/placa"
 import { projects } from "@/lib/projetos"
 import { skills } from "@/lib/skills"
@@ -102,7 +102,7 @@ export default function ListaDePartes({
   const detalhe = (peca: Peca): string => {
     switch (peca.papel) {
       case "cpu":
-        return `${anosDeExperiencia()} ${t("years")} · Billund, DK`
+        return `${anosDeExperiencia()} ${t("years")} · ${CIDADE}`
       case "ram":
         return `${skills.length} · ${skills.slice(0, 3).map((s) => t(s.nameKey)).join(" · ")}`
       case "pcie":

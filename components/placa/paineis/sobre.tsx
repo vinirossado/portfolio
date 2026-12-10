@@ -6,7 +6,7 @@ import type { ReactNode } from "react"
 import { comEmpresa, realce } from "@/components/about"
 import { useLanguage } from "@/components/language-provider"
 import { Folha } from "@/components/placa/paineis/base"
-import { anosDeExperiencia, CARREIRA_INICIO, EMPRESA_ATUAL } from "@/lib/career"
+import { anosDeExperiencia, CARREIRA_INICIO, CIDADE, EMPRESA_ATUAL } from "@/lib/career"
 
 /**
  * Sobre, como a folha de identificacao de um encapsulamento.
@@ -43,7 +43,7 @@ export default function PainelSobre() {
   const { t } = useLanguage()
 
   return (
-    <Folha resumo={`U1 · VR-${CARREIRA_INICIO} · ${anosDeExperiencia()}Y · BILLUND, DK`}>
+    <Folha resumo={`U1 · VR-${CARREIRA_INICIO} · ${anosDeExperiencia()}Y · ${CIDADE.toUpperCase()}`}>
       <div className="flex items-center gap-4 sm:gap-5">
         {/* A foto tratada como a pastilha: moldura de soquete em volta, canto
             do pino 1 marcado. E o mesmo tratamento que a CPU recebe na placa,
@@ -54,9 +54,10 @@ export default function PainelSobre() {
             className="absolute left-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-500 dark:bg-amber-300"
           />
           <img
-            src="/profilepic.jpeg"
+            src="/vinicius.b8a07633.webp"
             alt=""
             className="h-20 w-20 rounded-sm object-cover sm:h-24 sm:w-24"
+            style={{ objectPosition: "center 25%" }}
           />
         </div>
 

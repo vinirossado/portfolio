@@ -44,6 +44,19 @@ export const anosDesde = (iso: string) =>
   Math.round((Date.now() - new Date(iso).getTime()) / MS_POR_MES) / 12
 
 /**
+ * Onde eu moro — nao onde a empresa fica.
+ *
+ * A placa dizia "BILLUND, DK" em quatro lugares, que e onde a LEGO esta e nao
+ * onde eu estou. Uma constante so porque quatro copias de um fato pessoal e
+ * quatro chances de ele envelhecer em lugares diferentes.
+ *
+ * O que fala da EMPRESA (o texto de `exp0Location`, o do `/now`, a descricao
+ * em `app/layout.tsx`) continua dizendo Billund de proposito: aquilo e o
+ * endereco do time, nao o meu.
+ */
+export const CIDADE = "Aarhus, DK"
+
+/**
  * A trajetoria em NUMEROS, da mais recente para a mais antiga.
  *
  * Existe porque a placa (/placa) desenha a carreira como uma barra de tempo, e

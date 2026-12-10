@@ -452,6 +452,7 @@ const translations = {
     placaPassagens: "empresas",
     placaTrajetoria: "Trajetória",
     placaTerminal: "Terminal",
+    placaTerminalSub: "O mesmo perfil, escrito nas duas linguagens.",
   },
   en: {
     playHere: "Play here",
@@ -884,6 +885,7 @@ const translations = {
     placaPassagens: "companies",
     placaTrajetoria: "Career",
     placaTerminal: "Terminal",
+    placaTerminalSub: "The same profile, written in both languages.",
   },
   ru: {
     playHere: "Слушать здесь",
@@ -1313,6 +1315,7 @@ const translations = {
     placaPassagens: "компаний",
     placaTrajetoria: "Карьера",
     placaTerminal: "Терминал",
+    placaTerminalSub: "Один и тот же профиль на двух языках.",
   },
   et: {
     playHere: "Kuula siin",
@@ -1746,6 +1749,7 @@ const translations = {
     placaPassagens: "ettevõtet",
     placaTrajetoria: "Karjäär",
     placaTerminal: "Terminal",
+    placaTerminalSub: "Sama profiil, kirjutatud mõlemas keeles.",
   },
 };
 

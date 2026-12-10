@@ -1,7 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/components/language-provider"
-import { anosDeExperiencia, CARREIRA_INICIO } from "@/lib/career"
+import { anosDeExperiencia, CARREIRA_INICIO, CIDADE } from "@/lib/career"
 
 /**
  * O cabecalho da vista de celular.
@@ -32,7 +32,7 @@ export default function TituloDaPlaca() {
       </h1>
       <p className="mt-1 text-slate-600 dark:text-slate-300">{t("seniorEngineer")}</p>
       <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-amber-700/70 dark:text-amber-200/55">
-        {anosDeExperiencia()}Y · PT EN RU ET · BILLUND, DK
+        {anosDeExperiencia()}Y · PT EN RU ET · {CIDADE.toUpperCase()}
       </p>
       <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{t("placaListaSub")}</p>
     </header>
