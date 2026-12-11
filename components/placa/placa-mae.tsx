@@ -34,7 +34,7 @@ import { PECAS, type Secao } from "@/lib/placa"
 export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAbrir: (secao: Secao) => void }) {
   return (
     <div
-      className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_1cqw_3cqw_-0.8cqw_rgba(2,6,23,0.5)]"
+      className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_2cqw_6cqw_-1.5cqw_rgba(2,6,23,0.55)]"
       style={{ containerType: "inline-size" }}
     >
       {/* A ordem e a da fabricacao: fibra, cobre, dissipador, componente. */}
