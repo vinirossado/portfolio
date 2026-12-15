@@ -41,12 +41,54 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
       como aresta dura.
     */
     <div
-      className="relative h-full w-full overflow-hidden rounded-[0.9vmin] border border-areia-200 shadow-[0_2vmin_6vmin_-1.5vmin_rgba(2,6,23,0.55)] dark:border-navy-700"
+      /*
+        A placa fisica so cresce ALEM da area de pecas quando ha largura
+        sobrando de verdade — acima de 2.2:1 de proporcao de tela.
+
+        Abaixo disso ela e 34/19, identica ao que era antes da extensao
+        existir, e isso nao e conservadorismo: em 16:9 a extensao rende 1.5
+        unidade de cada lado, invisivel na pratica, enquanto a placa mais larga
+        rouba altura e deixa os COMPONENTES menores. Custo sem contrapartida.
+
+        Acima de 2.2:1 o teto de 2.4 e quem manda: a placa para e sobra
+        bancada, que e o enquadramento. Sem teto ela ia ate a borda da tela e
+        deixava de ser um objeto pousado numa superficie — canto arredondado
+        rente ao limite do navegador nao e canto de nada.
+      */
+      /*
+        A moldura em `cqh` — percentual da ALTURA da placa — e nao em px nem
+        vmin.
+
+        Ela era desenhada dentro do SVG, em unidades da grade, e virou CSS
+        quando a placa fisica passou a carrega-la. Na traducao os numeros se
+        perderam: `rx 0.9` de 19 de altura e 4.74% da altura, e virou `0.9vmin`,
+        que em 757px de janela da 7px no lugar de 34. A borda de `0.12`
+        (0.63%) virou 1px no lugar de 4.5. A moldura ficou cinco vezes mais
+        quadrada e quatro vezes mais fina — visivel a olho nu, e foi notada.
+
+        Os decimais abaixo sao exatamente os valores antigos convertidos:
+        0.9/19, 0.12/19, 0.55/19, 0.6/19, 0.1/19. `container-type: size` e o
+        que faz `cqh` existir aqui.
+      */
+      className="relative h-full w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] overflow-hidden rounded-[4.74cqh] shadow-[0_3.6cqh_10.7cqh_-2.7cqh_rgba(2,6,23,0.55)] [@media(min-aspect-ratio:22/10)]:w-[min(100%,calc((100svh_-_2.4vmin)*2.4))]"
+      style={{ containerType: "size" }}
     >
       <Extensao />
 
       {/* O anel de massa rente ao corte, agora na borda da placa fisica. */}
-      <div className="pointer-events-none absolute inset-[0.5vmin] rounded-[0.6vmin] border border-amber-600/30 dark:border-amber-300/25" />
+      {/*
+        A borda da placa e sobreposta, nao `border` no container.
+
+        `border` entra no box model e come por dentro: com 0.63cqh de cada
+        lado, a area de pecas caiu de 1322 para 1306px numa janela de 1440 —
+        os componentes 1.2% menores, de graca. Antes da moldura virar CSS ela
+        era um `<rect>` dentro do SVG e nao tirava espaco de ninguem. Desenhada
+        por cima, volta a nao tirar.
+      */}
+      <div className="pointer-events-none absolute inset-0 rounded-[4.74cqh] border-[0.63cqh] border-areia-200 dark:border-navy-700" />
+
+      {/* O anel de massa rente ao corte, agora na borda da placa fisica. */}
+      <div className="pointer-events-none absolute inset-[2.89cqh] rounded-[3.16cqh] border-[0.53cqh] border-amber-600/30 dark:border-amber-300/25" />
 
       {/* A AREA DE PECAS: 34x19, centralizada, com a altura inteira da placa.
           Tudo que tem coordenada na `GRADE` vive aqui dentro. */}

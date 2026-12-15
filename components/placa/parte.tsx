@@ -61,8 +61,11 @@ function corpo(peca: Peca, dados: DadosDaPlaca, t: Tradutor): ReactNode {
   }
 }
 
+/* `bg-white/90` e nao `areia-50`: no tema claro a placa ja e creme, e cartao
+   creme sobre placa creme nao separa — o contraste inteiro do tema vinha de
+   nada. No escuro o navy do cartao ja destaca do navy mais fundo da placa. */
 const MOLDURA =
-  "relative block h-full w-full overflow-hidden rounded-[0.35cqw] border border-amber-700/25 bg-areia-50/80 shadow-sm backdrop-blur-[1px] transition-[transform,border-color,box-shadow] duration-200 dark:border-amber-200/20 dark:bg-navy-900/80"
+  "relative block h-full w-full overflow-hidden rounded-[0.35cqw] border border-amber-700/25 bg-white/90 shadow-sm backdrop-blur-[1px] transition-[transform,border-color,box-shadow] duration-200 dark:border-amber-200/20 dark:bg-navy-900/80"
 
 const CLICAVEL =
   "group hover:-translate-y-[0.12cqw] hover:border-amber-600/70 hover:shadow-[0_0.4cqw_1.2cqw_-0.3cqw_rgba(180,83,9,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:hover:border-amber-300/60"
