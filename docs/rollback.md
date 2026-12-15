@@ -12,9 +12,10 @@ no git, e o CI republica.
 producao-antes-da-placa       →  dd964d0   (antes de a placa existir)
 producao-antes-da-placa-raiz  →  9399d3b   (placa em /placa, home classica em /)
 producao-antes-da-placa-larga →  fefbb3b   (placa na raiz, sem a extensao lateral)
+producao-antes-do-recentro    →  b383904   (extensao sem teto, CPU em 45.6%)
 ```
 
-Tres, porque houve tres saltos. A primeira e o site sem placa nenhuma. A
+Quatro, porque houve quatro saltos. A primeira e o site sem placa nenhuma. A
 segunda e o estado em que a placa existia em `/placa` e a raiz ainda era o
 portfolio classico — e provavelmente e para ela que voce quer voltar, se o que
 incomodar for a troca da porta de entrada e nao a placa em si.
