@@ -1,6 +1,7 @@
 "use client"
 
-import { Github, Linkedin, Instagram } from "lucide-react"
+import { Cpu, Github, Linkedin, Instagram } from "lucide-react"
+import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
 import BuyMeACoffeeButton from "@/components/buy-me-a-coffee"
 
@@ -9,9 +10,9 @@ import BuyMeACoffeeButton from "@/components/buy-me-a-coffee"
   logos de marca), entao vai o proprio logo — os tres circulos da wordmark.
   `currentColor` para acompanhar o tema e o hover como os outros icones.
 */
-function MediumIcon({ size = 20 }: { size?: number }) {
+export function MediumIcon({ size = 20, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12M20.96 12c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.51-6.42 3.38-6.42S20.96 8.46 20.96 12M24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12" />
     </svg>
   )
@@ -76,8 +77,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 mt-8 pt-8 text-center text-slate-500 text-sm">
+        <div className="border-t border-slate-200 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-slate-500 text-sm">
           <p>&copy; {currentYear} Vinicius Rossado. {t("footerRights")}</p>
+          {/* A segunda vista do portfolio (/placa). Entra pelo rodape, e nao
+              pelo topo, porque e uma alternativa e nao a porta de entrada. */}
+          <Link
+            href="/placa"
+            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-amber-700 dark:text-slate-300 dark:hover:text-amber-200 transition-colors"
+          >
+            <Cpu size={14} />
+            {t("placaVerPlaca")}
+          </Link>
         </div>
       </div>
     </footer>

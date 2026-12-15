@@ -1,0 +1,165 @@
+import { trilha } from "@/lib/trilha"
+import {
+  BARRAMENTOS,
+  GRADE,
+  ORNAMENTOS,
+  PECAS,
+  type Barramento,
+  type Footprint,
+  type Grade,
+  type Lado,
+  type Peca,
+} from "@/lib/placa"
+import type { Ponto } from "@/lib/trilha"
+
+const finito = (n: number) => Number.isFinite(n)
+
+/**
+ * O que se DERIVA da topologia: ancoras de trilha, rotas e validacao.
+ *
+ * Separado de lib/placa.ts pela mesma divisao que o repo ja usa entre
+ * lib/projetos.ts e quem desenha projeto: la mora o dado escrito a mao, aqui
+ * mora a conta sobre ele. Juntos passavam de 300 linhas (regra 01) sem que o
+ * arquivo tivesse uma responsabilidade so.
+ */
+
+export { BARRAMENTOS, GRADE, ORNAMENTOS, PECAS }
+
+/** Distancia entre trilhas paralelas do mesmo barramento, em unidades. */
+const PASSO_DA_FAIXA = 0.42
+
+/* Aceita qualquer footprint, e nao so `Peca`: dissipador tambem ocupa area,
+   e a conta e a mesma. */
+export const caixa = (p: Footprint) => ({ x1: p.x, y1: p.y, x2: p.x + p.w, y2: p.y + p.h })
+
+export const centro = (p: Peca): Ponto => ({ x: p.x + p.w / 2, y: p.y + p.h / 2 })
+
+/**
+ * O ponto onde a trilha encosta na peca.
+ *
+ * `desvio` anda ao longo da borda, nunca para fora dela: em borda vertical ele
+ * mexe em Y, em borda horizontal mexe em X. E o que permite tres trilhas
+ * paralelas saindo da mesma face sem cada uma precisar de coordenada propria.
+ */
+export function ancora(p: Peca, lado: Lado, desvio = 0): Ponto {
+  const c = centro(p)
+  const b = caixa(p)
+  switch (lado) {
+    case "topo":
+      return { x: c.x + desvio, y: b.y1 }
+    case "baixo":
+      return { x: c.x + desvio, y: b.y2 }
+    case "esq":
+      return { x: b.x1, y: c.y + desvio }
+    case "dir":
+      return { x: b.x2, y: c.y + desvio }
+  }
+}
+
+export function pecaPorId(id: string, pecas: Peca[] = PECAS): Peca {
+  const achada = pecas.find((p) => p.id === id)
+  if (!achada) throw new RangeError(`placa: nao existe peca com id "${id}"`)
+  return achada
+}
+
+/**
+ * Os pares de pecas cujos footprints se sobrepoem.
+ *
+ * Encostar e valido (duas pecas podem dividir uma borda); invadir um unico
+ * decimo de unidade nao e. Daí o `<` e nao o `<=` — e a fronteira que o teste
+ * cobre nas duas direcoes.
+ */
+export function colisoes(pecas: Peca[] = PECAS): Array<[string, string]> {
+  const pares: Array<[string, string]> = []
+  for (let i = 0; i < pecas.length; i++) {
+    for (let j = i + 1; j < pecas.length; j++) {
+      const a = caixa(pecas[i])
+      const b = caixa(pecas[j])
+      const cruza = a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2
+      if (cruza) pares.push([pecas[i].id, pecas[j].id])
+    }
+  }
+  return pares
+}
+
+/** Ids das pecas que escapam da grade. */
+export function foraDaGrade(pecas: Peca[] = PECAS, grade: Grade = GRADE): string[] {
+  return pecas
+    .filter((p) => {
+      const b = caixa(p)
+      return b.x1 < 0 || b.y1 < 0 || b.x2 > grade.largura || b.y2 > grade.altura
+    })
+    .map((p) => p.id)
+}
+
+export function validarPlaca(pecas: Peca[] = PECAS, grade: Grade = GRADE) {
+  return { colisoes: colisoes(pecas), fora: foraDaGrade(pecas, grade) }
+}
+
+/**
+ * Os `d` de um barramento — um por faixa, centrados na ancora pedida.
+ *
+ * Numero impar de faixas: uma passa pelo centro. Par: elas se distribuem em
+ * volta dele. Os dois casos saem da mesma formula.
+ */
+export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro = 0.9): string[] {
+  const de = pecaPorId(b.de, pecas)
+  const para = pecaPorId(b.para, pecas)
+  const faixas = b.faixas ?? 1
+  if (!Number.isInteger(faixas) || faixas < 1) {
+    throw new RangeError(`placa: barramento "${b.id}" com faixas invalidas`)
+  }
+
+  return Array.from({ length: faixas }, (_, i) => {
+    const offset = (i - (faixas - 1) / 2) * PASSO_DA_FAIXA
+    return trilha(
+      ancora(de, b.deLado, (b.deDesvio ?? 0) + offset),
+      ancora(para, b.paraLado, (b.paraDesvio ?? 0) + offset),
+      b.estilo,
+      chanfro,
+      /* O mesmo deslocamento vai para a perna do meio: sem isso as faixas de um
+         dogleg se sobrepoem no trecho horizontal (ver lib/trilha.ts). */
+      offset,
+    )
+  })
+}
+
+/**
+ * Os centros das celulas de grade onde NAO ha peca — onde cabe serigrafia.
+ *
+ * Placa de verdade e coberta de designadores de referencia (R21, C104, J3) em
+ * todo espaco vago, e e esse ruido impresso que faz o substrato parecer
+ * fabricado em vez de desenhado. Para espalha-los sem colidir com peca, o
+ * desenho precisa saber onde ha vao — e essa e uma pergunta sobre a topologia,
+ * nao sobre o SVG, entao a resposta mora aqui.
+ *
+ * `margem` infla cada footprint antes do teste: serigrafia colada na borda da
+ * peca parece legenda dela, e nao marcacao do substrato.
+ */
+export function celulasLivres(
+  ocupantes: Footprint[] = [...PECAS, ...ORNAMENTOS],
+  grade: Grade = GRADE,
+  passo = 1,
+  margem = 0.45,
+): Ponto[] {
+  if (!finito(passo) || passo <= 0) {
+    throw new RangeError("celulasLivres: passo precisa ser um numero finito > 0")
+  }
+  if (!finito(margem) || margem < 0) {
+    throw new RangeError("celulasLivres: margem precisa ser um numero finito >= 0")
+  }
+
+  const caixas = ocupantes.map(caixa)
+  const livres: Ponto[] = []
+
+  for (let y = passo / 2; y < grade.altura; y += passo) {
+    for (let x = passo / 2; x < grade.largura; x += passo) {
+      const ocupada = caixas.some(
+        (b) => x > b.x1 - margem && x < b.x2 + margem && y > b.y1 - margem && y < b.y2 + margem,
+      )
+      if (!ocupada) livres.push({ x, y })
+    }
+  }
+
+  return livres
+}

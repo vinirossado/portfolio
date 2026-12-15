@@ -43,7 +43,7 @@ const MS_HESITACAO = 110
   Depois: nenhuma. Mediana 13ms, p95 56ms, maxima 127ms. De quebra o trecho
   todo caiu de 20s para ~15s.
 */
-function atrasoDe(char: string, fimDeLinha: boolean) {
+export function atrasoDe(char: string, fimDeLinha: boolean) {
     let d = MS_POR_CARACTERE * (0.55 + Math.random() * 1.15)
 
     let estrutural = 0
@@ -113,7 +113,7 @@ function classeDoToken(token: string, lang: LinguagemTerminal) {
 */
 const LITERAL_DE_STRING = /("(?:[^"\\]|\\.)*(?:"|$))/
 
-function LinhaColorida({ line, lang }: { line: string; lang: LinguagemTerminal }) {
+export function LinhaColorida({ line, lang }: { line: string; lang: LinguagemTerminal }) {
     const partes = line.split(LITERAL_DE_STRING).flatMap((parte) =>
         parte.startsWith('"')
             ? [parte] // string inteira: um token so, uma cor so

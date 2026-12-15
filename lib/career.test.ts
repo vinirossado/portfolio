@@ -1,7 +1,15 @@
 import fc from "fast-check"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
-import { anosDeExperiencia, anosDesde, CARREIRA_INICIO, EMPRESA_ATUAL } from "./career"
+import {
+  anosDeExperiencia,
+  anosDesde,
+  CARREIRA_INICIO,
+  EMPRESA_ATUAL,
+  segmentosDaCarreira,
+  TRAJETORIA,
+  type Passagem,
+} from "./career"
 
 /* Um instante fixo para TODO este arquivo. As duas funcoes leem o relogio, e
    sem fixa-lo cada assercao seria sobre o dia em que o teste rodou. */
@@ -96,5 +104,80 @@ describe("EMPRESA_ATUAL", () => {
      data ilegivel ali faria todas mostrarem NaN sem erro nenhum. */
   test("a data de inicio e legivel", () => {
     expect(Number.isNaN(new Date(EMPRESA_ATUAL.inicio).getTime())).toBe(false)
+  })
+})
+
+describe("segmentosDaCarreira", () => {
+  const passagem = (empresa: string, de: number): Passagem => ({ empresa, de })
+
+  /*
+    Particoes por tipo de trajetoria. A de uma passagem so importa porque e o
+    caso em que nao existe "proxima" para fechar o segmento — ele fecha no ano
+    final, e esse ramo nao e exercitado por nenhuma trajetoria maior.
+  */
+  test("uma passagem so ocupa a barra inteira", () => {
+    expect(segmentosDaCarreira(2026, [passagem("A", 2017)])).toEqual([
+      { empresa: "A", de: 2017, ate: 2026, fracao: 1 },
+    ])
+  })
+
+  test("o fim de uma passagem e o inicio da seguinte", () => {
+    expect(segmentosDaCarreira(2026, [passagem("B", 2022), passagem("A", 2018)])).toEqual([
+      { empresa: "A", de: 2018, ate: 2022, fracao: 0.5 },
+      { empresa: "B", de: 2022, ate: 2026, fracao: 0.5 },
+    ])
+  })
+
+  test("devolve do mais antigo para o mais novo", () => {
+    expect(segmentosDaCarreira().map((s) => s.empresa)).toEqual(
+      [...TRAJETORIA].reverse().map((p) => p.empresa),
+    )
+  })
+
+  /* Invariante da barra: as fracoes cobrem a largura inteira, sem sobra nem
+     falta. E o que permite desenhar com flex-grow e nenhuma conta no JSX. */
+  test("as fracoes somam um", () => {
+    fc.assert(
+      fc.property(
+        fc.uniqueArray(fc.integer({ min: 1990, max: 2025 }), { minLength: 1, maxLength: 12 }),
+        (anos) => {
+          const trajetoria = [...anos].sort((a, b) => b - a).map((de, i) => passagem(`E${i}`, de))
+          const soma = segmentosDaCarreira(2026, trajetoria).reduce((t, s) => t + s.fracao, 0)
+          expect(soma).toBeCloseTo(1, 10)
+        },
+      ),
+    )
+  })
+
+  test("a TRAJETORIA real comeca no inicio da carreira", () => {
+    expect(segmentosDaCarreira()[0].de).toBe(CARREIRA_INICIO)
+  })
+
+  /* A regressao que o `anoFracionarioAtual` conserta: a passagem atual comecou
+     no ano corrente, entao com o ano cheio ela media zero — e era justamente a
+     unica pintada em ambar na barra. */
+  test("a passagem atual tem largura visivel", () => {
+    expect(segmentosDaCarreira().at(-1)?.fracao).toBeGreaterThan(0)
+  })
+
+  test("a TRAJETORIA real termina na empresa atual", () => {
+    const ultimo = segmentosDaCarreira().at(-1)
+    expect(ultimo?.empresa).toBe(EMPRESA_ATUAL.nome)
+  })
+
+  /* Fronteira do ano final: um ano depois do inicio e o menor valido; o
+     proprio ano de inicio e o primeiro invalido, porque a barra teria largura
+     zero e a fracao sairia como divisao por zero. */
+  test("um ano de carreira e a menor barra valida", () => {
+    expect(segmentosDaCarreira(2018, [passagem("A", 2017)])[0].fracao).toBe(1)
+  })
+
+  test.each([
+    ["trajetoria vazia", 2026, []],
+    ["fora de ordem", 2026, [passagem("A", 2018), passagem("B", 2022)]],
+    ["ano final igual ao inicio", 2017, [passagem("A", 2017)]],
+    ["ano final antes do inicio", 2016, [passagem("A", 2017)]],
+  ])("rejeita %s", (_nome, ate, trajetoria) => {
+    expect(() => segmentosDaCarreira(ate, trajetoria)).toThrow(RangeError)
   })
 })
