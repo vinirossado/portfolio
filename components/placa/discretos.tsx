@@ -107,7 +107,11 @@ function Diodo() {
   )
 }
 
-const FORMAS = {
+/** Exportado para `extensao.tsx` desenhar os mesmos corpos na placa que sobra.
+    Dois conjuntos de formas para o mesmo designador seria o tipo de divergencia
+    que ninguem percebe ate as duas metades da placa parecerem de fabricantes
+    diferentes. */
+export const FORMAS = {
   R: Resistor,
   C: Capacitor,
   L: Indutor,

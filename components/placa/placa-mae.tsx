@@ -5,6 +5,7 @@ import type { DadosDaPlaca } from "@/components/placa/corpos"
 import Discretos from "@/components/placa/discretos"
 import Ornamentos from "@/components/placa/ornamentos"
 import Pinagem from "@/components/placa/pinagem"
+import Extensao from "@/components/placa/extensao"
 import Substrato from "@/components/placa/substrato"
 import Trilhas from "@/components/placa/trilhas"
 import { PECAS, type Secao } from "@/lib/placa"
@@ -33,19 +34,35 @@ import { PECAS, type Secao } from "@/lib/placa"
  */
 export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAbrir: (secao: Secao) => void }) {
   return (
+    /*
+      A PLACA FISICA: ocupa a largura disponivel e a altura que a area de pecas
+      define. Ela que carrega a borda, o canto arredondado e a sombra — nao o
+      SVG do substrato —, para que o corte do `slice` da extensao nunca apareca
+      como aresta dura.
+    */
     <div
-      className="relative aspect-[34/19] w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] rounded-[0.8cqw] shadow-[0_2cqw_6cqw_-1.5cqw_rgba(2,6,23,0.55)]"
-      style={{ containerType: "inline-size" }}
+      className="relative h-full w-full overflow-hidden rounded-[0.9vmin] border border-areia-200 shadow-[0_2vmin_6vmin_-1.5vmin_rgba(2,6,23,0.55)] dark:border-navy-700"
     >
-      {/* A ordem e a da fabricacao: fibra, cobre, dissipador, componente. */}
-      <Substrato />
-      <Trilhas />
-      <Ornamentos />
-      <Discretos />
-      <Pinagem />
-      {PECAS.map((peca) => (
-        <Parte key={peca.id} peca={peca} dados={dados} aoAbrir={aoAbrir} />
-      ))}
+      <Extensao />
+
+      {/* O anel de massa rente ao corte, agora na borda da placa fisica. */}
+      <div className="pointer-events-none absolute inset-[0.5vmin] rounded-[0.6vmin] border border-amber-600/30 dark:border-amber-300/25" />
+
+      {/* A AREA DE PECAS: 34x19, centralizada, com a altura inteira da placa.
+          Tudo que tem coordenada na `GRADE` vive aqui dentro. */}
+      <div
+        className="absolute left-1/2 top-0 aspect-[34/19] h-full -translate-x-1/2"
+        style={{ containerType: "inline-size" }}
+      >
+        <Substrato />
+        <Trilhas />
+        <Ornamentos />
+        <Discretos />
+        <Pinagem />
+        {PECAS.map((peca) => (
+          <Parte key={peca.id} peca={peca} dados={dados} aoAbrir={aoAbrir} />
+        ))}
+      </div>
     </div>
   )
 }
