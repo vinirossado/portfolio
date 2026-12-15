@@ -30,7 +30,7 @@ export default function Vista({ dados }: { dados: DadosDaPlaca }) {
       {/* Desktop: a placa ocupa a janela inteira. Sem cabecalho por cima —
           a CPU ja diz de quem e o portfolio, e um titulo em cima da placa a
           empurraria para baixo da dobra, que e o que tirava a imersao. */}
-      <div className="hidden h-svh w-full items-center justify-center overflow-hidden p-[3vmin] lg:flex">
+      <div className="hidden h-svh w-full items-center justify-center overflow-hidden p-[1.2vmin] lg:flex">
         <h1 className="sr-only">{t("placaTitulo")} — Vinicius Rossado</h1>
         <PlacaMae dados={dados} aoAbrir={setSecao} />
       </div>
