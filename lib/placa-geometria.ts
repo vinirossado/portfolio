@@ -2,7 +2,10 @@ import { trilha } from "@/lib/trilha"
 import {
   BARRAMENTOS,
   GRADE,
+  AREA_DAS_PECAS,
+  GRADE_LARGA,
   MARCAS,
+  MARCAS_DA_EXTENSAO,
   ORNAMENTOS,
   PECAS,
   type Barramento,
@@ -24,7 +27,7 @@ const finito = (n: number) => Number.isFinite(n)
  * arquivo tivesse uma responsabilidade so.
  */
 
-export { BARRAMENTOS, GRADE, MARCAS, ORNAMENTOS, PECAS }
+export { AREA_DAS_PECAS, BARRAMENTOS, GRADE, GRADE_LARGA, MARCAS, MARCAS_DA_EXTENSAO, ORNAMENTOS, PECAS }
 
 /** Distancia entre trilhas paralelas do mesmo barramento, em unidades. */
 const PASSO_DA_FAIXA = 0.42
@@ -163,4 +166,26 @@ export function celulasLivres(
   }
 
   return livres
+}
+
+/**
+ * As celulas livres da EXTENSAO: a placa que sobra dos lados da area de pecas.
+ *
+ * Mesmo calculo de `celulasLivres`, so que sobre a grade larga e com a area
+ * das pecas inteira marcada como ocupada — o que esta dentro dela ja foi
+ * resolvido pelo censo normal, e repetir ali produziria componente discreto
+ * por cima de peca.
+ *
+ * Passo maior que o do miolo (1.3 contra 1) por um motivo que nao e estetico:
+ * cada celula vira SVG no HTML de todo visitante, inclusive de quem nunca vai
+ * ver aquela coordenada. Area esparsa pede componente esparso — o que tambem
+ * e verdade na placa de verdade.
+ */
+export function celulasDaExtensao(passo = 1.3, margem = 0.6): Ponto[] {
+  return celulasLivres([AREA_DAS_PECAS, ...MARCAS_DA_EXTENSAO], GRADE_LARGA, passo, margem).filter(
+    /* A borda da grade larga nunca aparece: o `slice` corta antes. O que
+       importa e nao nascer colado na area das pecas, e disso a margem acima ja
+       cuida. */
+    (c) => c.y > 1.2 && c.y < GRADE_LARGA.altura - 1.2,
+  )
 }

@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest"
 
-import { BARRAMENTOS, MARCAS, ORNAMENTOS, PECAS, type Peca } from "./placa"
+import { AREA_DAS_PECAS, BARRAMENTOS, GRADE_LARGA, MARCAS, ORNAMENTOS, PECAS, type Peca } from "./placa"
 import {
   ancora,
   caixa,
+  celulasDaExtensao,
   celulasLivres,
   centro,
   colisoes,
@@ -312,5 +313,49 @@ describe("celulasLivres", () => {
   /* Na PLACA real: tem de sobrar vao, senao nao ha onde imprimir nada. */
   test("a PLACA real deixa vao para serigrafia", () => {
     expect(celulasLivres().length).toBeGreaterThan(10)
+  })
+})
+
+describe("celulasDaExtensao", () => {
+  /*
+    A invariante que a camada inteira depende: nenhuma celula da extensao cai
+    dentro da area de pecas. Se cair, nasce um componente discreto por cima de
+    uma peca — e por cima, porque a extensao e desenhada no mesmo plano da
+    placa fisica, sem o censo do miolo para proteger.
+  */
+  test("nenhuma celula invade a area das pecas", () => {
+    const b = caixa(AREA_DAS_PECAS)
+    const dentro = celulasDaExtensao().filter(
+      (c) => c.x > b.x1 && c.x < b.x2 && c.y > b.y1 && c.y < b.y2,
+    )
+    expect(dentro).toEqual([])
+  })
+
+  test("toda celula cabe na grade larga", () => {
+    const fora = celulasDaExtensao().filter(
+      (c) => c.x < 0 || c.x > GRADE_LARGA.largura || c.y < 0 || c.y > GRADE_LARGA.altura,
+    )
+    expect(fora).toEqual([])
+  })
+
+  /*
+    Fronteira que custa bytes, nao pixels: cada celula vira SVG no HTML de todo
+    visitante. A primeira versao gerava 369 corpos e levava o index.html de
+    133 KB para 344 KB. Este teste e o que impede o numero de voltar a subir
+    sem alguem decidir isso.
+  */
+  test("a quantidade de celulas fica dentro do orcamento", () => {
+    expect(celulasDaExtensao().length).toBeLessThan(500)
+  })
+
+  test("passo maior devolve menos celulas", () => {
+    expect(celulasDaExtensao(2).length).toBeLessThan(celulasDaExtensao(1).length)
+  })
+
+  test.each([
+    ["passo zero", 0, 0.6],
+    ["margem negativa", 1.3, -1],
+  ])("rejeita %s", (_nome, passo, margem) => {
+    expect(() => celulasDaExtensao(passo, margem)).toThrow(RangeError)
   })
 })

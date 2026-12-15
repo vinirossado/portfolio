@@ -378,3 +378,65 @@ export const MARCAS: Marca[] = [
   { id: "rev", tipo: "texto", texto: "VR-MB · REV 2.0", x: 0.9, y: 12.1, w: 4.2, h: 0.7 },
   { id: "fp", tipo: "texto", texto: "FP_AUDIO", x: 27.6, y: 12.1, w: 2.4, h: 0.7 },
 ]
+
+/**
+ * A grade da PLACA FISICA, maior que a grade das pecas.
+ *
+ * As 12 pecas vivem num retangulo de 34x19 (`GRADE`). O substrato nao precisa
+ * parar ali: placa E-ATX de verdade tem areas grandes e esparsas, so cobre,
+ * serigrafia e componente discreto. Numa tela ultrawide — 3.6:1 contra 1.79:1
+ * da area de pecas — e isso que preenche a sobra, em vez de fundo vazio.
+ *
+ * A largura e um TETO, nao uma medida: o SVG da extensao usa
+ * `preserveAspectRatio="xMidYMid slice"`, entao ele cobre o container e corta
+ * o que sobra nas laterais. A escala vertical e `altura_px / 19` nos dois
+ * casos — e por isso que a hachura da extensao tem exatamente o mesmo tamanho
+ * da hachura sob as pecas, sem ninguem medir nada em JS.
+ *
+ * 72 e nao 100 porque o teto tem de ser o da TELA MAIS LARGA QUE EXISTE, nao
+ * um numero redondo. A mais larga em uso e 32:9 (5120x1440), que com 19 de
+ * altura mostra 3.56 x 19 = 67.6 unidades; 72 cobre isso com folga.
+ *
+ * O numero importa em bytes: cada unidade a mais da grade larga e area que
+ * recebe componente discreto, e componente discreto e SVG no HTML de todo
+ * mundo. Com 100 o `index.html` saiu de 133 KB para 344 KB — 369 corpos, a
+ * maioria em coordenada que nenhuma tela chega a mostrar. O repo ja tem esse
+ * precedente escrito em lib/github.ts: trocar peso de rede por peso de rede
+ * nao e otimizacao.
+ */
+export const GRADE_LARGA: Grade = { largura: 72, altura: 19 }
+
+/** Onde a area das pecas comeca, dentro da grade larga. */
+export const DESLOCAMENTO = (GRADE_LARGA.largura - GRADE.largura) / 2
+
+/**
+ * A area das pecas, em coordenadas da grade larga.
+ *
+ * E um ocupante como qualquer outro: serve para o calculo das celulas livres
+ * da extensao saber que o centro ja esta tomado.
+ */
+export const AREA_DAS_PECAS: Footprint = {
+  x: DESLOCAMENTO,
+  y: 0,
+  w: GRADE.largura,
+  h: GRADE.altura,
+}
+
+/**
+ * Furos e serigrafia que so existem quando ha placa sobrando.
+ *
+ * Em coordenadas da grade larga. Ficam longe do centro de proposito: perto da
+ * area das pecas eles competem com o que importa, e longe demais eles caem no
+ * corte do `slice` em tela estreita — o que e aceitavel, porque ali nao ha
+ * sobra para preencher.
+ */
+export const MARCAS_DA_EXTENSAO: Marca[] = [
+  { id: "xh1", tipo: "furo", x: 14.6, y: 3.6, w: 0.9, h: 0.9 },
+  { id: "xh2", tipo: "furo", x: 14.6, y: 14.6, w: 0.9, h: 0.9 },
+  { id: "xh3", tipo: "furo", x: 56.6, y: 3.6, w: 0.9, h: 0.9 },
+  { id: "xh4", tipo: "furo", x: 56.6, y: 14.6, w: 0.9, h: 0.9 },
+  { id: "xh5", tipo: "furo", x: 4.6, y: 9.1, w: 0.9, h: 0.9 },
+  { id: "xh6", tipo: "furo", x: 66.6, y: 9.1, w: 0.9, h: 0.9 },
+  { id: "xs1", tipo: "texto", texto: "VR-MB · E-ATX", x: 12.4, y: 9.4, w: 4.2, h: 0.7 },
+  { id: "xs2", tipo: "texto", texto: "ASSY REV 2.0", x: 54.4, y: 9.4, w: 3.6, h: 0.7 },
+]
