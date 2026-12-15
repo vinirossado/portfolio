@@ -97,9 +97,28 @@ function enxugar(repos: GithubRepository[]): RepoResumo[] {
 
 export async function getGithubData(): Promise<GithubDados> {
   try {
+    /*
+      Token quando houver, e e no CI que importa.
+
+      A API sem autenticacao permite 60 requisicoes por hora POR IP, e runner
+      do GitHub Actions sai por IP compartilhado — entao o limite nao e nosso,
+      e a chance de bater nele nao depende do que este repo faz. Aconteceu em
+      2026-12-15: o build publicou a secao com 0 repos, 0 stars e 0 forks, e
+      ninguem percebeu ate alguem olhar o site.
+
+      `GITHUB_TOKEN` existe em todo job do Actions sem configuracao nenhuma, e
+      com ele o limite vai para 1000/hora por repositorio. Localmente a
+      variavel nao existe e o comportamento continua o de antes.
+    */
+    const token = process.env.GITHUB_TOKEN
     const res = await fetch(
       `https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`,
-      { headers: { Accept: "application/vnd.github+json" } },
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+      },
     )
     if (!res.ok) return GITHUB_VAZIO
     const data = await res.json()
