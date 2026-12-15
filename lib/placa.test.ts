@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 
-import { BARRAMENTOS, ORNAMENTOS, PECAS, type Peca } from "./placa"
+import { BARRAMENTOS, MARCAS, ORNAMENTOS, PECAS, type Peca } from "./placa"
 import {
   ancora,
   caixa,
@@ -100,9 +100,18 @@ describe("a PLACA de verdade", () => {
       return x > b.x1 + FOLGA && x < b.x2 - FOLGA && y > b.y1 + FOLGA && y < b.y2 - FOLGA
     }
 
-    /* Dissipador entra no censo: ele cobre a area, entao trilha por baixo dele
-       sumiria do desenho sem sumir do codigo. */
-    const ocupantes = [...PECAS, ...ORNAMENTOS]
+    /*
+      Dissipador entra no censo porque cobre a area: trilha por baixo dele
+      sumiria do desenho sem sumir do codigo.
+
+      FURO entra por um motivo mais forte: ele atravessa a placa. Trilha
+      passando por dentro de um furo de fixacao nao e feio, e impossivel — e
+      foi exatamente o que apareceu na tela antes de os furos virarem dado.
+
+      Fiducial e serigrafia NAO entram: cruz de alinhamento e texto impresso
+      convivem com cobre embaixo numa placa de verdade.
+    */
+    const ocupantes = [...PECAS, ...ORNAMENTOS, ...MARCAS.filter((m) => m.tipo === "furo")]
 
     for (const barramento of BARRAMENTOS) {
       for (const rota of rotasDoBarramento(barramento)) {

@@ -38,28 +38,18 @@ export function formatarData(valor: string | null, idioma: string) {
   })
 }
 
-/*
-  A hachura do substrato, repetida dentro do painel.
-
-  O painel abria como uma folha branca por cima de uma placa — limpo, e sem
-  nenhum parentesco com o lugar de onde veio. A mesma hachura cruzada em
-  opacidade baixa resolve isso sem custar leitura: o olho registra a textura e
-  continua lendo o texto por cima dela.
-
-  Em CSS e nao em SVG porque aqui o conteudo e HTML; e a mesma figura que
-  `substrato.tsx` desenha, dita na outra linguagem.
-*/
-const HACHURA: CSSProperties = {
-  backgroundImage: [
-    "repeating-linear-gradient(45deg, rgb(180 83 9 / 0.045) 0 1px, transparent 1px 15px)",
-    "repeating-linear-gradient(-45deg, rgb(180 83 9 / 0.045) 0 1px, transparent 1px 15px)",
-  ].join(", "),
-}
-
-/** A folha inteira: respiro padrao e a linha de resumo em serigrafia. */
+/**
+ * A folha inteira: respiro padrao e a linha de resumo em serigrafia.
+ *
+ * SEM a hachura do substrato. Ela esteve aqui para dar parentesco com a placa,
+ * e o preco apareceu na leitura: atras de tabela e paragrafo o xadrez vira
+ * ruido sobre o texto, nao textura sob ele. O parentesco fica por conta do que
+ * nao disputa com a leitura — a serigrafia do cabecalho, a via antes de cada
+ * bloco e a regua tracejada.
+ */
 export function Folha({ resumo, children }: { resumo: string; children: ReactNode }) {
   return (
-    <div className="px-5 py-6 sm:px-8 sm:py-8" style={HACHURA}>
+    <div className="px-5 py-6 sm:px-8 sm:py-8">
       <p className="font-mono text-xs uppercase tracking-[0.22em] text-amber-700/70 dark:text-amber-200/55">
         {resumo}
       </p>

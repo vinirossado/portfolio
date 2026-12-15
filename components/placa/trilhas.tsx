@@ -55,7 +55,7 @@ export default function Trilhas() {
             key={`base-${r.id}`}
             d={r.d}
             className="stroke-amber-700/35 dark:stroke-amber-300/25"
-            strokeWidth="0.14"
+            strokeWidth="0.1"
           />
         ))}
         {rotas.map((r) => (
@@ -64,7 +64,7 @@ export default function Trilhas() {
             d={r.d}
             pathLength={PASSO_DO_PULSO}
             strokeDasharray="7 93"
-            strokeWidth="0.2"
+            strokeWidth="0.14"
             className="animate-sinal stroke-amber-600 motion-reduce:animate-none motion-reduce:opacity-0 dark:stroke-amber-200"
             style={{ animationDelay: `${atraso(r.barramento)}s` }}
           />
@@ -80,7 +80,7 @@ export default function Trilhas() {
               key={`via-${r.id}-${i}`}
               cx={p.x}
               cy={p.y}
-              r="0.17"
+              r="0.13"
               className="fill-amber-600/70 stroke-areia-100 dark:fill-amber-300/60 dark:stroke-navy-950"
               strokeWidth="0.06"
             />
@@ -103,7 +103,7 @@ export default function Trilhas() {
               ),
             )}
             className="stroke-amber-700/30 dark:stroke-amber-300/20"
-            strokeWidth="0.1"
+            strokeWidth="0.075"
           />
         ))}
       </g>

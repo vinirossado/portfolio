@@ -253,7 +253,7 @@ export default function ListaDePartes({
             {conteudo}
           </a>
         ) : (
-          <Link key={peca.id} href={peca.href ?? "/"} aria-label={rotulo} className={classe}>
+          <Link key={peca.id} href={peca.href ?? "/classico"} aria-label={rotulo} className={classe}>
             {conteudo}
           </Link>
         )

@@ -1,4 +1,4 @@
-import { GRADE } from "@/lib/placa"
+import { GRADE, MARCAS } from "@/lib/placa"
 
 /**
  * O substrato: a placa nua, antes de qualquer componente.
@@ -9,25 +9,6 @@ import { GRADE } from "@/lib/placa"
  *
  * Decorativo inteiro, entao `aria-hidden`.
  */
-
-/* Furos de fixacao onde o padrao ATX os coloca: bordas e meio. */
-const FUROS = [
-  { x: 0.5, y: 0.5 },
-  { x: 9.6, y: 0.5 },
-  { x: 33.5, y: 0.5 },
-  { x: 0.5, y: 12.4 },
-  { x: 21.1, y: 12.3 },
-  { x: 0.5, y: 18.5 },
-  { x: 21.1, y: 18.6 },
-  { x: 33.5, y: 18.5 },
-]
-
-/* Cruzes de alinhamento. Servem a maquina de montagem, nao ao olho — e e
-   justamente por serem inuteis aqui que elas fazem a placa parecer real. */
-const FIDUCIAIS = [
-  { x: 7.4, y: 12.4 },
-  { x: 29.2, y: 10.6 },
-]
 
 export default function Substrato() {
   return (
@@ -81,23 +62,34 @@ export default function Substrato() {
         strokeWidth="0.1"
       />
 
-      {FUROS.map((f) => (
-        <g key={`${f.x}-${f.y}`}>
-          <circle cx={f.x} cy={f.y} r="0.34" className="fill-amber-600/30 dark:fill-amber-300/25" />
-          <circle cx={f.x} cy={f.y} r="0.2" className="fill-areia-50 dark:fill-navy-900" />
+      {MARCAS.filter((m) => m.tipo === "furo").map((m) => (
+        <g key={m.id}>
+          <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r="0.34" className="fill-amber-600/30 dark:fill-amber-300/25" />
+          <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r="0.2" className="fill-areia-50 dark:fill-navy-900" />
         </g>
       ))}
 
-      {FIDUCIAIS.map((f) => (
-        <g key={`${f.x}-${f.y}`} className="stroke-amber-700/35 dark:stroke-amber-200/30" strokeWidth="0.08">
-          <line x1={f.x - 0.25} y1={f.y} x2={f.x + 0.25} y2={f.y} />
-          <line x1={f.x} y1={f.y - 0.25} x2={f.x} y2={f.y + 0.25} />
-        </g>
-      ))}
+      {MARCAS.filter((m) => m.tipo === "fiducial").map((m) => {
+        const cx = m.x + m.w / 2
+        const cy = m.y + m.h / 2
+        return (
+          <g key={m.id} className="stroke-amber-700/35 dark:stroke-amber-200/30" strokeWidth="0.08">
+            <line x1={cx - 0.25} y1={cy} x2={cx + 0.25} y2={cy} />
+            <line x1={cx} y1={cy - 0.25} x2={cx} y2={cy + 0.25} />
+          </g>
+        )
+      })}
 
+      {/* A serigrafia e desenhada a partir da MESMA caixa que o censo usa para
+          manter componente discreto longe dela. Antes o texto tinha coordenada
+          propria aqui e a caixa nao existia em lugar nenhum — foi assim que um
+          transistor nasceu em cima do "REV 2.0". */}
       <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
-        <text x="1" y="12.5">VR-MB · REV 2.0</text>
-        <text x="27.7" y="12.5">FP_AUDIO</text>
+        {MARCAS.filter((m) => m.tipo === "texto").map((m) => (
+          <text key={m.id} x={m.x + 0.1} y={m.y + m.h * 0.6}>
+            {m.texto}
+          </text>
+        ))}
       </g>
     </svg>
   )
