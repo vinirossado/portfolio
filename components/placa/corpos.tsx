@@ -175,6 +175,9 @@ export function CorpoRam({ t }: Corpo) {
   )
 }
 
+/** As letras que a peca estampa no lugar da miniatura que falta. */
+const TIPO: Record<string, string> = { ios: "IOS", terminal: "CLI", web: "WEB" }
+
 export function CorpoPcie({ t }: Corpo) {
   const tres = projects.slice(0, 3)
   return (
@@ -186,20 +189,44 @@ export function CorpoPcie({ t }: Corpo) {
         </Mono>
       </div>
 
-      {/* Tres placas de expansao encaixadas. O conector dourado embaixo de cada
-          uma e o que faz a forma ser reconhecivel vista de cima. */}
+      {/*
+        Tres placas de expansao encaixadas. O conector dourado embaixo de cada
+        uma e o que faz a forma ser reconhecivel vista de cima.
+
+        A miniatura entra quando existe: quatro dos dez projetos tem imagem de
+        verdade e os outros apontam para `/placeholder.svg`. Seis quadrados
+        brancos iguais nao diriam que o projeto e assim, diriam que falta
+        imagem — entao no lugar dela vai a marcacao do tipo, que e o que uma
+        peca sem estampa de fabricante teria.
+      */}
       <div className="flex min-h-0 flex-1 flex-col gap-[0.3cqw]">
         {tres.map((p) => (
           <div
             key={p.id}
-            className="relative flex flex-1 flex-col justify-center gap-[0.35cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/70 px-[0.7cqw] dark:border-amber-200/25 dark:bg-navy-800/70"
+            className="relative flex flex-1 items-center gap-[0.55cqw] rounded-[0.2cqw] border border-amber-700/35 bg-areia-50/80 px-[0.5cqw] dark:border-amber-200/25 dark:bg-navy-800/80"
           >
-            <span className="truncate text-[0.95cqw] font-medium leading-none text-slate-800 dark:text-slate-100">
-              {t(p.titleKey)}
+            {p.image.startsWith("/placeholder") ? (
+              <span className="flex h-[1.9cqw] w-[1.9cqw] shrink-0 items-center justify-center rounded-[0.1cqw] border border-amber-700/25 bg-amber-500/10 font-mono text-[0.52cqw] tracking-wider text-amber-800/70 dark:border-amber-200/15 dark:bg-amber-300/10 dark:text-amber-200/60">
+                {TIPO[p.kind]}
+              </span>
+            ) : (
+              <img
+                src={p.image}
+                alt=""
+                loading="lazy"
+                className="h-[1.9cqw] w-[1.9cqw] shrink-0 rounded-[0.1cqw] border border-amber-700/20 object-cover dark:border-amber-200/15"
+              />
+            )}
+
+            <span className="flex min-w-0 flex-col gap-[0.18cqw]">
+              <span className="truncate text-[1.05cqw] font-semibold leading-none text-slate-800 dark:text-white">
+                {t(p.titleKey)}
+              </span>
+              <span className="truncate font-mono text-[0.62cqw] uppercase leading-none tracking-wide text-amber-700/75 dark:text-amber-200/60">
+                {p.tags.slice(0, 4).join(" · ")}
+              </span>
             </span>
-            <span className="truncate font-mono text-[0.64cqw] uppercase leading-none tracking-wide text-amber-700/75 dark:text-amber-200/60">
-              {p.tags.slice(0, 4).join(" · ")}
-            </span>
+
             <div
               className="absolute inset-x-[1.2cqw] bottom-0 h-[0.22cqw] text-amber-600/70 dark:text-amber-300/60"
               style={DENTES}

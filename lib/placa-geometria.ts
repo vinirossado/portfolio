@@ -2,6 +2,7 @@ import { trilha } from "@/lib/trilha"
 import {
   BARRAMENTOS,
   GRADE,
+  MARCAS,
   ORNAMENTOS,
   PECAS,
   type Barramento,
@@ -23,7 +24,7 @@ const finito = (n: number) => Number.isFinite(n)
  * arquivo tivesse uma responsabilidade so.
  */
 
-export { BARRAMENTOS, GRADE, ORNAMENTOS, PECAS }
+export { BARRAMENTOS, GRADE, MARCAS, ORNAMENTOS, PECAS }
 
 /** Distancia entre trilhas paralelas do mesmo barramento, em unidades. */
 const PASSO_DA_FAIXA = 0.42
@@ -137,7 +138,7 @@ export function rotasDoBarramento(b: Barramento, pecas: Peca[] = PECAS, chanfro 
  * peca parece legenda dela, e nao marcacao do substrato.
  */
 export function celulasLivres(
-  ocupantes: Footprint[] = [...PECAS, ...ORNAMENTOS],
+  ocupantes: Footprint[] = [...PECAS, ...ORNAMENTOS, ...MARCAS],
   grade: Grade = GRADE,
   passo = 1,
   margem = 0.45,

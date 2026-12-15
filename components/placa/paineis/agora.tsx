@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { Bloco, Folha, formatarData } from "@/components/placa/paineis/base"
 import type { ApplePlaylist } from "@/lib/apple-music"
+import { livrosDoPortfolio } from "@/lib/livros"
 import type { MediumPost } from "@/lib/medium"
 
 /**
@@ -77,6 +78,9 @@ export default function PainelAgora({
 }) {
   const { language, t } = useLanguage()
   const [destaque, ...resto] = posts
+  /* Vazia ate alguem escrever uma linha em `ESTANTE`, em lib/livros.ts — e o
+     bloco inteiro some, em vez de abrir um vao com titulo e nada embaixo. */
+  const livros = livrosDoPortfolio()
 
   return (
     <Folha resumo={`${t("nowSubtitle")} · ${t("nowUpdated")}`}>
@@ -130,6 +134,34 @@ export default function PainelAgora({
             <p className="text-sm text-slate-600 dark:text-slate-300">{t("writingFallback")}</p>
           )}
         </Bloco>
+
+        {livros.length > 0 ? (
+          <Bloco titulo={t("placaLivros")} meta={`${livros.length}`}>
+            <ul className="divide-y divide-slate-200/70 dark:divide-navy-800">
+              {livros.map((livro) => (
+                <li key={livro.id} className="flex items-baseline gap-3 py-1.5">
+                  {/* O estado vem antes do titulo: numa estante o que muda a
+                      leitura e "li" ou "estou lendo", nao a ordem alfabetica. */}
+                  <span
+                    className={`w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                      livro.estado === "lido"
+                        ? "text-amber-700 dark:text-amber-300"
+                        : "text-slate-400 dark:text-slate-500"
+                    }`}
+                  >
+                    {t(livro.estado === "lido" ? "placaLivroLido" : "placaLivroLendo")}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-slate-700 dark:text-slate-200">
+                    {livro.titulo}
+                  </span>
+                  <span className="min-w-0 max-w-[38%] shrink truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    {livro.autor ?? ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Bloco>
+        ) : null}
 
         {playlist ? (
           <Bloco titulo={t("listening")} meta={`${playlist.totalFaixas} ${t("tracks")}`}>

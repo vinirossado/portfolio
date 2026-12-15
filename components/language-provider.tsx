@@ -451,6 +451,9 @@ const translations = {
     placaVerPlaca: "Ver como placa-mãe",
     placaPassagens: "empresas",
     placaTrajetoria: "Trajetória",
+    placaLivros: "Livros",
+    placaLivroLido: "lido",
+    placaLivroLendo: "lendo",
     placaTerminal: "Terminal",
   },
   en: {
@@ -883,6 +886,9 @@ const translations = {
     placaVerPlaca: "View it as a motherboard",
     placaPassagens: "companies",
     placaTrajetoria: "Career",
+    placaLivros: "Books",
+    placaLivroLido: "read",
+    placaLivroLendo: "reading",
     placaTerminal: "Terminal",
   },
   ru: {
@@ -1312,6 +1318,9 @@ const translations = {
     placaVerPlaca: "Посмотреть как материнскую плату",
     placaPassagens: "компаний",
     placaTrajetoria: "Карьера",
+    placaLivros: "Книги",
+    placaLivroLido: "прочитано",
+    placaLivroLendo: "читаю",
     placaTerminal: "Терминал",
   },
   et: {
@@ -1745,6 +1754,9 @@ const translations = {
     placaVerPlaca: "Vaata emaplaadina",
     placaPassagens: "ettevõtet",
     placaTrajetoria: "Karjäär",
+    placaLivros: "Raamatud",
+    placaLivroLido: "loetud",
+    placaLivroLendo: "loen",
     placaTerminal: "Terminal",
   },
 };

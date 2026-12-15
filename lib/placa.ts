@@ -127,7 +127,7 @@ export const PECAS: Peca[] = [
     */
     x: 1,
     y: 13.2,
-    w: 11.4,
+    w: 12.4,
     h: 5.0,
   },
   {
@@ -149,9 +149,9 @@ export const PECAS: Peca[] = [
       nao da CPU porque a CPU e o centro da metafora: encolher o socket para
       abrir espaco custa mais do que a stack de um projeto truncar um item.
     */
-    x: 13.2,
+    x: 14.2,
     y: 13.2,
-    w: 7.6,
+    w: 6.8,
     h: 5.0,
   },
   {
@@ -243,7 +243,7 @@ export const PECAS: Peca[] = [
     papel: "jumper",
     silk: "J_CLASSIC",
     rotuloKey: "placaClassico",
-    href: "/",
+    href: "/classico",
     x: 21.6,
     y: 16.4,
     w: 5.2,
@@ -314,4 +314,67 @@ export const ORNAMENTOS: Ornamento[] = [
      (6.55, 8.4), e em 6.0 o dissipador comia essa quina. Foi o censo de
      trilha que apontou, com a coordenada exata. */
   { id: "dissipador-pch", x: 6.7, y: 5.9, w: 2.0, h: 1.9, silk: "PCH" },
+]
+
+/**
+ * O que esta impresso ou furado no substrato: furos de fixacao, cruzes de
+ * alinhamento e serigrafia fixa.
+ *
+ * Isto era desenho solto dentro de `substrato.tsx`, e por isso NADA sabia que
+ * aquele espaco estava ocupado. Dois defeitos sairam disso ao mesmo tempo: um
+ * transistor nasceu em cima do "VR-MB · REV 2.0", porque `celulasLivres` so
+ * conhecia pecas; e uma trilha passou por dentro de um furo de fixacao, que em
+ * placa de verdade e impossivel — o furo atravessa a placa.
+ *
+ * Como dado, os tres entram no censo junto com o resto. `w`/`h` sao a caixa
+ * que a marca ocupa; para furo e fiducial o centro e `x + w/2`.
+ */
+export type Marca = Footprint & {
+  id: string
+  tipo: "furo" | "fiducial" | "texto"
+  /** So para `texto`: o que vai impresso. */
+  texto?: string
+}
+
+const furo = (id: string, cx: number, cy: number): Marca => ({
+  id,
+  tipo: "furo",
+  x: cx - 0.45,
+  y: cy - 0.45,
+  w: 0.9,
+  h: 0.9,
+})
+
+const fiducial = (id: string, cx: number, cy: number): Marca => ({
+  id,
+  tipo: "fiducial",
+  x: cx - 0.3,
+  y: cy - 0.3,
+  w: 0.6,
+  h: 0.6,
+})
+
+export const MARCAS: Marca[] = [
+  /* Furos onde o padrao ATX os coloca: bordas e meio. */
+  furo("h1", 0.5, 0.5),
+  furo("h2", 9.6, 0.5),
+  furo("h3", 33.5, 0.5),
+  furo("h4", 0.5, 12.4),
+  /* Era (21.1, 12.3), e o CLK passava por dentro dele — o censo apontou com a
+     coordenada exata, (20.71, 12.00). Subiu para o corredor de 1.6 entre a CPU
+     e a RAM, onde nenhuma trilha corre. */
+  furo("h5", 20.8, 10.2),
+  furo("h6", 0.5, 18.5),
+  furo("h7", 21.1, 18.6),
+  furo("h8", 33.5, 18.5),
+
+  /* Cruzes de alinhamento: servem a maquina de montagem, nao ao olho — e e
+     justamente por serem inuteis aqui que fazem a placa parecer real. */
+  fiducial("f1", 7.4, 12.4),
+  fiducial("f2", 29.2, 10.6),
+
+  /* Serigrafia fixa. A caixa e a do TEXTO, nao do ponto de ancoragem: largura
+     medida em ~0.26 unidades por caractere no corpo de 0.42. */
+  { id: "rev", tipo: "texto", texto: "VR-MB · REV 2.0", x: 0.9, y: 12.1, w: 4.2, h: 0.7 },
+  { id: "fp", tipo: "texto", texto: "FP_AUDIO", x: 27.6, y: 12.1, w: 2.4, h: 0.7 },
 ]

@@ -82,7 +82,7 @@ export default function Footer() {
           {/* A segunda vista do portfolio (/placa). Entra pelo rodape, e nao
               pelo topo, porque e uma alternativa e nao a porta de entrada. */}
           <Link
-            href="/placa"
+            href="/"
             className="inline-flex items-center gap-1.5 text-slate-600 hover:text-amber-700 dark:text-slate-300 dark:hover:text-amber-200 transition-colors"
           >
             <Cpu size={14} />
