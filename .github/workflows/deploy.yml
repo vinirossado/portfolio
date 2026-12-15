@@ -75,9 +75,14 @@ jobs:
       #
       #   gh variable set APPLE_MUSIC_PLAYLIST --repo vinirossado/portfolio \
       #     --body 'https://music.apple.com/dk/playlist/lets-work/pl.u-b3b8Vd4cKN3Vl7J'
+      # `GITHUB_TOKEN` e o token efemero que todo job do Actions ganha de
+      # graca. Sem ele a chamada a api.github.com sai sem autenticacao e cai
+      # no limite de 60 req/hora POR IP — e runner e IP compartilhado, entao o
+      # limite nem e nosso. Com ele, 1000/hora por repositorio.
       - run: npm run build
         env:
           APPLE_MUSIC_PLAYLIST: ${{ vars.APPLE_MUSIC_PLAYLIST }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # ---------------------------------------------------------------------
       # Portao de qualidade antes de publicar.
@@ -113,6 +118,34 @@ jobs:
             echo "::error::Nenhum post do Medium no build. O feed provavelmente" \
                  "falhou (getMediumPosts devolveu []). Deploy abortado para nao" \
                  "publicar o site sem a secao Writing."
+            exit 1
+          fi
+
+      # ---------------------------------------------------------------------
+      # Portao do GitHub, pelo mesmo raciocinio do portao do Medium.
+      #
+      # `getGithubData()` tem `catch { return GITHUB_VAZIO }` — de proposito,
+      # para que uma falha de rede nunca quebre o build. Com um cron diario
+      # isso vira risco: em 2026-12-15 a chamada caiu no limite de taxa, o
+      # build passou, e a secao foi para producao dizendo 0 repos, 0 stars e
+      # 0 forks. Nenhum passo reprovou, porque nao havia passo.
+      #
+      # O site que ja esta no ar com numeros certos e melhor do que o mesmo
+      # site com zeros.
+      # ---------------------------------------------------------------------
+      - name: Verify GitHub stats made it into the build
+        run: |
+          # Em out/index.html e nao out/classico.html, ao contrario dos
+          # outros dois portoes: o numero de repositorios e renderizado como
+          # "55 repos" na peca VRM_PWM da placa, que e a raiz. No classico ele
+          # aparece em outro formato, dentro de um card de estatistica.
+          repos=$(grep -oE '[0-9]+ repos' out/index.html | head -1 | grep -oE '^[0-9]+')
+          echo "Repositorios embutidos no HTML: ${repos:-nenhum}"
+          if [ -z "$repos" ] || [ "$repos" -eq 0 ]; then
+            echo "::error::A secao do GitHub saiu vazia (getGithubData devolveu" \
+                 "GITHUB_VAZIO). Provavel limite de taxa da api.github.com, ou" \
+                 "token ausente no passo de build. Deploy abortado para nao" \
+                 "publicar o site com zeros."
             exit 1
           fi
 
