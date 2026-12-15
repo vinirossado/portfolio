@@ -6,15 +6,17 @@ Web Apps recebe `out/` por `action: upload` — **ele nao guarda versao
 anterior**, entao nao existe "voltar" no portal da Azure. O rollback acontece
 no git, e o CI republica.
 
-## A âncora
+## As âncoras
 
 ```
-producao-antes-da-placa  →  dd964d0
+producao-antes-da-placa       →  dd964d0   (antes de a placa existir)
+producao-antes-da-placa-raiz  →  9399d3b   (placa em /placa, home classica em /)
 ```
 
-Tag anotada no commit que estava em producao em 2026-12-15, antes da vista de
-placa-mae (`/placa`). O build que estava no ar foi feito em
-`2026-12-14T22:37:54Z` pelo cron.
+Duas, porque houve dois saltos. A primeira e o site sem placa nenhuma. A
+segunda e o estado em que a placa existia em `/placa` e a raiz ainda era o
+portfolio classico — e provavelmente e para ela que voce quer voltar, se o que
+incomodar for a troca da porta de entrada e nao a placa em si.
 
 A tag existe no `origin`. O codigo novo tambem: a branch `feat/placa-mae`
 continua publicada e **nao deve ser apagada** — e dela que a vista de placa
@@ -52,23 +54,42 @@ Devolve `commit`, `builtAt` e `trigger`. E o selo que `scripts/gravar-build-info
 escreve no fim de todo build — se o `commit` ali nao for o que voce espera, o
 deploy nao aconteceu ou aconteceu a partir de outro ponto.
 
-## O que o rollback NAO desfaz
+## Os endereços, depois de 2026-12-15
 
-A vista de placa e uma rota NOVA (`/placa`). O portfolio classico em `/`
-continua sendo o mesmo site, com duas adicoes visiveis: o botao fixo no canto
-superior esquerdo e o link no rodape, ambos apontando para `/placa`.
+```
+/           a placa          (era o portfolio classico)
+/classico   o portfolio classico, completo
+/placa      a placa, mesmo componente da raiz
+```
 
-Ou seja: reverter devolve exatamente o site anterior, e o unico conteudo que
-some e a placa. Nenhuma secao do portfolio classico foi removida por este
-trabalho.
+`/placa` continua existindo porque foi publicado e esta em links que ja sairam
+daqui. Com `output: 'export'` nao ha redirecionamento de servidor, entao a
+rota fica apontando para o mesmo componente.
 
-## Rollback parcial: tirar so a porta de entrada
+Nenhuma secao do portfolio classico foi removida em nenhum momento. O que
+mudou foi o endereco dele.
 
-Se a placa for o problema mas voce nao quiser mexer no resto, da para deixar a
-rota publicada e sem link para ela — some do caminho de todo mundo e continua
-acessivel por URL direta:
+## Rollback parcial: devolver a porta de entrada sem perder a placa
 
-- `app/page.tsx`: remova `<IrParaPlaca />`
-- `components/footer.tsx`: remova o `<Link href="/placa">`
+Se o problema for so a raiz ter virado a placa:
 
-E uma mudanca de dois arquivos, e nao exige reverter nada.
+```bash
+git revert -m 1 <sha-do-merge-da-troca-de-rota>
+```
+
+Ou, a mao, trocando as duas rotas de volta: `app/classico/page.tsx` volta a
+ser `app/page.tsx`, e `app/page.tsx` volta a ser so o alias de `/placa`.
+
+Atencao a um efeito colateral desta troca: os dois portoes de qualidade do
+CI (posts do Medium e playlist) conferem `out/classico.html`, porque e la que
+as secoes sao RENDERIZADAS. Se o classico voltar a ser a raiz, os dois voltam
+a apontar para `out/index.html` — senao eles passam a verificar um arquivo que
+nao existe, e o deploy para.
+
+## Rollback parcial: tirar so a placa, mantendo o resto
+
+Deixar a rota publicada e sem link para ela — some do caminho de quem nao
+procura e continua acessivel por URL direta:
+
+- `app/classico/page.tsx`: remova `<IrParaPlaca />`
+- `components/footer.tsx`: remova o `<Link href="/">` que aponta para a placa

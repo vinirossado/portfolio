@@ -94,9 +94,19 @@ jobs:
       # NAO faz deploy. O site que ja esta no ar continua, que e melhor do que
       # substitui-lo por um incompleto.
       # ---------------------------------------------------------------------
+      # Em out/classico.html e nao out/index.html desde 2026-12-15: a raiz
+      # passou a ser a vista de placa, e nela a secao "Writing" so existe
+      # dentro de um painel que abre no clique — nao esta no HTML.
+      #
+      # O arquivo errado nao faria o portao FALHAR, o que seria menos grave:
+      # ele PASSARIA, porque o payload do React Server Components embutido na
+      # pagina carrega os posts em serializacao e casa com o grep. Medido: 5
+      # ocorrencias na raiz vindas do payload, contra 5 em classico.html
+      # vindas de links renderizados. Um portao que passa por um motivo que
+      # nao e o que ele afirma verificar e pior do que portao nenhum.
       - name: Verify Medium posts made it into the build
         run: |
-          count=$(grep -o 'medium\.com/@viniciusrossado/[a-z0-9-]*' out/index.html \
+          count=$(grep -o 'medium\.com/@viniciusrossado/[a-z0-9-]*' out/classico.html \
             | sort -u | wc -l | tr -d ' ')
           echo "Posts do Medium embutidos no HTML: $count"
           if [ "$count" -eq 0 ]; then
@@ -182,7 +192,10 @@ jobs:
           # embed.music.apple.com aqui: o iframe do player so e criado no
           # clique, entao essa string mora no chunk JS e nunca no index.html —
           # medido, 0 ocorrencias. Um gate que sempre avisa nao e um gate.
-          count=$(grep -oE 'music\.apple\.com/[a-z]{2}/playlist/' out/index.html \
+          # out/classico.html pelo mesmo motivo do portao do Medium acima.
+          # Medido na troca: 4 ocorrencias em classico.html contra 1 na raiz,
+          # e a unica da raiz vem do payload do RSC.
+          count=$(grep -oE 'music\.apple\.com/[a-z]{2}/playlist/' out/classico.html \
             | wc -l | tr -d ' ')
           echo "Links para a playlist no HTML: $count"
           if [ "$count" -eq 0 ]; then
