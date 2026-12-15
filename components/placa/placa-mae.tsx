@@ -41,7 +41,21 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
       como aresta dura.
     */
     <div
-      className="relative h-full w-full overflow-hidden rounded-[0.9vmin] border border-areia-200 shadow-[0_2vmin_6vmin_-1.5vmin_rgba(2,6,23,0.55)] dark:border-navy-700"
+      /*
+        A largura tem TETO, e e ele que devolve a forma.
+
+        Sem teto a placa ia ate a borda da tela em qualquer largura: deixava de
+        ser um objeto pousado numa bancada e virava textura de parede, com a
+        borda arredondada rente ao limite do navegador e nenhuma superficie em
+        volta. O canto arredondado e a sombra so significam alguma coisa se
+        houver algo em volta deles.
+
+        2.4 e a proporcao maxima da placa fisica. Em 16:9 ela ainda quase
+        preenche — min() escolhe os 100% —, mas a folga do container garante
+        superficie dos dois lados. Em 32:9 o teto manda: a placa para em
+        `altura x 2.4` e sobra bancada, que e o enquadramento.
+      */
+      className="relative h-full w-[min(100%,calc((100svh_-_6vmin)*2.4))] overflow-hidden rounded-[0.9vmin] border border-areia-200 shadow-[0_2vmin_6vmin_-1.5vmin_rgba(2,6,23,0.55)] dark:border-navy-700"
     >
       <Extensao />
 

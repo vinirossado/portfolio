@@ -431,12 +431,22 @@ export const AREA_DAS_PECAS: Footprint = {
  * sobra para preencher.
  */
 export const MARCAS_DA_EXTENSAO: Marca[] = [
-  { id: "xh1", tipo: "furo", x: 14.6, y: 3.6, w: 0.9, h: 0.9 },
-  { id: "xh2", tipo: "furo", x: 14.6, y: 14.6, w: 0.9, h: 0.9 },
-  { id: "xh3", tipo: "furo", x: 56.6, y: 3.6, w: 0.9, h: 0.9 },
-  { id: "xh4", tipo: "furo", x: 56.6, y: 14.6, w: 0.9, h: 0.9 },
-  { id: "xh5", tipo: "furo", x: 4.6, y: 9.1, w: 0.9, h: 0.9 },
-  { id: "xh6", tipo: "furo", x: 66.6, y: 9.1, w: 0.9, h: 0.9 },
-  { id: "xs1", tipo: "texto", texto: "VR-MB · E-ATX", x: 12.4, y: 9.4, w: 4.2, h: 0.7 },
-  { id: "xs2", tipo: "texto", texto: "ASSY REV 2.0", x: 54.4, y: 9.4, w: 3.6, h: 0.7 },
+  { id: "xh1", tipo: "furo", x: 15.1, y: 2.6, w: 0.9, h: 0.9 },
+  { id: "xh2", tipo: "furo", x: 15.1, y: 15.6, w: 0.9, h: 0.9 },
+  { id: "xh3", tipo: "furo", x: 56.1, y: 2.6, w: 0.9, h: 0.9 },
+  { id: "xh4", tipo: "furo", x: 56.1, y: 15.6, w: 0.9, h: 0.9 },
+  { id: "xh5", tipo: "furo", x: 16.1, y: 9.1, w: 0.9, h: 0.9 },
+  { id: "xh6", tipo: "furo", x: 55.1, y: 9.1, w: 0.9, h: 0.9 },
+  /*
+    Sem serigrafia aqui, e isto e decisao e nao esquecimento.
+
+    A faixa visivel da extensao depende da largura da TELA — o `slice` corta o
+    que sobra —, entao qualquer texto tem uma largura de janela em que ele
+    aparece pela metade. Foi o que aconteceu: "ASSY REV 2.0" saiu cortado no
+    meio da palavra em 1440px. Nao ha posicao que resolva, so larguras em que
+    o defeito nao aparece.
+
+    Furo e componente discreto nao tem esse problema: sao pequenos, e um deles
+    cortado pela borda e exatamente o que a borda de uma placa faz.
+  */
 ]

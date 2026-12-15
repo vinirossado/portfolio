@@ -90,14 +90,6 @@ export default function Extensao() {
         </g>
       ))}
 
-      <g className="fill-amber-800/45 font-mono dark:fill-amber-200/35" style={{ fontSize: "0.42px" }}>
-        {MARCAS_DA_EXTENSAO.filter((m) => m.tipo === "texto").map((m) => (
-          <text key={m.id} x={m.x} y={m.y + m.h * 0.6}>
-            {m.texto}
-          </text>
-        ))}
-      </g>
-
       {DISCRETOS.map((d) => {
         const Forma = FORMAS[d.tipo]
         const giro = d.horizontal || d.tipo === "C" ? 0 : 90
