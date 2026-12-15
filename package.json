@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "verificar-snippets": "node scripts/verificar-snippets.mjs"
+    "verificar-snippets": "node scripts/verificar-snippets.mjs",
+    "livros": "node scripts/exportar-livros.mjs && node scripts/listar-livros.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.26",

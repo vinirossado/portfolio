@@ -1,0 +1,86 @@
+{
+  "_comentario": "Gerado por scripts/exportar-livros.mjs a partir do Apple Books local. Nao edite a mao: o julgamento de lido/publicado mora em lib/livros.ts.",
+  "exportadoEm": "2026-12-15",
+  "livros": [
+    {
+      "id": "the-myth-of-sisyphus-by-albert-camus-book-analys",
+      "titulo": "The Myth of Sisyphus by Albert Camus (Book Analysis)",
+      "autor": "Bright Summaries",
+      "progresso": 0.95,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-08-31"
+    },
+    {
+      "id": "roadside-picnic",
+      "titulo": "Roadside Picnic",
+      "autor": "Boris Arkady & Strugatsky",
+      "progresso": 0.57,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-08-31"
+    },
+    {
+      "id": "sobre-a-brevidade-da-vida",
+      "titulo": "Sobre a Brevidade da Vida",
+      "autor": "Sêneca",
+      "progresso": 0.03,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-24"
+    },
+    {
+      "id": "the-midnight-library",
+      "titulo": "The Midnight Library",
+      "autor": "Matt Haig",
+      "progresso": 0.37,
+      "finalizadoNoApp": true,
+      "abertoEm": "2026-04-24"
+    },
+    {
+      "id": "the-emotion-code",
+      "titulo": "The Emotion Code",
+      "autor": "Dr Bradley Nelson",
+      "progresso": 0.05,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-23"
+    },
+    {
+      "id": "short-stories-in-russian-for-beginners-read-for-",
+      "titulo": "Short Stories in Russian for Beginners: Read for Pleasure at Your Level, Expand Your Vocabulary and Learn Russian the Fun Way!",
+      "autor": "Olly Richards",
+      "progresso": 0.06,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-23"
+    },
+    {
+      "id": "enablingmicroservicesuccess",
+      "titulo": "enablingmicroservicesuccess",
+      "autor": "Sarah Wells",
+      "progresso": 0.12,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-23"
+    },
+    {
+      "id": "designingdistributedsystems",
+      "titulo": "designingdistributedsystems",
+      "autor": "Brendan Burns",
+      "progresso": 0.02,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-23"
+    },
+    {
+      "id": "buildingevent-drivenmicroservices",
+      "titulo": "buildingevent-drivenmicroservices",
+      "autor": "Adam Bellemare",
+      "progresso": 0.02,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-04-23"
+    },
+    {
+      "id": "half-blood-dragon",
+      "titulo": "Half-Blood Dragon",
+      "autor": "K.N. Lee",
+      "progresso": 0.02,
+      "finalizadoNoApp": false,
+      "abertoEm": "2026-01-04"
+    }
+  ]
+}
