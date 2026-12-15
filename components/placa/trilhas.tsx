@@ -27,11 +27,11 @@ import { atraso, chanfrar, paraPath, pontosDoPath, serpentina } from "@/lib/tril
   alongada de proposito ate empatar o tempo de voo com a mais longa do grupo.
 */
 const FEIXES = [
-  { y: 9.1, de: 6.3, ate: 10.5, voltas: 6 },
-  { y: 9.6, de: 6.3, ate: 10.5, voltas: 6 },
-  { y: 10.1, de: 6.3, ate: 10.5, voltas: 6 },
-  { y: 11.4, de: 6.3, ate: 10.5, voltas: 5 },
-  { y: 11.9, de: 6.3, ate: 10.5, voltas: 5 },
+  { y: 9.1, de: 6.4, ate: 12.3, voltas: 6 },
+  { y: 9.6, de: 6.4, ate: 12.3, voltas: 6 },
+  { y: 10.1, de: 6.4, ate: 12.3, voltas: 6 },
+  { y: 11.4, de: 6.4, ate: 12.3, voltas: 5 },
+  { y: 11.9, de: 6.4, ate: 12.3, voltas: 5 },
 ]
 
 /** O pulso leva o mesmo tempo em toda trilha porque `pathLength` normaliza. */

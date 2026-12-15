@@ -95,7 +95,7 @@ export const PECAS: Peca[] = [
     silk: "U1 · VR-2017",
     rotuloKey: "about",
     secao: "about",
-    x: 11,
+    x: 12.5,
     y: 4.2,
     w: 9,
     h: 8.4,
@@ -106,7 +106,7 @@ export const PECAS: Peca[] = [
     silk: "DIMM_A1–A4",
     rotuloKey: "skills",
     secao: "skills",
-    x: 21.6,
+    x: 23.0,
     y: 3.0,
     w: 5.6,
     h: 9.6,
@@ -127,7 +127,7 @@ export const PECAS: Peca[] = [
     */
     x: 1,
     y: 13.2,
-    w: 12.4,
+    w: 12.0,
     h: 5.0,
   },
   {
@@ -149,9 +149,9 @@ export const PECAS: Peca[] = [
       nao da CPU porque a CPU e o centro da metafora: encolher o socket para
       abrir espaco custa mais do que a stack de um projeto truncar um item.
     */
-    x: 14.2,
+    x: 14.0,
     y: 13.2,
-    w: 6.8,
+    w: 7.0,
     h: 5.0,
   },
   {
@@ -160,9 +160,9 @@ export const PECAS: Peca[] = [
     silk: "M.2_1 · SATA",
     rotuloKey: "placaTrajetoria",
     secao: "experience",
-    x: 27.6,
+    x: 28.2,
     y: 13.2,
-    w: 5.6,
+    w: 5.0,
     h: 5.0,
   },
   {
@@ -174,7 +174,7 @@ export const PECAS: Peca[] = [
     /* h = 2.8 e nao 2.2: a peca passou a desenhar as tres linguagens como
        barras, e tres linhas nao cabiam em 2.2. Sobra 0.6 ate a CPU, que e o
        corredor do VCORE. */
-    x: 11,
+    x: 12.5,
     y: 0.8,
     w: 9,
     h: 2.8,
@@ -185,7 +185,7 @@ export const PECAS: Peca[] = [
     silk: "XTAL1",
     rotuloKey: "now",
     secao: "now",
-    x: 21.6,
+    x: 22.2,
     y: 13.2,
     w: 5.2,
     h: 2.6,
@@ -197,7 +197,7 @@ export const PECAS: Peca[] = [
     rotuloKey: "contactMe",
     x: 1,
     y: 1,
-    w: 7.5,
+    w: 7.4,
     h: 3.2,
     portas: [
       { rotulo: "GitHub", href: "https://www.github.com/vinirossado", icone: "github" },
@@ -213,7 +213,7 @@ export const PECAS: Peca[] = [
     rotuloKey: "buyMeACoffee",
     href: "https://buymeacoffee.com/qY3QfHG",
     externo: true,
-    x: 30.4,
+    x: 30.2,
     y: 3.0,
     w: 2.8,
     h: 5.4,
@@ -225,7 +225,7 @@ export const PECAS: Peca[] = [
     rotuloKey: "placaIdioma",
     x: 1,
     y: 5.6,
-    w: 4.8,
+    w: 5.0,
     h: 2.6,
   },
   {
@@ -235,7 +235,7 @@ export const PECAS: Peca[] = [
     rotuloKey: "placaTema",
     x: 1,
     y: 9.4,
-    w: 4.8,
+    w: 5.0,
     h: 2.4,
   },
   {
@@ -244,7 +244,7 @@ export const PECAS: Peca[] = [
     silk: "J_CLASSIC",
     rotuloKey: "placaClassico",
     href: "/classico",
-    x: 21.6,
+    x: 22.2,
     y: 16.4,
     w: 5.2,
     h: 1.8,
@@ -309,11 +309,11 @@ export type Ornamento = Footprint & {
 }
 
 export const ORNAMENTOS: Ornamento[] = [
-  { id: "dissipador-vrm", x: 8.9, y: 0.9, w: 1.9, h: 2.7 },
+  { id: "dissipador-vrm", x: 8.9, y: 0.9, w: 2.6, h: 2.7 },
   /* x = 6.7 e nao 6.0: o chanfro do SW corta a diagonal entre (5.8, 7.65) e
      (6.55, 8.4), e em 6.0 o dissipador comia essa quina. Foi o censo de
      trilha que apontou, com a coordenada exata. */
-  { id: "dissipador-pch", x: 6.7, y: 5.9, w: 2.0, h: 1.9, silk: "PCH" },
+  { id: "dissipador-pch", x: 6.9, y: 6.2, w: 2.0, h: 1.9, silk: "PCH" },
 ]
 
 /**
@@ -363,7 +363,7 @@ export const MARCAS: Marca[] = [
   /* Era (21.1, 12.3), e o CLK passava por dentro dele — o censo apontou com a
      coordenada exata, (20.71, 12.00). Subiu para o corredor de 1.6 entre a CPU
      e a RAM, onde nenhuma trilha corre. */
-  furo("h5", 20.8, 10.2),
+  furo("h5", 22.25, 10.2),
   furo("h6", 0.5, 18.5),
   furo("h7", 21.1, 18.6),
   furo("h8", 33.5, 18.5),
@@ -376,7 +376,7 @@ export const MARCAS: Marca[] = [
   /* Serigrafia fixa. A caixa e a do TEXTO, nao do ponto de ancoragem: largura
      medida em ~0.26 unidades por caractere no corpo de 0.42. */
   { id: "rev", tipo: "texto", texto: "VR-MB · REV 2.0", x: 0.9, y: 12.1, w: 4.2, h: 0.7 },
-  { id: "fp", tipo: "texto", texto: "FP_AUDIO", x: 27.6, y: 12.1, w: 2.4, h: 0.7 },
+  { id: "fp", tipo: "texto", texto: "FP_AUDIO", x: 29.0, y: 12.1, w: 2.4, h: 0.7 },
 ]
 
 /**
