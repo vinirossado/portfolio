@@ -431,12 +431,12 @@ export const AREA_DAS_PECAS: Footprint = {
  * sobra para preencher.
  */
 export const MARCAS_DA_EXTENSAO: Marca[] = [
-  { id: "xh1", tipo: "furo", x: 15.1, y: 2.6, w: 0.9, h: 0.9 },
-  { id: "xh2", tipo: "furo", x: 15.1, y: 15.6, w: 0.9, h: 0.9 },
-  { id: "xh3", tipo: "furo", x: 56.1, y: 2.6, w: 0.9, h: 0.9 },
-  { id: "xh4", tipo: "furo", x: 56.1, y: 15.6, w: 0.9, h: 0.9 },
-  { id: "xh5", tipo: "furo", x: 16.1, y: 9.1, w: 0.9, h: 0.9 },
-  { id: "xh6", tipo: "furo", x: 55.1, y: 9.1, w: 0.9, h: 0.9 },
+  { id: "xh1", tipo: "furo", x: 14.2, y: 2.6, w: 0.9, h: 0.9 },
+  { id: "xh2", tipo: "furo", x: 14.2, y: 15.6, w: 0.9, h: 0.9 },
+  { id: "xh3", tipo: "furo", x: 56.9, y: 2.6, w: 0.9, h: 0.9 },
+  { id: "xh4", tipo: "furo", x: 56.9, y: 15.6, w: 0.9, h: 0.9 },
+  { id: "xh5", tipo: "furo", x: 14.2, y: 9.1, w: 0.9, h: 0.9 },
+  { id: "xh6", tipo: "furo", x: 56.9, y: 9.1, w: 0.9, h: 0.9 },
   /*
     Sem serigrafia aqui, e isto e decisao e nao esquecimento.
 

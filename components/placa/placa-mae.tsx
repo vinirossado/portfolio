@@ -70,10 +70,22 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
         0.9/19, 0.12/19, 0.55/19, 0.6/19, 0.1/19. `container-type: size` e o
         que faz `cqh` existir aqui.
       */
-      className="relative h-full w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] overflow-hidden rounded-[4.74cqh] border-[0.63cqh] border-areia-200 shadow-[0_3.6cqh_10.7cqh_-2.7cqh_rgba(2,6,23,0.55)] dark:border-navy-700 [@media(min-aspect-ratio:22/10)]:w-[min(100%,calc((100svh_-_2.4vmin)*2.4))]"
+      className="relative h-full w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] overflow-hidden rounded-[4.74cqh] shadow-[0_3.6cqh_10.7cqh_-2.7cqh_rgba(2,6,23,0.55)] [@media(min-aspect-ratio:22/10)]:w-[min(100%,calc((100svh_-_2.4vmin)*2.4))]"
       style={{ containerType: "size" }}
     >
       <Extensao />
+
+      {/* O anel de massa rente ao corte, agora na borda da placa fisica. */}
+      {/*
+        A borda da placa e sobreposta, nao `border` no container.
+
+        `border` entra no box model e come por dentro: com 0.63cqh de cada
+        lado, a area de pecas caiu de 1322 para 1306px numa janela de 1440 —
+        os componentes 1.2% menores, de graca. Antes da moldura virar CSS ela
+        era um `<rect>` dentro do SVG e nao tirava espaco de ninguem. Desenhada
+        por cima, volta a nao tirar.
+      */}
+      <div className="pointer-events-none absolute inset-0 rounded-[4.74cqh] border-[0.63cqh] border-areia-200 dark:border-navy-700" />
 
       {/* O anel de massa rente ao corte, agora na borda da placa fisica. */}
       <div className="pointer-events-none absolute inset-[2.89cqh] rounded-[3.16cqh] border-[0.53cqh] border-amber-600/30 dark:border-amber-300/25" />

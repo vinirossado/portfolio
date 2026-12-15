@@ -54,7 +54,7 @@ export default function Trilhas() {
           <path
             key={`base-${r.id}`}
             d={r.d}
-            className="stroke-amber-700/35 dark:stroke-amber-300/25"
+            className="stroke-amber-700/70 dark:stroke-amber-300/25"
             strokeWidth="0.1"
           />
         ))}
@@ -81,7 +81,7 @@ export default function Trilhas() {
               cx={p.x}
               cy={p.y}
               r="0.13"
-              className="fill-amber-600/70 stroke-areia-100 dark:fill-amber-300/60 dark:stroke-navy-950"
+              className="fill-amber-700/90 stroke-areia-200 dark:fill-amber-300/60 dark:stroke-navy-950"
               strokeWidth="0.06"
             />
           ))
@@ -102,7 +102,7 @@ export default function Trilhas() {
                 0.06,
               ),
             )}
-            className="stroke-amber-700/30 dark:stroke-amber-300/20"
+            className="stroke-amber-700/60 dark:stroke-amber-300/20"
             strokeWidth="0.075"
           />
         ))}
@@ -115,7 +115,7 @@ export default function Trilhas() {
               cx={x}
               cy={feixe.y}
               r="0.12"
-              className="fill-amber-600/60 stroke-areia-100 dark:fill-amber-300/50 dark:stroke-navy-950"
+              className="fill-amber-700/85 stroke-areia-200 dark:fill-amber-300/50 dark:stroke-navy-950"
               strokeWidth="0.05"
             />
           )),

@@ -181,8 +181,28 @@ export function celulasLivres(
  * ver aquela coordenada. Area esparsa pede componente esparso — o que tambem
  * e verdade na placa de verdade.
  */
+/**
+ * Folga entre a area de pecas e o primeiro componente da extensao.
+ *
+ * Existe por causa do CORTE. A faixa visivel da extensao depende da largura da
+ * tela: num 16:9 sobra cerca de uma unidade de cada lado da area de pecas, e o
+ * componente que nascia colado ali aparecia partido ao meio pela borda da
+ * placa — lido como renderizacao quebrada, nao como aresta de board.
+ *
+ * Com a folga, tela estreita mostra uma faixa de placa LIMPA (so hachura), que
+ * e uma margem; e tela larga mostra os componentes inteiros, mais para fora.
+ */
+const FOLGA_DA_EXTENSAO = 2.5
+
 export function celulasDaExtensao(passo = 1.3, margem = 0.6): Ponto[] {
-  return celulasLivres([AREA_DAS_PECAS, ...MARCAS_DA_EXTENSAO], GRADE_LARGA, passo, margem).filter(
+  const areaComFolga = {
+    x: AREA_DAS_PECAS.x - FOLGA_DA_EXTENSAO,
+    y: AREA_DAS_PECAS.y,
+    w: AREA_DAS_PECAS.w + FOLGA_DA_EXTENSAO * 2,
+    h: AREA_DAS_PECAS.h,
+  }
+
+  return celulasLivres([areaComFolga, ...MARCAS_DA_EXTENSAO], GRADE_LARGA, passo, margem).filter(
     /* A borda da grade larga nunca aparece: o `slice` corta antes. O que
        importa e nao nascer colado na area das pecas, e disso a margem acima ja
        cuida. */

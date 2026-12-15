@@ -45,7 +45,7 @@ export default function Extensao() {
             y1="0"
             x2="0"
             y2="1.1"
-            className="stroke-amber-700/20 dark:stroke-amber-300/15"
+            className="stroke-amber-800/30 dark:stroke-amber-300/15"
             strokeWidth="0.07"
           />
           <line
@@ -53,7 +53,7 @@ export default function Extensao() {
             y1="0"
             x2="1.1"
             y2="0"
-            className="stroke-amber-700/20 dark:stroke-amber-300/15"
+            className="stroke-amber-800/30 dark:stroke-amber-300/15"
             strokeWidth="0.07"
           />
         </pattern>
@@ -68,7 +68,7 @@ export default function Extensao() {
       <rect
         width={GRADE_LARGA.largura}
         height={GRADE_LARGA.altura}
-        className="fill-areia-100 dark:fill-navy-950"
+        className="fill-areia-200 dark:fill-navy-950"
       />
       <rect width={GRADE_LARGA.largura} height={GRADE_LARGA.altura} fill="url(#placa-hachura-larga)" />
       <rect width={GRADE_LARGA.largura} height={GRADE_LARGA.altura} fill="url(#placa-mascara-larga)" />
@@ -79,7 +79,7 @@ export default function Extensao() {
             cx={m.x + m.w / 2}
             cy={m.y + m.h / 2}
             r="0.34"
-            className="fill-amber-600/30 dark:fill-amber-300/25"
+            className="fill-amber-700/45 dark:fill-amber-300/25"
           />
           <circle
             cx={m.x + m.w / 2}

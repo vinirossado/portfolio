@@ -24,7 +24,7 @@ export default function Substrato() {
     >
       {MARCAS.filter((m) => m.tipo === "furo").map((m) => (
         <g key={m.id}>
-          <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r="0.34" className="fill-amber-600/30 dark:fill-amber-300/25" />
+          <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r="0.34" className="fill-amber-700/45 dark:fill-amber-300/25" />
           <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r="0.2" className="fill-areia-50 dark:fill-navy-900" />
         </g>
       ))}
@@ -33,7 +33,7 @@ export default function Substrato() {
         const cx = m.x + m.w / 2
         const cy = m.y + m.h / 2
         return (
-          <g key={m.id} className="stroke-amber-700/35 dark:stroke-amber-200/30" strokeWidth="0.08">
+          <g key={m.id} className="stroke-amber-800/55 dark:stroke-amber-200/30" strokeWidth="0.08">
             <line x1={cx - 0.25} y1={cy} x2={cx + 0.25} y2={cy} />
             <line x1={cx} y1={cy - 0.25} x2={cx} y2={cy + 0.25} />
           </g>
