@@ -37,9 +37,12 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      # `cache: npm` explicito e precisa continuar: a partir da v5 esta action
+      # liga cache sozinha quando `packageManager` existe no package.json — que
+      # aqui nao existe. Tirar a linha nao herda o cache, desliga ele.
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
