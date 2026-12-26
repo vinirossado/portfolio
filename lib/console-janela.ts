@@ -17,9 +17,9 @@ import type { SnippetTerminal } from "@/lib/terminal-snippets"
  * Entao agora a janela ROLA no vertical, e o que a conta garante e outra
  * coisa, em tres partes:
  *
- *   1. a largura cabe sem rolagem horizontal (ao menos para o F#, que e o
- *      arquivo que a peca existe para mostrar) — rolar nos dois eixos para ler
- *      codigo e pior que rolar num;
+ *   1. a largura cabe sem rolagem horizontal e sem quebra de linha, para os
+ *      DOIS arquivos — rolar nos dois eixos para ler codigo e pior que rolar
+ *      num, e quebrar a linha de codigo e so a terceira forma de nao caber;
  *   2. a janela mostra um PEDACO substancial de uma vez, nao uma fresta;
  *   3. a capacidade calculada bate com a medida no navegador.
  *
@@ -89,14 +89,20 @@ const RAZAO_DO_CARACTERE = 0.602
 /**
  * Tamanho do corpo e entrelinha do codigo. Acompanham o `style` do `pre`.
  *
- * 0.57 e o maior corpo em que a linha mais longa do F# (54 caracteres) ainda
- * cabe na largura com dois caracteres de margem. Acima disso o F# passaria a
- * rolar tambem na horizontal, e ai se perde mais do que se ganha.
+ * 0.57 ja foi o maior corpo em que a linha mais longa do F# (54 caracteres)
+ * cabia com dois caracteres de margem — naquela epoca a largura da peca era
+ * 7.0 e o corpo era o que decidia quantas colunas havia.
+ *
+ * Nao e mais. A peca foi para 8.0, que e o maximo que a placa comporta sem
+ * empurrar a CLK a esquerda nem encostar no ATX_24P a direita, e agora quem
+ * decide a largura e a GEOMETRIA: 65 colunas, contra 65 caracteres da linha
+ * mais longa do C#. Subir o corpo daqui tira coluna de um arquivo que nao tem
+ * nenhuma para dar, e esse limite nao se negocia com tipografia.
  *
  * Chegou a ser 0.58 por uma conta que prometia 56 colunas; o navegador dava
  * 55, porque a formula ignorava a borda da moldura e a calha da barra de
- * rolagem. Com os dois termos no lugar, 0.58 deixa margem de UM caractere, que
- * e menos do que o erro da propria medicao.
+ * rolagem. Com os dois termos no lugar a conta passou a bater exatamente com a
+ * medicao — 65 colunas e 31 linhas, aferidas no navegador.
  *
  * Em pixels, por altura de janela: ~9.9px numa placa de 1746 (MacBook 16"),
  * ~13.5px numa de 2361 (ultrawide). Era 0.46cqw — 8.0px no MacBook.

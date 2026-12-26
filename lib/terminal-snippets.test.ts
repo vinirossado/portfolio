@@ -50,7 +50,10 @@ describe("a janela do console", () => {
   /*
     A capacidade calculada contra a MEDIDA no navegador.
 
-    Aferida com a peca em 7.0 x 9.6 e corpo 0.58cqw. E caracterizacao, nao
+    Aferida com a peca em 8.0 x 9.6 e corpo 0.57cqw, numa placa de 1322px:
+    area de conteudo do `pre` de 295.75px (clientWidth menos os dois paddings)
+    por caractere de 4.5365px da 65 colunas inteiras, e 31 linhas pela mesma
+    conta no eixo vertical. Os dois batem com a formula. E caracterizacao, nao
     tautologia: as constantes da conta sao estimativas de coisas que so o CSS
     resolve — a altura do cabecalho, a largura do caractere na fonte real —, e
     a medicao e quem diz se a estimativa esta certa.
@@ -65,7 +68,7 @@ describe("a janela do console", () => {
   */
   test("a capacidade calculada bate com a medida no navegador", () => {
     expect(LINHAS_QUE_CABEM).toBe(31)
-    expect(COLUNAS_QUE_CABEM).toBe(56)
+    expect(COLUNAS_QUE_CABEM).toBe(65)
   })
 })
 
@@ -139,22 +142,37 @@ describe("os SNIPPETS de verdade na janela da placa", () => {
   })
 
   /*
-    PISO da margem: `0.602` e `1.923` sao medidas do navegador, nao
-    identidades. Folga zero seria fragil — dois caracteres absorvem a diferenca
-    entre a conta e a renderizacao.
+    PISO da margem. Era `>= 2` sobre o F#, com a razao de que folga zero seria
+    fragil. A placa deixou de poder pagar essa margem: com a peca no maximo que
+    a geometria comporta a janela da 65 colunas, e a linha mais longa do C#
+    (`public string Role ...`) tem exatamente 65. Folga ZERO, e nao por
+    descuido — foi medida no navegador, com o `pre` em 295.75px de conteudo e o
+    caractere em 4.5365px, e o arquivo renderiza sem quebrar nenhuma linha.
+
+    Entao o piso virou o que de fato protege: `>= 0` para TODO snippet. O que
+    isto pega nao e um erro de conta, e o dia em que `cargo`, `nome` ou
+    `empresa` crescerem um caractere e empurrarem a linha para 66.
   */
-  test("o fsharp cabe na largura com margem para o erro da medicao", () => {
-    expect(medir(SNIPPETS.find((s) => s.id === "fsharp")!).folgaDeColunas).toBeGreaterThanOrEqual(2)
-  })
+  test.each(SNIPPETS.map((s) => [s.id, s] as const))(
+    "o %s cabe na largura da janela",
+    (_id, snippet) => {
+      expect(medir(snippet).folgaDeColunas).toBeGreaterThanOrEqual(0)
+    },
+  )
 
   /*
-    TETO da margem: a janela e dimensionada PARA este arquivo. Folga grande
-    demais significa que algum termo da conta encolheu sem ninguem perceber — e
-    subestimar o que a janela gasta e o erro perigoso, porque promete espaco
-    que nao existe e nenhum teste de piso reclama.
+    TETO da margem: a janela e dimensionada PARA o arquivo mais largo. Folga
+    grande demais no mais largo significa que algum termo da conta encolheu sem
+    ninguem perceber — e subestimar o que a janela gasta e o erro perigoso,
+    porque promete espaco que nao existe e nenhum teste de piso reclama.
+
+    Sobre o MINIMO das folgas e nao sobre um arquivo nomeado: quem dimensiona a
+    largura e o mais largo, qualquer que ele seja. Fixar o id aqui fazia o teste
+    apontar para o F# depois que o C# passou a ser o arquivo apertado.
   */
-  test("a largura e dimensionada para o fsharp, nao folgada", () => {
-    expect(medir(SNIPPETS.find((s) => s.id === "fsharp")!).folgaDeColunas).toBeLessThanOrEqual(6)
+  test("a largura e dimensionada para o arquivo mais largo, nao folgada", () => {
+    const folgas = SNIPPETS.map((s) => medir(s).folgaDeColunas)
+    expect(Math.min(...folgas)).toBeLessThanOrEqual(2)
   })
 
   /*
@@ -178,15 +196,21 @@ describe("os SNIPPETS de verdade na janela da placa", () => {
     },
   )
 
-  /* Contra `desenhadas` e nao `linhas`, e a distincao nao e cosmetica: o C#
-     tem 35 linhas no arquivo e sete delas passam de 56 caracteres, entao
-     desenha 42. Medir a janela contra 35 diria que 88% aparece quando o que
-     aparece e 74% — a conta erraria justamente no arquivo mais apertado. */
-  test("o csharp quebra linha e o fsharp nao", () => {
-    const porId = Object.fromEntries(SNIPPETS.map((s) => [s.id, medir(s)]))
-    expect(porId.csharp.quebraLinha).toBe(true)
-    expect(porId.csharp.desenhadas).toBeGreaterThan(porId.csharp.linhas)
-    expect(porId.fsharp.quebraLinha).toBe(false)
-    expect(porId.fsharp.desenhadas).toBe(porId.fsharp.linhas)
-  })
+  /*
+     Nenhum dos dois quebra mais. O C# quebrava sete linhas em 56 colunas e
+     desenhava 42 para 35 de arquivo; com 65 colunas desenha as 35.
+
+     A assercao continua sendo contra `desenhadas` e nao so contra
+     `quebraLinha`, e a distincao nao e cosmetica: as duas medem a mesma coisa
+     hoje, e e `desenhadas` que alimenta a conta de quanto do arquivo aparece.
+     Se uma linha voltar a quebrar, esta e a que diz em quanto isso custou.
+  */
+  test.each(SNIPPETS.map((s) => [s.id, s] as const))(
+    "o %s desenha uma linha por linha do arquivo",
+    (_id, snippet) => {
+      const m = medir(snippet)
+      expect(m.quebraLinha).toBe(false)
+      expect(m.desenhadas).toBe(m.linhas)
+    },
+  )
 })

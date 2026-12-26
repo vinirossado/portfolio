@@ -188,19 +188,21 @@ export const PECAS: Peca[] = [
       DESTES numeros, e um teste a roda sobre os snippets — repeti-la aqui
       criaria um segundo lugar para a mesma conta discordar de si mesma.
 
-      Duas restricoes decidiram a largura, e nenhuma e estetica:
+      A largura e o maximo que a placa comporta, entre dois limites medidos:
 
-      - 5.6, a largura do pente, era estreita demais: a fonte cairia para
-        0.39cqw, 5.9px num laptop de 1512. O vao ate o ATX_24P (comeca em 30.2)
-        estava vazio, entao a largura que faltava era de graca.
-      - 7.0 e o que sobra depois de duas folgas: o ATX_24P alinhou a borda
-        direita com a do M.2 (33.2) e abriu 0.2, e o +12V passou a virar mais
-        alto. Antes o bisel de 45 graus daquela trilha raspava a quina
-        superior direita em (29.99, 3.10) e obrigava a peca a parar em 6.8.
+      - 22.2 a esquerda. Abaixo disso a CLK cruza o footprint — em 22.1 o
+        teste reprova com `clk em (22.13, 12.28)`. O corredor entre a CPU
+        (termina em 21.5) e o console e da trilha.
+      - 30.2 a direita, os mesmos 0.2 que o ATX_24P abriu ao alinhar com o
+        M.2 em 33.2. Encostar nele passa nos testes, mas o +12V desce colado
+        em 30.4.
+
+      Da 65 colunas, e a linha mais longa do C# tem 65: cabe sem folga. A
+      aritmetica mora em `lib/console-janela.ts`, derivada DESTES numeros.
     */
-    x: 23.0,
+    x: 22.2,
     y: 3.0,
-    w: 7.0,
+    w: 8.0,
     h: 9.6,
   },
   {
