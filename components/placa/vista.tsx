@@ -7,6 +7,7 @@ import ListaDePartes from "@/components/placa/lista-de-partes"
 import Painel from "@/components/placa/painel"
 import PlacaMae from "@/components/placa/placa-mae"
 import TituloDaPlaca from "@/components/placa/titulo"
+import { ProvedorDoConsole } from "@/components/placa/usar-linguagem-do-console"
 import { useLanguage } from "@/components/language-provider"
 import type { Secao } from "@/lib/placa"
 
@@ -26,7 +27,10 @@ export default function Vista({ dados }: { dados: DadosDaPlaca }) {
   const { t } = useLanguage()
 
   return (
-    <>
+    /* O provedor embrulha a placa E o painel porque os dois mostram o mesmo
+       console: o modulo da placa e a janela maximizada sao a mesma escolha de
+       linguagem vista em dois tamanhos. */
+    <ProvedorDoConsole>
       {/* Desktop: a placa ocupa a janela inteira. Sem cabecalho por cima —
           a CPU ja diz de quem e o portfolio, e um titulo em cima da placa a
           empurraria para baixo da dobra, que e o que tirava a imersao. */}
@@ -43,6 +47,6 @@ export default function Vista({ dados }: { dados: DadosDaPlaca }) {
       </div>
 
       {secao && <Painel secao={secao} dados={dados} aoFechar={() => setSecao(null)} />}
-    </>
+    </ProvedorDoConsole>
   )
 }

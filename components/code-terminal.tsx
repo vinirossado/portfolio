@@ -43,7 +43,7 @@ const MS_HESITACAO = 110
   Depois: nenhuma. Mediana 13ms, p95 56ms, maxima 127ms. De quebra o trecho
   todo caiu de 20s para ~15s.
 */
-export function atrasoDe(char: string, fimDeLinha: boolean) {
+export function atrasoDe(char: string, fimDeLinha: boolean, escala = 1) {
     let d = MS_POR_CARACTERE * (0.55 + Math.random() * 1.15)
 
     let estrutural = 0
@@ -53,7 +53,37 @@ export function atrasoDe(char: string, fimDeLinha: boolean) {
     d += estrutural
 
     if (char === " " && Math.random() < CHANCE_HESITACAO) d += MS_HESITACAO
-    return d
+    return d * escala
+}
+
+/**
+ * Quanto a digitacao de `texto` deve demorar, em ms, no ritmo natural.
+ *
+ * Deterministico: usa a MEDIA do fator aleatorio (1.125) e o valor esperado da
+ * hesitacao, em vez de sortear. Serve para dimensionar, nao para prever — e
+ * quem dimensiona precisa do mesmo numero duas vezes.
+ *
+ * Existe porque o mesmo texto aparece em duas janelas de tamanhos muito
+ * diferentes. No Hero o arquivo inteiro levar ~15s esta certo: ele ocupa a
+ * tela e a digitacao E o conteudo. No modulo da placa ele e um componente
+ * entre doze, e quinze segundos ate a ultima linha e tempo demais olhando um
+ * arquivo pela metade — que era, literalmente, a reclamacao. A escala resolve
+ * sem haver dois ritmos escritos a mao que divergem no primeiro ajuste.
+ */
+export function duracaoEstimada(texto: string) {
+    const MEDIA_DO_FATOR = 0.55 + 1.15 / 2
+    let total = 0
+    for (let i = 0; i < texto.length; i++) {
+        const char = texto[i]
+        const fimDeLinha = texto[i + 1] === "\n"
+        let estrutural = 0
+        if (char === ";" || char === "{" || char === "}") estrutural = PAUSA_PONTUACAO
+        else if (char === "," || char === "(") estrutural = PAUSA_VIRGULA
+        if (fimDeLinha) estrutural = Math.max(estrutural, PAUSA_FIM_DE_LINHA)
+        total += MS_POR_CARACTERE * MEDIA_DO_FATOR + estrutural
+        if (char === " ") total += CHANCE_HESITACAO * MS_HESITACAO
+    }
+    return total
 }
 
 /*

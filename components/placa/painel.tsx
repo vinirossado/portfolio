@@ -6,6 +6,7 @@ import { X } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import type { DadosDaPlaca } from "@/components/placa/corpos"
 import PainelAgora from "@/components/placa/paineis/agora"
+import PainelCodigo from "@/components/placa/paineis/codigo"
 import PainelGithub from "@/components/placa/paineis/github"
 import PainelProjetos from "@/components/placa/paineis/projetos"
 import PainelSkills from "@/components/placa/paineis/skills"
@@ -82,6 +83,7 @@ export default function Painel({
     experience: <PainelTrajetoria />,
     github: <PainelGithub dados={dados.github} />,
     now: <PainelAgora posts={dados.posts} playlist={dados.playlist} />,
+    codigo: <PainelCodigo />,
   }
 
   return (
@@ -120,7 +122,7 @@ export default function Painel({
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{conteudo[secao]}</div>
+        <div className="rolagem-fina min-h-0 flex-1 overflow-y-auto overscroll-contain">{conteudo[secao]}</div>
       </div>
     </div>
   )

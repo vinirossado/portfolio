@@ -30,6 +30,16 @@ interface DadosPerfil {
   anos: number
 }
 
+/**
+ * As linhas que CONTAM como codigo: as nao-brancas.
+ *
+ * E o numero que o painel estampa como "N LOC", e LOC nunca incluiu linha em
+ * branco. Para saber se o arquivo CABE na janela a conta e outra — ali valem
+ * as linhas cruas, porque o vao ocupa altura igual —, e essa mora em
+ * `lib/console-janela.ts`.
+ */
+export const linhasDeCodigo = (s: SnippetTerminal) => s.linhas.filter((linha) => linha.trim())
+
 export function criarSnippets({ nome, cargo, empresa, anos }: DadosPerfil): SnippetTerminal[] {
   return [
     {

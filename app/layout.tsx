@@ -5,6 +5,7 @@ import "./globals.css"
 import { LanguageProvider } from "@/components/language-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { EMPRESA_ATUAL } from "@/lib/career"
+import { SCRIPT_DO_TEMA } from "@/lib/tema"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -48,8 +49,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-US" suppressHydrationWarning>
+      <head>
+        {/* Antes de qualquer pintura. Ver lib/tema.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
+      </head>
       <body className={inter.className}>
-        <ThemeProvider defaultTheme="dark">
+        <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>

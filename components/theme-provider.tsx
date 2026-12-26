@@ -2,9 +2,11 @@
 
 import type React from "react"
 
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react"
 
-type Theme = "dark" | "light" | "system"
+import { CHAVE_DO_TEMA, TEMA_PADRAO, type Tema } from "@/lib/tema"
+
+type Theme = Tema
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -24,26 +26,41 @@ const initialState: ThemeProviderState = {
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
+/* `useEffect` roda DEPOIS da pintura: com o tema claro salvo, todo componente
+   que le `theme` no render (o LED da placa, por exemplo) pintaria um frame
+   escuro antes de corrigir. No cliente a leitura do localStorage vai num
+   layout effect, que roda antes da pintura; no servidor nao existe layout
+   effect, e `useEffect` nunca chega a rodar la. */
+const useEfeitoDeLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
+
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
-  storageKey = "theme",
+  defaultTheme = TEMA_PADRAO,
+  storageKey = CHAVE_DO_TEMA,
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(defaultTheme)
+  /* O script inline do layout ja aplicou a classe certa antes do primeiro
+     frame. Enquanto `montado` for falso, o efeito abaixo NAO toca na classe:
+     na montagem o state ainda vale `defaultTheme`, e reaplica-lo repintaria o
+     tema errado por um frame — o piscar preto antes do branco. */
+  const [montado, setMontado] = useState(false)
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem(storageKey) as Theme | null
+  useEfeitoDeLayout(() => {
+    const salvo = localStorage.getItem(storageKey) as Theme | null
 
-    if (savedTheme) {
-      setTheme(savedTheme)
+    if (salvo) {
+      setTheme(salvo)
     } else if (defaultTheme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-      setTheme(systemTheme)
+      setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
     }
+
+    setMontado(true)
   }, [defaultTheme, storageKey])
 
   useEffect(() => {
+    if (!montado) return
+
     const root = window.document.documentElement
 
     root.classList.remove("light", "dark")
@@ -56,7 +73,7 @@ export function ThemeProvider({
     }
 
     localStorage.setItem(storageKey, theme)
-  }, [theme, storageKey])
+  }, [montado, theme, storageKey])
 
   const value = {
     theme,
@@ -79,4 +96,3 @@ export const useTheme = () => {
 
   return context
 }
-

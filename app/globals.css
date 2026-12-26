@@ -4,6 +4,11 @@
 
 @layer base {
   :root {
+    /* Acompanha a classe que o script inline do layout aplica: sem isto a
+       barra de rolagem nativa e os controles de formulario ficam claros no
+       tema escuro ate o React assumir. */
+    color-scheme: light;
+
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
 
@@ -38,6 +43,8 @@
   }
 
   .dark {
+    color-scheme: dark;
+
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
 
@@ -108,3 +115,39 @@
   background: #64748b;
 }
 
+
+/*
+  Barra de rolagem dos paineis. Sem regra nenhuma o Chrome no macOS desenha a
+  barra de overlay (fina, some sozinha) e o Chrome no Windows desenha a
+  classica, larga e cinza — o mesmo painel com duas aparencias. As propriedades
+  `scrollbar-*` padrao atendem Firefox e Chrome 121+; o Chrome ignora as regras
+  `::-webkit-scrollbar` quando elas estao presentes, entao o bloco webkit abaixo
+  e o fallback para Safari e Chrome antigo, nao um conflito.
+*/
+.rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 83, 9, 0.35) transparent;
+}
+.dark .rolagem-fina {
+  scrollbar-color: rgba(253, 230, 138, 0.25) transparent;
+}
+.rolagem-fina::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.rolagem-fina::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rolagem-fina::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.35);
+  border-radius: 9999px;
+}
+.rolagem-fina::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 83, 9, 0.55);
+}
+.dark .rolagem-fina::-webkit-scrollbar-thumb {
+  background: rgba(253, 230, 138, 0.25);
+}
+.dark .rolagem-fina::-webkit-scrollbar-thumb:hover {
+  background: rgba(253, 230, 138, 0.45);
+}

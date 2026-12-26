@@ -8,8 +8,9 @@
  * passou despercebido porque nada nunca tentou compilar — o array de strings
  * e opaco para o TypeScript.
  *
- * Este script le o modulo de verdade (nao uma copia), escreve os dois arquivos
- * e roda `dotnet build` em cada um. Se um deles parar de compilar, falha.
+ * Este script IMPORTA o modulo de verdade (nao uma copia, e nao mais uma
+ * reescrita por regex), escreve os dois arquivos e roda `dotnet build` em cada
+ * um. Se um deles parar de compilar, falha.
  *
  *   node scripts/verificar-snippets.mjs
  *
@@ -21,28 +22,34 @@ import { execFileSync } from "node:child_process"
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join, dirname } from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..")
 
-// O modulo e TypeScript com um unico tipo exportado; tirar as anotacoes basta
-// para o Node executa-lo. Ler o arquivo real e o ponto: uma copia colada aqui
-// envelheceria em silencio.
-const fonte = (await import("node:fs")).readFileSync(
-  join(raiz, "lib/terminal-snippets.ts"),
-  "utf8",
+/*
+  Importa o .ts DIRETO: o Node 22.18+/23.6+ tira as anotacoes de tipo sozinho,
+  sem flag.
+
+  Antes aqui havia cinco regex que arrancavam `export`, `interface` e `type` do
+  texto e escreviam um .mjs temporario. Era um transpilador de uma linha por
+  construcao de TypeScript, e envelheceu exatamente como se espera: no dia em
+  que o modulo ganhou duas funcoes auxiliares com parametros anotados, o
+  `const linhasDeCodigo = (s: SnippetTerminal) =>` passou inteiro pelas cinco e
+  o script morreu com `SyntaxError: Unexpected token ':'` — sem ter chegado a
+  compilar snippet nenhum.
+
+  O pior nao e quebrar, e COMO: o erro acusa o arquivo temporario, numa linha
+  que nao existe no repo, e nao se parece com "os regex estao incompletos".
+
+  O modulo nao importa nada e nao usa `enum` nem `namespace`, entao o stripping
+  nativo basta — ele so apaga anotacao, nunca gera codigo.
+*/
+const { criarSnippets } = await import(
+  pathToFileURL(join(raiz, "lib/terminal-snippets.ts")).href
 )
-const js = fonte
-  .replace(/^export /gm, "")
-  .replace(/^(interface|export interface)[\s\S]*?^}/gms, "")
-  .replace(/^(export )?type .*$/gm, "")
-  .replace(/:\s*SnippetTerminal\[\]/g, "")
-  .replace(/\{ nome, cargo, empresa, anos \}: DadosPerfil/, "{ nome, cargo, empresa, anos }")
 
 const tmp = mkdtempSync(join(tmpdir(), "snippets-"))
 try {
-  writeFileSync(join(tmp, "m.mjs"), `${js}\nexport { criarSnippets }\n`)
-  const { criarSnippets } = await import(join(tmp, "m.mjs"))
   const snippets = criarSnippets({
     nome: "Vinicius Rossado",
     cargo: "Senior Software Engineer",

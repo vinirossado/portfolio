@@ -167,12 +167,11 @@ export default function ListaDePartes({
           )
         }
 
-        /* O console nao leva a lugar nenhum: no celular ele e uma linha de
-           especificacao, nao um destino. O terminal interativo de verdade
-           mora no Hero da home. */
-        if (peca.papel === "terminal") {
-          return <Celula key={peca.id} peca={peca} resumo={t(peca.rotuloKey)} acao={<span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">C# · F#</span>} />
-        }
+        /* O console era uma linha de especificacao aqui, porque no desktop ele
+           so agia no lugar e no celular nem isso. Agora ele abre painel como
+           qualquer outra peca, e cai no caso geral la embaixo — no celular o
+           modulo nao existe, entao esta linha virou o UNICO caminho ate o
+           codigo. Nao ha ramo especial: a ausencia dele e a mudanca. */
 
         if (peca.papel === "led") {
           return (

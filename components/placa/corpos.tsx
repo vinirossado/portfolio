@@ -134,33 +134,54 @@ export function CorpoRam({ t }: Corpo) {
   /* O maximo normaliza as barras entre si: o que a peca comunica e o tempo
      RELATIVO de cada tecnologia, nao o valor absoluto, que ja esta no numero
      ao lado. */
-  const mostradas = skills.slice(0, 6)
+  /* Dez e nao seis: a caixa larga comporta duas colunas de cinco. */
+  const mostradas = skills.slice(0, 10)
   const maior = Math.max(...skills.map((s) => s.year))
 
+  /*
+    So as barras, em duas colunas. Os quatro pentes desenhados sairam.
+
+    Eles eram a unica peca da placa que desenhava o proprio conector: o PCIE
+    mostra projetos e nao um slot x16, o M.2 mostra a carreira e nao um
+    conector M-key. A excecao se pagava enquanto a caixa era alta e estreita
+    (5.6 x 9.6), porque ali o desenho era o que dizia "memoria" antes de
+    qualquer rotulo ser lido.
+
+    Depois da troca de lugar com o console a caixa virou larga e baixa, e nessa
+    forma o desenho parou de funcionar duas vezes: deitado ele nao se parece
+    com pente nenhum, e em pe ele cobrava 26% da largura para nao dizer nada
+    que a serigrafia `DIMM_A1–A4` ja nao diga. Decoracao que perdeu a funcao e
+    so ocupacao.
+
+    O espaco foi para DADO: duas colunas mostram dez das dezenove skills, onde
+    antes cabiam seis. A peca estampa "19 MOD" — mostrar seis fazia o numero
+    parecer errado.
+  */
   return (
     <div className="flex h-full flex-col gap-[0.35cqw] p-[0.6cqw]">
-      <div className="flex items-end justify-between gap-[0.4cqw]">
+      <div className="flex shrink-0 items-end justify-between gap-[0.4cqw]">
         <Cabeca silk="DIMM_A1–A4" rotulo={t("skills")} />
         <Mono>{skills.length} MOD</Mono>
       </div>
 
-      {/* Quatro pentes. Decorativos: o conteudo real esta do outro lado do
-          clique, aqui fica a densidade. */}
-      <div className="flex min-h-0 shrink-0 basis-[28%] items-stretch gap-[0.3cqw]">
-        {[0, 1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="flex flex-1 flex-col justify-evenly gap-[0.18cqw] rounded-t-[0.15cqw] border border-amber-700/30 bg-areia-50/80 p-[0.18cqw] dark:border-amber-200/20 dark:bg-navy-800/80"
-          >
-            {[0, 1, 2, 3].map((c) => (
-              <div key={c} className="h-[0.45cqw] rounded-[0.06cqw] bg-slate-400/40 dark:bg-navy-600" />
-            ))}
-            <div className="h-[0.3cqw] text-amber-600/80 dark:text-amber-300/70" style={DENTES} />
-          </div>
-        ))}
-      </div>
+      {/*
+        `content-evenly` e nao `justify-evenly`: num grid quem distribui as
+        LINHAS no eixo transversal e `align-content`. Com `justify-*` as dez
+        barras encostam no topo e sobra vao embaixo.
 
-      <div className="flex min-h-0 flex-1 flex-col justify-evenly">
+        `gap-x` de 2.2cqw e nao 0.9, e o que importa nao e o numero absoluto e
+        sim a RAZAO: dentro de uma linha os vaos sao de 0.4cqw, entao 0.9
+        separava as colunas com pouco mais que o dobro do que separa os pedacos
+        de uma mesma linha. Por proximidade o olho agrupava errado — o "9a" da
+        coluna da esquerda lia como se pertencesse ao "F#" da direita. Em 2.2 a
+        razao e 5.5x e a duvida nao se coloca.
+
+        O vao saiu da coluna do VALOR (2.6 -> 1.4cqw, ver `larguraDoValor`) e
+        nao da barra: era espaco que o Skills nunca usou, porque herdava a
+        largura de `31%` para escrever `9a`. A barra ate CRESCE, de 4.29 para
+        4.84cqw.
+      */}
+      <div className="grid min-h-0 flex-1 grid-cols-2 content-evenly gap-x-[2.2cqw]">
         {mostradas.map((skill) => (
           <Barra
             key={skill.nameKey}
@@ -168,6 +189,10 @@ export function CorpoRam({ t }: Corpo) {
             fracao={skill.year / maior}
             valor={skill.year >= 1 ? `${Math.round(skill.year)}a` : `${Math.round(skill.year * 12)}m`}
             destaque={skill.year === maior}
+            /* Cabe `10a` e `11m`, que sao os maiores que estas duas formulas
+               produzem — a de anos vira tres digitos no proximo aniversario de
+               carreira. */
+            larguraDoValor="1.4cqw"
           />
         ))}
       </div>

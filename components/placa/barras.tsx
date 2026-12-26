@@ -18,12 +18,27 @@ export function Barra({
   fracao,
   valor,
   destaque = false,
+  larguraDoValor = "2.6cqw",
 }: {
   rotulo: string
   /** 0 a 1. Vem pronta de quem chama; esta funcao nao normaliza nada. */
   fracao: number
   valor: string
   destaque?: boolean
+  /**
+   * Largura da coluna do valor, dimensionada pelo MAIOR valor que quem chama
+   * desenha — nao por um numero que sirva para todos.
+   *
+   * O default de 2.6cqw e o do VRM, que escreve `31%`. O Skills escreve `9a` e
+   * herdava a mesma coluna: 2.6cqw de caixa para 0.75cqw de texto, com a
+   * sobra do lado esquerdo porque o valor e alinhado a direita. Numa peca de
+   * uma coluna isso e so folga; em duas colunas essa folga some entre a barra
+   * e o valor, e o que sobra separando as colunas e o `gap` sozinho.
+   *
+   * Fixo e nao `w-fit` de proposito: os valores precisam alinhar entre linhas,
+   * e coluna que encolhe com o conteudo desalinha a cada linha.
+   */
+  larguraDoValor?: string
 }) {
   return (
     <div className="flex items-center gap-[0.4cqw]">
@@ -36,7 +51,10 @@ export function Barra({
           style={{ width: `${Math.max(0, Math.min(1, fracao)) * 100}%` }}
         />
       </span>
-      <span className="w-[2.6cqw] shrink-0 text-right font-mono text-[0.62cqw] tabular-nums text-amber-800/80 dark:text-amber-200/70">
+      <span
+        className="shrink-0 text-right font-mono text-[0.62cqw] tabular-nums text-amber-800/80 dark:text-amber-200/70"
+        style={{ width: larguraDoValor }}
+      >
         {valor}
       </span>
     </div>

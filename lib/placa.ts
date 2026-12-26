@@ -49,7 +49,7 @@ export type Porta = { rotulo: string; href: string; icone: "github" | "linkedin"
  * Esta uniao e o contrato com `components/placa/painel.tsx`: adicionar um valor
  * aqui sem desenhar o painel correspondente vira erro de compilacao.
  */
-export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now"
+export type Secao = "about" | "skills" | "projects" | "experience" | "github" | "now" | "codigo"
 
 /** O retangulo que uma coisa ocupa na grade. Peca e ornamento compartilham. */
 export type Footprint = { x: number; y: number; w: number; h: number }
@@ -70,6 +70,16 @@ export type Peca = Footprint & {
    * e a placa sumia. Do lado de ca o clique parecia nao ter feito nada.
    */
   secao?: Secao
+  /**
+   * A moldura NAO vira botao: quem abre o painel e um controle dentro do corpo.
+   *
+   * Existe por causa do console, que ja tem botoes proprios (as abas C#/F#).
+   * Uma peca-botao com botoes dentro e `<button>` aninhado — HTML invalido, e
+   * na pratica o clique na aba subiria e abriria o painel em vez de trocar a
+   * linguagem. E a mesma regra que ja valia para o DIP e o I/O, dita para o
+   * caso em que a peca TAMBEM tem um destino.
+   */
+  abrePeloCorpo?: true
   /** Saida para fora do site, ou para a vista classica. */
   href?: string
   externo?: boolean
@@ -106,10 +116,24 @@ export const PECAS: Peca[] = [
     silk: "DIMM_A1–A4",
     rotuloKey: "skills",
     secao: "skills",
-    x: 23.0,
-    y: 3.0,
-    w: 5.6,
-    h: 9.6,
+    /*
+      Trocou de lugar com o console, e a troca custou a fidelidade ao ATX: DIMM
+      de verdade fica em pe ao lado do socket, nao deitado abaixo dele. Foi
+      pago de propria vontade, por uma razao que vence a metafora — o que cada
+      peca PRECISA de espaco e diferente.
+
+      O Skills abre painel: o modulo e um resumo, e resumo cabe em qualquer
+      caixa. O console nao tinha para onde abrir sem um clique, e o codigo que
+      ele mostra tem 38 linhas de ate 65 colunas — isso so cabe numa caixa
+      alta. Dar a caixa alta a peca que nao precisa dela era o desenho errado.
+
+      O pente continua em pe dentro do corpo (ver CorpoRam): a caixa deitou, o
+      componente nao.
+    */
+    x: 13.2,
+    y: 13.2,
+    w: 8.8,
+    h: 5.0,
   },
   {
     id: "pcie",
@@ -136,23 +160,48 @@ export const PECAS: Peca[] = [
     silk: "UART0 · CONSOLE",
     rotuloKey: "placaTerminal",
     /*
-      Sem `secao`: esta peca AGE no lugar, como o DIP de idioma e o LED de
-      tema. O painel que ela abria era um arquivo de 38 linhas num modal — com
-      scroll, e sem nada que o modulo ja nao dissesse.
+      Abre painel, mas NAO pela moldura — por isso `abrePeloCorpo`.
 
-      O que o painel nunca entregou e o que o seletor sempre quis dizer: as
-      duas versoes do codigo dizem a mesma coisa, e comparar e o ponto. Isso
-      agora mora no cabecalho do proprio console.
+      O painel ja foi removido uma vez, e a justificativa era boa: ele era F#
+      sozinho, sem o seletor, e nao dizia nada que o modulo ja nao dissesse. O
+      seletor resolveu aquilo. O que nenhuma das duas versoes resolveu e o
+      tamanho: o modulo mostra 13 das 32 linhas do F# porque e so isso que cabe
+      em 5.0 unidades de altura, e nenhum slot desta placa comporta 32 linhas
+      de 65 colunas em corpo legivel — a placa inteira tem de caber numa tela.
+
+      Entao o modulo e a VITRINE (digita, deixa escolher a linguagem, mostra o
+      comeco) e o painel e a LEITURA (as duas linguagens inteiras, em px, com
+      rolagem). Sao papeis diferentes, nao a mesma coisa em dois tamanhos.
     */
+    secao: "codigo",
+    abrePeloCorpo: true,
     /*
-      Onde estava a metade direita do bloco de projetos. A largura saiu dali e
-      nao da CPU porque a CPU e o centro da metafora: encolher o socket para
-      abrir espaco custa mais do que a stack de um projeto truncar um item.
+      A coluna a direita do socket, que era dos DIMMs. Trocaram de lugar.
+
+      Esteve na faixa de baixo em 7.0 x 5.0 e o problema era de ALTURA: 5.0
+      comporta 13.9 linhas de codigo, e os arquivos tem 35 e 38. O console
+      mostrava onze linhas e parava; alargar resolvia o corte lateral e nao
+      tocava no corte de baixo.
+
+      Em 6.8 x 9.6 os dois arquivos aparecem INTEIROS, sem corte e sem rolagem.
+      A aritmetica que prova isso mora em `lib/console-janela.ts`, derivada
+      DESTES numeros, e um teste a roda sobre os snippets — repeti-la aqui
+      criaria um segundo lugar para a mesma conta discordar de si mesma.
+
+      Duas restricoes decidiram a largura, e nenhuma e estetica:
+
+      - 5.6, a largura do pente, era estreita demais: a fonte cairia para
+        0.39cqw, 5.9px num laptop de 1512. O vao ate o ATX_24P (comeca em 30.2)
+        estava vazio, entao a largura que faltava era de graca.
+      - 7.0 e o que sobra depois de duas folgas: o ATX_24P alinhou a borda
+        direita com a do M.2 (33.2) e abriu 0.2, e o +12V passou a virar mais
+        alto. Antes o bisel de 45 graus daquela trilha raspava a quina
+        superior direita em (29.99, 3.10) e obrigava a peca a parar em 6.8.
     */
-    x: 14.0,
-    y: 13.2,
+    x: 23.0,
+    y: 3.0,
     w: 7.0,
-    h: 5.0,
+    h: 9.6,
   },
   {
     id: "armazenamento",
@@ -213,7 +262,10 @@ export const PECAS: Peca[] = [
     rotuloKey: "buyMeACoffee",
     href: "https://buymeacoffee.com/qY3QfHG",
     externo: true,
-    x: 30.2,
+    /* 30.4 e nao 30.2: alinha a borda direita com a do M.2 logo abaixo (33.2)
+       e devolve 0.2 de largura ao console, que e onde 0.2 vira fonte legivel.
+       A peca nao encolheu — andou. */
+    x: 30.4,
     y: 3.0,
     w: 2.8,
     h: 5.4,
@@ -278,16 +330,46 @@ export type Barramento = {
   por camada interna, nao por trilha visivel na camada de cima.
 */
 export const BARRAMENTOS: Barramento[] = [
-  { id: "mem", silk: "MEM_BUS", de: "cpu", deLado: "dir", deDesvio: -1.2, para: "ram", paraLado: "esq", estilo: "hv", faixas: 3 },
+  /* MEM e UART trocaram de forma junto com as pecas: o barramento de memoria
+     agora desce para a faixa de baixo e o do console sai pela direita. Sao as
+     mesmas duas rotas de antes, com os destinos trocados. */
+  /*
+     Tres faixas RETAS, descendo da CPU para o pente. `paraDesvio: -0.6` alinha
+     a chegada com a saida — a CPU tem o meio de baixo em x = 17 e o pente em
+     17.6 — e `vh` leva cada faixa direto para baixo.
+
+     `vh` e nao `vhv`, e essa e a parte que custou. Em `vhv` o deslocamento da
+     faixa desloca junto a PERNA DO MEIO, e tres faixas a 0.42 de passo
+     espalham 0.84 num corredor de 0.6: a primeira caiu dentro da CPU, em
+     (16.58, 12.54), e o teste de trilha reprovou com a coordenada.
+
+     Alinhar os dois x deveria ter resolvido sozinho — com `de.x === para.x` o
+     `limpar` dissolve o dogleg de comprimento zero. Nao resolveu: 17 + (-0.42)
+     e 17.6 + (-1.02) nao sao o MESMO float, a igualdade estrita falha por um
+     bit, sobra um dogleg microscopico, e o chanfro de 0.9 o transforma numa
+     bisel de verdade subindo ate 12.54. `vh` nao tem perna do meio para
+     deslocar, entao a questao nao se coloca.
+  */
+  { id: "mem", silk: "MEM_BUS", de: "cpu", deLado: "baixo", para: "ram", paraLado: "topo", paraDesvio: -0.6, estilo: "vh", faixas: 3 },
   { id: "pcie", silk: "PCIE_BUS", de: "cpu", deLado: "baixo", deDesvio: -2, para: "pcie", paraLado: "topo", paraDesvio: -1.5, estilo: "vhv", faixas: 2 },
-  { id: "uart", silk: "UART", de: "cpu", deLado: "baixo", para: "terminal", paraLado: "topo", estilo: "vhv", faixas: 2 },
+  { id: "uart", silk: "UART", de: "cpu", deLado: "dir", deDesvio: -1.2, para: "terminal", paraLado: "esq", estilo: "hv", faixas: 2 },
   { id: "dmi", silk: "DMI", de: "cpu", deLado: "baixo", deDesvio: 4, para: "armazenamento", paraLado: "topo", estilo: "vhv" },
   { id: "pwr", silk: "VCORE", de: "cpu", deLado: "topo", para: "vrm", paraLado: "baixo", estilo: "hv", faixas: 3 },
   { id: "clk", silk: "CLK", de: "cpu", deLado: "dir", deDesvio: 3.6, para: "clock", paraLado: "esq", estilo: "hv" },
   { id: "iobus", silk: "IO_BUS", de: "io", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: -2.6, estilo: "vh", faixas: 2 },
   { id: "sw", silk: "SW", de: "dip", deLado: "dir", para: "cpu", paraLado: "esq", estilo: "vh" },
   { id: "pwrsw", silk: "PWR_SW", de: "led", deLado: "dir", para: "cpu", paraLado: "esq", paraDesvio: 2.2, estilo: "hv" },
-  { id: "v12", silk: "+12V", de: "forca", deLado: "esq", para: "vrm", paraLado: "dir", estilo: "vh", faixas: 2 },
+  /* `paraDesvio: -0.6` sobe a curva, e isso e geometria e nao gosto.
+
+     Em `vh` o canto fica na ALTURA do destino: com o VRM centrado em y = 2.2 a
+     trilha virava em (30.4, 2.41) e o chanfro de 0.9 jogava um bisel de 45
+     graus de volta para dentro, atravessando a linha y = 3.0 — que e o topo do
+     console — em x = 29.99. Era isso, e nao a peca vizinha, que travava a
+     largura do console em 6.8.
+
+     Subindo o destino para y = 1.6, o bisel inteiro termina em 2.71, acima do
+     console. A trilha nao mudou de rota nem de aparencia; mudou de altura. */
+  { id: "v12", silk: "+12V", de: "forca", deLado: "esq", para: "vrm", paraLado: "dir", paraDesvio: -0.6, estilo: "vh", faixas: 2 },
 ]
 
 /**

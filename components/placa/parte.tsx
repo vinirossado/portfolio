@@ -32,7 +32,7 @@ type Tradutor = (chave: string) => string
 /* Switch exaustivo de proposito: `Papel` e uma uniao fechada, entao adicionar
    um papel novo em lib/placa.ts sem desenhar o corpo dele vira erro de
    compilacao em vez de um retangulo vazio na placa. */
-function corpo(peca: Peca, dados: DadosDaPlaca, t: Tradutor): ReactNode {
+function corpo(peca: Peca, dados: DadosDaPlaca, t: Tradutor, aoAbrir: (secao: Secao) => void): ReactNode {
   switch (peca.papel) {
     case "cpu":
       return <CorpoCpu dados={dados} t={t} />
@@ -47,7 +47,7 @@ function corpo(peca: Peca, dados: DadosDaPlaca, t: Tradutor): ReactNode {
     case "clock":
       return <CorpoClock dados={dados} t={t} />
     case "terminal":
-      return <CorpoTerminal dados={dados} t={t} />
+      return <CorpoTerminal dados={dados} t={t} aoAbrir={aoAbrir} />
     case "io":
       return <CorpoIo peca={peca} t={t} />
     case "forca":
@@ -98,11 +98,11 @@ export default function Parte({
     height: `${(peca.h / GRADE.altura) * 100}%`,
   }
 
-  const dentro = corpo(peca, dados, t)
+  const dentro = corpo(peca, dados, t, aoAbrir)
 
   return (
     <div className="absolute" style={posicao}>
-      {peca.secao ? (
+      {peca.secao && !peca.abrePeloCorpo ? (
         /* Abre o painel sobre a placa. Botao e nao link: nao ha navegacao, e um
            link que nao navega mente para o teclado e para o leitor de tela. */
         <button
@@ -133,7 +133,12 @@ export default function Parte({
       ) : (
         /* Peca que age na propria placa (I/O, DIP, LED): a moldura nao e
            clicavel, os controles dentro dela sao. Um link por fora roubaria o
-           clique dos botoes. */
+           clique dos botoes.
+
+           O console cai aqui tambem, por `abrePeloCorpo`: ele TEM destino, mas
+           abri-lo pela moldura exigiria aninhar as abas C#/F# dentro de um
+           `<button>`. O controle que abre mora no cabecalho da janela, junto
+           das abas, que e onde um terminal de verdade poe o maximizar. */
         <div className={MOLDURA}>{dentro}</div>
       )}
     </div>
