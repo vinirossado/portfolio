@@ -26,6 +26,17 @@ import { skills } from "@/lib/skills"
  * propria, nao a da placa.
  */
 
+/**
+ * A moldura de uma linha da lista, compartilhada pelos tres tipos de celula.
+ *
+ * O separador e `border-t` e nao `border-b` porque so a PRIMEIRA linha precisa
+ * de excecao — e "primeira linha" e uma posicao fixa (os dois primeiros filhos
+ * em duas colunas). Com `border-b` a excecao seria a ULTIMA, que depende de
+ * quantas pecas existem e de a contagem ser par.
+ */
+const LINHA =
+  "flex items-center gap-3 border-t border-amber-700/15 px-4 py-3 first:border-t-0 dark:border-amber-200/10 sm:gap-4 sm:px-5 sm:py-4 sm:odd:border-r sm:[&:nth-child(2)]:border-t-0"
+
 const IDIOMAS = [
   { codigo: "pt", silk: "PT", nomeKey: "Portuguese" },
   { codigo: "en", silk: "EN", nomeKey: "English" },
@@ -55,17 +66,16 @@ function Celula({
   aoClicar?: () => void
   pressionado?: boolean
 }) {
-  const classe =
-    "flex w-full items-center gap-3 border-b border-amber-700/15 px-4 py-3 text-left last:border-b-0 dark:border-amber-200/10"
+  const classe = `w-full text-left ${LINHA}`
 
   if (aoClicar) {
     return (
       <button type="button" onClick={aoClicar} aria-pressed={pressionado} className={`${classe} active:bg-amber-100/40 dark:active:bg-navy-800`}>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50 sm:text-[11px]">
             {peca.silk}
           </p>
-          <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{resumo}</p>
+          <p className="truncate text-sm font-semibold text-slate-800 dark:text-white sm:text-base">{resumo}</p>
         </div>
         {acao}
       </button>
@@ -75,10 +85,10 @@ function Celula({
   return (
     <div className={classe}>
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50 sm:text-[11px]">
           {peca.silk}
         </p>
-        <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{resumo}</p>
+        <p className="truncate text-sm font-semibold text-slate-800 dark:text-white sm:text-base">{resumo}</p>
       </div>
       {acao}
     </div>
@@ -129,11 +139,15 @@ export default function ListaDePartes({
   }
 
   return (
-    <div className="mx-auto max-w-xl overflow-hidden rounded-xl border border-amber-700/20 bg-areia-50/80 shadow-sm dark:border-amber-200/15 dark:bg-navy-900/70">
-      <p className="border-b border-amber-700/15 bg-areia-100/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-800/70 dark:border-amber-200/10 dark:bg-navy-800/70 dark:text-amber-200/60">
+    <div className="mx-auto max-w-xl overflow-hidden rounded-xl border border-amber-700/20 bg-areia-50/80 shadow-sm dark:border-amber-200/15 dark:bg-navy-900/70 sm:max-w-3xl">
+      <p className="border-b border-amber-700/15 bg-areia-100/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-800/70 dark:border-amber-200/10 dark:bg-navy-800/70 dark:text-amber-200/60 sm:px-5 sm:py-3 sm:text-[11px]">
         VR-MB · REV 2.0
       </p>
 
+      {/* Uma coluna no celular, duas a partir de 640px — que e onde um tablet
+          em retrato ja estava sobrando 244px dos lados com a lista de celular
+          esticada no meio. */}
+      <div className="sm:grid sm:grid-cols-2">
       {PECAS.map((peca) => {
         const rotulo = `${t(peca.rotuloKey)} — ${detalhe(peca)}`
 
@@ -222,11 +236,11 @@ export default function ListaDePartes({
         const conteudo = (
           <>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-amber-700/70 dark:text-amber-200/50 sm:text-[11px]">
                 {peca.silk}
               </p>
-              <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{t(peca.rotuloKey)}</p>
-              <p className="truncate text-xs text-slate-500 dark:text-slate-400">{detalhe(peca)}</p>
+              <p className="truncate text-sm font-semibold text-slate-800 dark:text-white sm:text-base">{t(peca.rotuloKey)}</p>
+              <p className="truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{detalhe(peca)}</p>
             </div>
             {peca.externo ? (
               <ArrowUpRight className="h-4 w-4 shrink-0 text-amber-700/70 dark:text-amber-200/60" />
@@ -236,8 +250,7 @@ export default function ListaDePartes({
           </>
         )
 
-        const classe =
-          "flex items-center gap-3 border-b border-amber-700/15 px-4 py-3 last:border-b-0 active:bg-amber-100/40 dark:border-amber-200/10 dark:active:bg-navy-800"
+        const classe = `${LINHA} active:bg-amber-100/40 dark:active:bg-navy-800`
 
         if (peca.secao) {
           return (
@@ -257,6 +270,7 @@ export default function ListaDePartes({
           </Link>
         )
       })}
+      </div>
     </div>
   )
 }

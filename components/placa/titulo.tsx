@@ -22,8 +22,11 @@ import { anosDeExperiencia, CARREIRA_INICIO, CIDADE } from "@/lib/career"
 export default function TituloDaPlaca() {
   const { t } = useLanguage()
 
+  /* Mesma caixa da lista abaixo. Sem `mx-auto` o titulo ficava encostado a
+     esquerda enquanto a lista centralizava — invisivel no celular, onde os
+     dois ocupam a largura toda, e obvio num tablet. */
   return (
-    <header className="max-w-xl">
+    <header className="mx-auto w-full max-w-xl sm:max-w-3xl">
       <p className="font-mono text-xs uppercase tracking-[0.3em] text-amber-700/70 dark:text-amber-200/55">
         U1 · VR-{CARREIRA_INICIO}
       </p>

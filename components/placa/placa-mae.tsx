@@ -70,7 +70,17 @@ export default function PlacaMae({ dados, aoAbrir }: { dados: DadosDaPlaca; aoAb
         0.9/19, 0.12/19, 0.55/19, 0.6/19, 0.1/19. `container-type: size` e o
         que faz `cqh` existir aqui.
       */
-      className="relative h-full w-[min(100%,calc((100svh_-_2.4vmin)*34/19))] overflow-hidden rounded-[4.74cqh] shadow-[0_3.6cqh_10.7cqh_-2.7cqh_rgba(2,6,23,0.55)] [@media(min-aspect-ratio:22/10)]:w-[min(100%,calc((100svh_-_2.4vmin)*2.4))]"
+      /*
+        A ALTURA e limitada pelos dois eixos, nao so pela janela.
+
+        A area de pecas abaixo e `aspect-[34/19] h-full`: ela deriva a largura
+        da altura da placa. Se a altura sobrevivesse inteira numa janela
+        estreita, essa largura passaria da placa e o `overflow-hidden` comia o
+        que sobrasse — as pecas das pontas, que e onde moram o REAR_IO e o
+        ATX_24P. Capar a altura pela largura disponivel faz a area caber por
+        construcao, e nao por aviso.
+      */
+      className="relative aspect-[34/19] h-[min(calc(100svh_-_2.4vmin),calc((100vw_-_2.4vmin)*19/34))] w-auto overflow-hidden rounded-[4.74cqh] shadow-[0_3.6cqh_10.7cqh_-2.7cqh_rgba(2,6,23,0.55)] [@media(min-aspect-ratio:22/10)]:w-[min(100%,calc((100svh_-_2.4vmin)*2.4))]"
       style={{ containerType: "size" }}
     >
       <Extensao />
